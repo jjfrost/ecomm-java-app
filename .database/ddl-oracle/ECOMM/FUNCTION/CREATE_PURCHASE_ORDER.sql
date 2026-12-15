@@ -1,0 +1,99 @@
+CREATE OR REPLACE FUNCTION ECOMM.CREATE_PURCHASE_ORDER (
+    P_SUPPLIER_ID IN NUMBER,
+    P_WAREHOUSE_ID IN NUMBER,
+    P_EXPECTED_DATE IN DATE,
+    P_TAX_AMOUNT IN NUMBER,
+    P_SHIPPING_AMOUNT IN NUMBER,
+    P_CREATED_BY IN VARCHAR2
+) RETURN NUMBER
+AUTHID CURRENT_USER
+AS
+    V_PURCHASE_ORDER_ID NUMBER;
+    V_NOW TIMESTAMP WITH TIME ZONE := SYSTIMESTAMP;
+    V_TODAY DATE := TRUNC(CURRENT_DATE);
+    V_MATCH_COUNT NUMBER;
+BEGIN
+    -- Oracle DATE includes a time component; PostgreSQL date arguments do not.
+    IF P_EXPECTED_DATE IS NULL OR TRUNC(P_EXPECTED_DATE) < V_TODAY THEN
+        RAISE_APPLICATION_ERROR(-20492, 'Expected delivery date cannot be in the past');
+    END IF;
+    IF P_TAX_AMOUNT IS NULL OR P_TAX_AMOUNT < 0 THEN
+        RAISE_APPLICATION_ERROR(-20492, 'Purchase order tax amount must be nonnegative');
+    END IF;
+    IF P_SHIPPING_AMOUNT IS NULL OR P_SHIPPING_AMOUNT < 0 THEN
+        RAISE_APPLICATION_ERROR(-20492, 'Purchase order shipping amount must be nonnegative');
+    END IF;
+    IF TRIM(P_CREATED_BY) IS NULL THEN
+        RAISE_APPLICATION_ERROR(-20492, 'Purchase order creator is required');
+    END IF;
+
+    SELECT COUNT(*)
+      INTO V_MATCH_COUNT
+      FROM ECOMM.SUPPLIERS
+     WHERE SUPPLIER_ID = P_SUPPLIER_ID
+       AND SUPPLIER_STATUS = 'ACTIVE'
+       AND ROWNUM = 1;
+    IF V_MATCH_COUNT = 0 THEN
+        RAISE_APPLICATION_ERROR(
+            -20492,
+            'Active supplier ID ' || NVL(TO_CHAR(P_SUPPLIER_ID, 'TM9'), '<NULL>') ||
+            ' was not found'
+        );
+    END IF;
+
+    SELECT COUNT(*)
+      INTO V_MATCH_COUNT
+      FROM ECOMM.WAREHOUSES
+     WHERE WAREHOUSE_ID = P_WAREHOUSE_ID
+       AND STATUS = 'ACTIVE'
+       AND ROWNUM = 1;
+    IF V_MATCH_COUNT = 0 THEN
+        RAISE_APPLICATION_ERROR(
+            -20492,
+            'Active warehouse ID ' || NVL(TO_CHAR(P_WAREHOUSE_ID, 'TM9'), '<NULL>') ||
+            ' was not found'
+        );
+    END IF;
+
+    V_PURCHASE_ORDER_ID := ECOMM.PURCHASE_ORDER_SEQ.NEXTVAL;
+    INSERT INTO ECOMM.PURCHASE_ORDERS (
+        PURCHASE_ORDER_ID,
+        PO_NUMBER,
+        SUPPLIER_ID,
+        WAREHOUSE_ID,
+        PURCHASE_ORDER_STATUS,
+        ORDER_DATE,
+        EXPECTED_DATE,
+        SUBTOTAL,
+        TAX_AMOUNT,
+        SHIPPING_AMOUNT,
+        TOTAL_AMOUNT,
+        CREATED_BY,
+        APPROVED_BY,
+        APPROVED_AT,
+        CREATED_AT,
+        UPDATED_AT
+    )
+    VALUES (
+        V_PURCHASE_ORDER_ID,
+        'PO-' || TO_CHAR(V_TODAY, 'YYYYMMDD') ||
+            '-' || LPAD(TO_CHAR(V_PURCHASE_ORDER_ID, 'TM9'), 10, '0'),
+        P_SUPPLIER_ID,
+        P_WAREHOUSE_ID,
+        'DRAFT',
+        V_TODAY,
+        TRUNC(P_EXPECTED_DATE),
+        0,
+        ROUND(P_TAX_AMOUNT, 2),
+        ROUND(P_SHIPPING_AMOUNT, 2),
+        ROUND(P_TAX_AMOUNT + P_SHIPPING_AMOUNT, 2),
+        TRIM(P_CREATED_BY),
+        NULL,
+        NULL,
+        V_NOW,
+        V_NOW
+    );
+
+    RETURN V_PURCHASE_ORDER_ID;
+END CREATE_PURCHASE_ORDER;
+/

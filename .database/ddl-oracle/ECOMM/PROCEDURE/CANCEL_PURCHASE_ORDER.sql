@@ -1,0 +1,49 @@
+CREATE OR REPLACE PROCEDURE ECOMM.CANCEL_PURCHASE_ORDER (
+    P_PURCHASE_ORDER_ID IN NUMBER,
+    P_REASON IN VARCHAR2
+)
+AUTHID CURRENT_USER
+AS
+    V_STATUS VARCHAR2(30 CHAR);
+    V_MATCH_COUNT NUMBER;
+BEGIN
+    IF TRIM(P_REASON) IS NULL THEN
+        RAISE_APPLICATION_ERROR(-20497, 'Purchase order cancellation reason is required');
+    END IF;
+
+    BEGIN
+        SELECT PURCHASE_ORDER_STATUS
+          INTO V_STATUS
+          FROM ECOMM.PURCHASE_ORDERS
+         WHERE PURCHASE_ORDER_ID = P_PURCHASE_ORDER_ID
+         FOR UPDATE;
+    EXCEPTION
+        WHEN NO_DATA_FOUND THEN
+            RAISE_APPLICATION_ERROR(
+                -20497,
+                'Purchase order ID ' || NVL(TO_CHAR(P_PURCHASE_ORDER_ID, 'TM9'), '<NULL>') ||
+                ' was not found'
+            );
+    END;
+    IF V_STATUS NOT IN ('DRAFT', 'SUBMITTED', 'APPROVED') THEN
+        RAISE_APPLICATION_ERROR(
+            -20497,
+            'Purchase order cannot be cancelled in state ' || V_STATUS
+        );
+    END IF;
+
+    SELECT COUNT(*)
+      INTO V_MATCH_COUNT
+      FROM ECOMM.GOODS_RECEIPTS
+     WHERE PURCHASE_ORDER_ID = P_PURCHASE_ORDER_ID
+       AND ROWNUM = 1;
+    IF V_MATCH_COUNT > 0 THEN
+        RAISE_APPLICATION_ERROR(-20497, 'Purchase orders with receipts cannot be cancelled');
+    END IF;
+
+    UPDATE ECOMM.PURCHASE_ORDERS
+       SET PURCHASE_ORDER_STATUS = 'CANCELLED',
+           UPDATED_AT = SYSTIMESTAMP
+     WHERE PURCHASE_ORDER_ID = P_PURCHASE_ORDER_ID;
+END CANCEL_PURCHASE_ORDER;
+/

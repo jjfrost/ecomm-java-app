@@ -1,0 +1,125 @@
+{
+  "completed_at_utc": "2026-10-18T19:54:12.830318+00:00",
+  "result": "All available checks passed; exact Oracle 19c runtime remains untested.",
+  "oracle_compatibility_target": "19c",
+  "validation_environment_cleanup": {
+    "task_owned_container_removed": true,
+    "internal_network_removed": true,
+    "downloaded_oracle_image_removed": true,
+    "source_database_unchanged": true
+  },
+  "object_files": 351,
+  "source_catalog_records_accounted_for": 492,
+  "object_type_folders": [
+    "FUNCTION",
+    "INDEX",
+    "MATERIALIZED_VIEW",
+    "PACKAGE",
+    "PACKAGE_BODY",
+    "PROCEDURE",
+    "REF_CONSTRAINT",
+    "SEQUENCE",
+    "SYNONYM",
+    "TABLE",
+    "TRIGGER",
+    "TYPE",
+    "VIEW"
+  ],
+  "object_ddl_sha256": "d468f230a24a14c9bd345eec92fcca83bbc555d639a8a59036d05901ce5e0bf7",
+  "installer_sha256": "a58c7ec8ff3b387bd92e3aff5c0d41ee13016e20060056049a3868cf9cefbdd5",
+  "catalog_validator_sha256": "88118178023ba39e9df30ed21d0a9ab82f1d59c619d5cb0c9570e3802ca50710",
+  "source_definition_freshness": {
+    "result": "All six live PostgreSQL fingerprints match the extraction.",
+    "fingerprints": {
+      "routine_digest": "f6b2ace902fb7ffcc6399ba8fb30ab15",
+      "constraint_digest": "a994e2bfa67c89bf689890988f5e654e",
+      "relation_identity_digest": "a8ff2ecb122c18d65e6b8c71b974b034",
+      "column_contract_digest": "06d752e8e86f49cec43282e870bf0d3d",
+      "sequence_contract_digest": "5ae540da90edd26a69150759c5001b9c",
+      "view_definition_digest": "dfbea371fbb7e13aad41272bae3bb6c8"
+    },
+    "source_access": "Read-only catalog queries; no source business data or writes."
+  },
+  "grammar": {
+    "parser": "ANTLR 4.13.2 / grammars-v4 Oracle PL/SQL",
+    "files_checked": 351,
+    "failures": 0,
+    "result": "passed"
+  },
+  "oracle_runtime": {
+    "engine": "Oracle Database Free",
+    "image": "gvenzl/oracle-free:23-slim-faststart",
+    "image_digest": "sha256:f5ff19033860d662c821cb04eb10483fa94f14f78eae252d054291ea07028093",
+    "network": "Task-owned internal-only Docker network; no published ports",
+    "installation": "passed",
+    "catalog_contract_validation": "passed",
+    "source_database_access": "read-only, not used for runtime testing",
+    "exact_oracle_19c_runtime_tested": false,
+    "limitation": "Compiled and executed on Oracle Free 23, not on an Oracle 19c engine.",
+    "engine_version": "23.26.3.0.0",
+    "tests_executed_as": "ECOMM schema owner, not SYS",
+    "final_catalog": {
+      "engine_version": "23.26.3.0.0",
+      "base_tables": 48,
+      "table_columns": 379,
+      "indexes": 144,
+      "constraints": 205,
+      "functions": 20,
+      "procedures": 25,
+      "views": 2,
+      "materialized_views": 1,
+      "sequences": 47,
+      "types": 4,
+      "packages": 1,
+      "package_bodies": 1,
+      "invalid_objects": 0,
+      "compilation_errors": 0,
+      "invoker_routines": 45,
+      "remaining_business_rows": 0,
+      "materialized_rows": 0
+    },
+    "object_contracts": "All 379 columns, 205 constraints, 161 routine input parameters, 144 indexes, 47 sequence definitions, and three result shapes validated."
+  },
+  "behavior": {
+    "source_routines_exercised": 45,
+    "assertions_passed": 466,
+    "suites": [
+      {
+        "suite": "commerce",
+        "source_routines_exercised": 17,
+        "assertions": 282,
+        "result": "passed",
+        "test_sha256": "e2683ebea2044443e709e3539b4dba42a50487bac083e051c03e2ba26e8c49ea",
+        "receipt": "COMMERCE_TEST_SUCCESS ROUTINES=17 ASSERTIONS=282 ROLLBACK=COMPLETE"
+      },
+      {
+        "suite": "fulfillment",
+        "source_routines_exercised": 21,
+        "assertions": 133,
+        "result": "passed",
+        "test_sha256": "07b48699c039309c39ffbe21ecb2b442deb39a4327663263e22005018ad4011e",
+        "receipt": "FULFILLMENT_TEST PASS: assertions=133; routines=21; rollback=verified; remaining_test_rows=0"
+      },
+      {
+        "suite": "reconstruction_employee_indexes",
+        "source_routines_exercised": 7,
+        "assertions": 51,
+        "result": "passed",
+        "test_sha256": "39010ef0d08751ed88724ce5df13ed65e75432edf41946879f69596995068005",
+        "receipt": "Reconstruction/employee/index tests passed: 51 assertions."
+      }
+    ],
+    "coverage": [
+      "Complete order/cart/inventory/reservation/payment/refund/fraud workflows and invalid states.",
+      "Complete shipment/carrier/purchasing/goods-receipt/return workflows and invalid states.",
+      "Pricing/coupon activity, time boundaries, usage limits, unsupported-rule eligibility, and first-order rules.",
+      "Every loyalty threshold, both employee overload families and package wrappers, summary outputs, conditional uniqueness, defaults, FK/check enforcement, and refreshed materialized data."
+    ],
+    "fixture_cleanup": "Zero rows remain in all 48 source-equivalent base tables and in the materialized summary."
+  },
+  "limitations": [
+    "No Oracle 19c engine was supplied. Oracle-native execution used Oracle Free 23.26.3.0.0, with Oracle 19c-compatible source syntax.",
+    "Four original Oracle definitions were unavailable. Their full implementations use user-authorized simple inferred rules, documented in conversion-manifest.json.",
+    "Native Oracle datatype, empty-string, timestamp, and DML-function calling differences and necessary overload/index mappings are documented in the manifest."
+  ]
+}

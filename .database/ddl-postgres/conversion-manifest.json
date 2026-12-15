@@ -1,0 +1,5415 @@
+{
+  "generated_at_utc": "2026-10-29T22:24:11.371448+00:00",
+  "operation": "Read-only export of live PostgreSQL DDL; no Oracle conversion or source repairs.",
+  "source": {
+    "database": "migration_test",
+    "schema": "ecomm",
+    "version": "16.15",
+    "snapshot_at_utc": "2026-10-29T22:17:51.175720Z",
+    "access": "read-only catalogs; no business rows or sequence current values",
+    "catalog_records": 492,
+    "catalog_sha256": "d4d5948b6e1c4e11847a227c8df2474a99a181a364fd0a75cf732c8536aec110"
+  },
+  "target": {
+    "schema": "ecomm",
+    "dialect": "PostgreSQL 16"
+  },
+  "layout": {
+    "schema_directory": "ECOMM",
+    "object_type_directories": [
+      "FUNCTION",
+      "INDEX",
+      "MATERIALIZED_VIEW",
+      "PACKAGE",
+      "PACKAGE_BODY",
+      "PROCEDURE",
+      "REF_CONSTRAINT",
+      "SEQUENCE",
+      "SYNONYM",
+      "TABLE",
+      "TRIGGER",
+      "TYPE",
+      "VIEW"
+    ],
+    "object_files": 345,
+    "object_files_by_folder": {
+      "FUNCTION": 20,
+      "INDEX": 144,
+      "PROCEDURE": 25,
+      "REF_CONSTRAINT": 58,
+      "SEQUENCE": 47,
+      "TABLE": 48,
+      "VIEW": 3
+    },
+    "empty_directories": [
+      "MATERIALIZED_VIEW",
+      "PACKAGE",
+      "PACKAGE_BODY",
+      "SYNONYM",
+      "TRIGGER",
+      "TYPE"
+    ],
+    "root_files": [
+      "conversion-manifest.json",
+      "install.sql",
+      "refresh_materialized_views.sql",
+      "validate.sql",
+      "validation-report.json"
+    ]
+  },
+  "source_object_counts": {
+    "tables": 48,
+    "views": 3,
+    "sequences": 47,
+    "indexes": 144,
+    "functions": 20,
+    "procedures": 25,
+    "constraints": 205,
+    "table_columns": 379
+  },
+  "embedded_non_foreign_key_constraints": 147,
+  "constraint_backing_indexes_created_by_table_scripts": 77,
+  "standalone_indexes_installed_from_index_scripts": 67,
+  "automatically_recreated_types": {
+    "relation_row_types": 51,
+    "array_types": 51,
+    "standalone_type_definitions": 0
+  },
+  "routine_overloads": [
+    {
+      "name": "assign_manager",
+      "identity_arguments": "p_employee_id bigint, p_manager_id bigint",
+      "file": "ECOMM\\FUNCTION\\ASSIGN_MANAGER.sql"
+    },
+    {
+      "name": "assign_manager",
+      "identity_arguments": "p_employee_id bigint, p_manager_id bigint, p_effective_date timestamp without time zone, p_notes character varying, p_force_flag character, p_correlation_id bytea",
+      "file": "ECOMM\\FUNCTION\\ASSIGN_MANAGER__6_ARGS.sql"
+    },
+    {
+      "name": "promote_employee",
+      "identity_arguments": "p_employee_id bigint, p_raise_pct numeric",
+      "file": "ECOMM\\FUNCTION\\PROMOTE_EMPLOYEE.sql"
+    },
+    {
+      "name": "promote_employee",
+      "identity_arguments": "p_employee_id bigint, p_raise_pct double precision, p_new_job_id character varying, p_effective_date timestamp without time zone, p_bonus_amount numeric, p_justification text, p_approved_by integer, p_review_ts timestamp with time zone, p_priority_score real",
+      "file": "ECOMM\\FUNCTION\\PROMOTE_EMPLOYEE__9_ARGS.sql"
+    }
+  ],
+  "notes": [
+    "Uppercase directory/file names mirror the Oracle template; SQL identifiers retain live PostgreSQL casing and signatures.",
+    "The shortest overload keeps the base filename; longer overloads use __<arity>_ARGS filenames without renaming database routines.",
+    "product_sales_mv is an ordinary PostgreSQL view, exported under VIEW; no materialized view is invented.",
+    "Oracle-only PACKAGE, PACKAGE_BODY and SYNONYM folders remain empty.",
+    "Routine bodies are preserved verbatim. Existing source behavior or defects are not repaired.",
+    "One sequence's OWNED BY dependency is restored in install.sql after tables exist.",
+    "Business rows, live sequence positions, owners, privileges, roles and managed-service storage locations are intentionally excluded, matching the template's DDL-only scope.",
+    "The installer rejects a nonempty ecomm schema and validates all exported contracts before committing."
+  ],
+  "usage": {
+    "install": "psql -X --set=ON_ERROR_STOP=1 --file=install.sql",
+    "validate": "psql -X --set=ON_ERROR_STOP=1 --file=validate.sql",
+    "refresh": "psql -X --set=ON_ERROR_STOP=1 --file=refresh_materialized_views.sql"
+  },
+  "install_includes": [
+    "ECOMM\\SEQUENCE\\AUDIT_EVENT_SEQ.sql",
+    "ECOMM\\SEQUENCE\\CARRIER_EVENT_SEQ.sql",
+    "ECOMM\\SEQUENCE\\CART_ITEM_SEQ.sql",
+    "ECOMM\\SEQUENCE\\CATEGORY_SEQ.sql",
+    "ECOMM\\SEQUENCE\\COUPON_SEQ.sql",
+    "ECOMM\\SEQUENCE\\CUSTOMER_ADDRESS_SEQ.sql",
+    "ECOMM\\SEQUENCE\\CUSTOMER_PREFERENCE_SEQ.sql",
+    "ECOMM\\SEQUENCE\\CUSTOMER_SEQ.sql",
+    "ECOMM\\SEQUENCE\\DEPARTMENT_SEQ.sql",
+    "ECOMM\\SEQUENCE\\EMPLOYEES2_SEQ.sql",
+    "ECOMM\\SEQUENCE\\EMPLOYEES_SEQ.sql",
+    "ECOMM\\SEQUENCE\\FRAUD_REVIEW_SEQ.sql",
+    "ECOMM\\SEQUENCE\\GOODS_RECEIPT_SEQ.sql",
+    "ECOMM\\SEQUENCE\\INVENTORY_AUDIT_SEQ.sql",
+    "ECOMM\\SEQUENCE\\INVENTORY_RESERVATION_SEQ.sql",
+    "ECOMM\\SEQUENCE\\INVENTORY_SEQ.sql",
+    "ECOMM\\SEQUENCE\\LOCATION_SEQ.sql",
+    "ECOMM\\SEQUENCE\\LOYALTY_ACCOUNT_SEQ.sql",
+    "ECOMM\\SEQUENCE\\LOYALTY_TRANSACTION_SEQ.sql",
+    "ECOMM\\SEQUENCE\\ORDER_ITEM_SEQ.sql",
+    "ECOMM\\SEQUENCE\\ORDER_SEQ.sql",
+    "ECOMM\\SEQUENCE\\ORDER_STATUS_HISTORY_SEQ.sql",
+    "ECOMM\\SEQUENCE\\PAYMENT_ATTEMPT_SEQ.sql",
+    "ECOMM\\SEQUENCE\\PAYMENT_SEQ.sql",
+    "ECOMM\\SEQUENCE\\PRICE_LIST_ITEM_SEQ.sql",
+    "ECOMM\\SEQUENCE\\PRICE_LIST_SEQ.sql",
+    "ECOMM\\SEQUENCE\\PRODUCT_ATTRIBUTE_SEQ.sql",
+    "ECOMM\\SEQUENCE\\PRODUCT_ATTRIBUTE_VALUE_SEQ.sql",
+    "ECOMM\\SEQUENCE\\PRODUCT_BUNDLE_ITEM_SEQ.sql",
+    "ECOMM\\SEQUENCE\\PRODUCT_BUNDLE_SEQ.sql",
+    "ECOMM\\SEQUENCE\\PRODUCT_IMAGE_SEQ.sql",
+    "ECOMM\\SEQUENCE\\PRODUCT_SEQ.sql",
+    "ECOMM\\SEQUENCE\\PROMOTION_RULE_SEQ.sql",
+    "ECOMM\\SEQUENCE\\PROMOTION_SEQ.sql",
+    "ECOMM\\SEQUENCE\\PURCHASE_ORDER_ITEM_SEQ.sql",
+    "ECOMM\\SEQUENCE\\PURCHASE_ORDER_SEQ.sql",
+    "ECOMM\\SEQUENCE\\REFUND_SEQ.sql",
+    "ECOMM\\SEQUENCE\\REGION_SEQ.sql",
+    "ECOMM\\SEQUENCE\\RETURN_ITEM_SEQ.sql",
+    "ECOMM\\SEQUENCE\\RETURN_REQUEST_SEQ.sql",
+    "ECOMM\\SEQUENCE\\SHIPMENT_ITEM_SEQ.sql",
+    "ECOMM\\SEQUENCE\\SHIPMENT_SEQ.sql",
+    "ECOMM\\SEQUENCE\\SHOPPING_CART_SEQ.sql",
+    "ECOMM\\SEQUENCE\\STOCK_MOVEMENT_SEQ.sql",
+    "ECOMM\\SEQUENCE\\SUPPLIER_PRODUCT_SEQ.sql",
+    "ECOMM\\SEQUENCE\\SUPPLIER_SEQ.sql",
+    "ECOMM\\SEQUENCE\\WAREHOUSE_SEQ.sql",
+    "ECOMM\\TABLE\\AUDIT_EVENTS.sql",
+    "ECOMM\\TABLE\\CARRIER_EVENTS.sql",
+    "ECOMM\\TABLE\\CART_ITEMS.sql",
+    "ECOMM\\TABLE\\CATEGORIES.sql",
+    "ECOMM\\TABLE\\COUNTRIES.sql",
+    "ECOMM\\TABLE\\COUPONS.sql",
+    "ECOMM\\TABLE\\CUSTOMER_ADDRESSES.sql",
+    "ECOMM\\TABLE\\CUSTOMER_PREFERENCES.sql",
+    "ECOMM\\TABLE\\CUSTOMERS.sql",
+    "ECOMM\\TABLE\\DEPARTMENTS.sql",
+    "ECOMM\\TABLE\\EMPLOYEES.sql",
+    "ECOMM\\TABLE\\FRAUD_REVIEW_QUEUE.sql",
+    "ECOMM\\TABLE\\GOODS_RECEIPTS.sql",
+    "ECOMM\\TABLE\\INVENTORY.sql",
+    "ECOMM\\TABLE\\INVENTORY_AUDIT_LOG.sql",
+    "ECOMM\\TABLE\\INVENTORY_RESERVATIONS.sql",
+    "ECOMM\\TABLE\\JOBS.sql",
+    "ECOMM\\TABLE\\LOCATIONS.sql",
+    "ECOMM\\TABLE\\LOYALTY_ACCOUNTS.sql",
+    "ECOMM\\TABLE\\LOYALTY_TRANSACTIONS.sql",
+    "ECOMM\\TABLE\\ORDER_ITEMS.sql",
+    "ECOMM\\TABLE\\ORDER_STATUS_HISTORY.sql",
+    "ECOMM\\TABLE\\ORDERS.sql",
+    "ECOMM\\TABLE\\PAYMENT_ATTEMPTS.sql",
+    "ECOMM\\TABLE\\PAYMENTS.sql",
+    "ECOMM\\TABLE\\PRICE_LIST_ITEMS.sql",
+    "ECOMM\\TABLE\\PRICE_LISTS.sql",
+    "ECOMM\\TABLE\\PRODUCT_ATTRIBUTE_VALUES.sql",
+    "ECOMM\\TABLE\\PRODUCT_ATTRIBUTES.sql",
+    "ECOMM\\TABLE\\PRODUCT_BUNDLE_ITEMS.sql",
+    "ECOMM\\TABLE\\PRODUCT_BUNDLES.sql",
+    "ECOMM\\TABLE\\PRODUCT_IMAGES.sql",
+    "ECOMM\\TABLE\\PRODUCTS.sql",
+    "ECOMM\\TABLE\\PROMOTION_RULES.sql",
+    "ECOMM\\TABLE\\PROMOTIONS.sql",
+    "ECOMM\\TABLE\\PURCHASE_ORDER_ITEMS.sql",
+    "ECOMM\\TABLE\\PURCHASE_ORDERS.sql",
+    "ECOMM\\TABLE\\REFUNDS.sql",
+    "ECOMM\\TABLE\\REGIONS.sql",
+    "ECOMM\\TABLE\\RETURN_ITEMS.sql",
+    "ECOMM\\TABLE\\RETURN_REQUESTS.sql",
+    "ECOMM\\TABLE\\SHIPMENT_ITEMS.sql",
+    "ECOMM\\TABLE\\SHIPMENTS.sql",
+    "ECOMM\\TABLE\\SHOPPING_CARTS.sql",
+    "ECOMM\\TABLE\\STOCK_MOVEMENTS.sql",
+    "ECOMM\\TABLE\\SUPPLIER_PRODUCTS.sql",
+    "ECOMM\\TABLE\\SUPPLIERS.sql",
+    "ECOMM\\TABLE\\WAREHOUSES.sql",
+    "ECOMM\\INDEX\\AUDIT_EVENTS_CORRELATION_IDX.sql",
+    "ECOMM\\INDEX\\AUDIT_EVENTS_ENTITY_IDX.sql",
+    "ECOMM\\INDEX\\AUDIT_EVENTS_OCCURRED_IDX.sql",
+    "ECOMM\\INDEX\\AUDIT_EVENTS_TYPE_IDX.sql",
+    "ECOMM\\INDEX\\CARRIER_EVENTS_SHIPMENT_TIME_IDX.sql",
+    "ECOMM\\INDEX\\CART_ITEMS_CART_ORDER_IDX.sql",
+    "ECOMM\\INDEX\\CART_ITEMS_PRODUCT_IDX.sql",
+    "ECOMM\\INDEX\\COUNTRIES_REGION_IDX.sql",
+    "ECOMM\\INDEX\\COUPONS_CODE_CI_UQ.sql",
+    "ECOMM\\INDEX\\COUPONS_PROMOTION_IDX.sql",
+    "ECOMM\\INDEX\\CUSTOMER_ADDRESSES_CUSTOMER_SORT_IDX.sql",
+    "ECOMM\\INDEX\\CUSTOMER_ADDRESSES_DEFAULT_UQ.sql",
+    "ECOMM\\INDEX\\DEPARTMENTS_LOCATION_IDX.sql",
+    "ECOMM\\INDEX\\EMPLOYEES_DEPARTMENT_IDX.sql",
+    "ECOMM\\INDEX\\EMPLOYEES_JOB_IDX.sql",
+    "ECOMM\\INDEX\\EMPLOYEES_MANAGER_IDX.sql",
+    "ECOMM\\INDEX\\GOODS_RECEIPTS_ORDER_ITEM_IDX.sql",
+    "ECOMM\\INDEX\\GOODS_RECEIPTS_ORDER_RECEIVED_IDX.sql",
+    "ECOMM\\INDEX\\GOODS_RECEIPTS_PRODUCT_IDX.sql",
+    "ECOMM\\INDEX\\INVENTORY_AUDIT_LOG_INVENTORY_CHANGED_IDX.sql",
+    "ECOMM\\INDEX\\INVENTORY_RESERVATIONS_ACTIVE_UQ.sql",
+    "ECOMM\\INDEX\\INVENTORY_RESERVATIONS_INVENTORY_STATUS_IDX.sql",
+    "ECOMM\\INDEX\\INVENTORY_RESERVATIONS_ORDER_STATUS_IDX.sql",
+    "ECOMM\\INDEX\\LOCATIONS_COUNTRY_IDX.sql",
+    "ECOMM\\INDEX\\LOYALTY_TRANSACTIONS_ACCOUNT_IDX.sql",
+    "ECOMM\\INDEX\\LOYALTY_TRANSACTIONS_CUSTOMER_CREATED_IDX.sql",
+    "ECOMM\\INDEX\\ORDER_STATUS_HISTORY_ORDER_CHANGED_IDX.sql",
+    "ECOMM\\INDEX\\PAYMENT_ATTEMPTS_PAYMENT_IDX.sql",
+    "ECOMM\\INDEX\\PRICE_LIST_ITEMS_PRODUCT_EFFECTIVE_IDX.sql",
+    "ECOMM\\INDEX\\PRICE_LISTS_EFFECTIVE_IDX.sql",
+    "ECOMM\\INDEX\\PRICE_LISTS_NAME_CI_UQ.sql",
+    "ECOMM\\INDEX\\PRODUCT_ATTRIBUTE_VALUES_ATTRIBUTE_IDX.sql",
+    "ECOMM\\INDEX\\PRODUCT_ATTRIBUTES_NAME_CI_UQ.sql",
+    "ECOMM\\INDEX\\PRODUCT_BUNDLE_ITEMS_BUNDLE_ORDER_IDX.sql",
+    "ECOMM\\INDEX\\PRODUCT_BUNDLE_ITEMS_PRODUCT_IDX.sql",
+    "ECOMM\\INDEX\\PRODUCT_BUNDLES_NAME_CI_UQ.sql",
+    "ECOMM\\INDEX\\PRODUCT_IMAGES_PRIMARY_UQ.sql",
+    "ECOMM\\INDEX\\PRODUCT_IMAGES_PRODUCT_SORT_IDX.sql",
+    "ECOMM\\INDEX\\PROMOTION_RULES_PROMOTION_IDX.sql",
+    "ECOMM\\INDEX\\PROMOTIONS_EFFECTIVE_IDX.sql",
+    "ECOMM\\INDEX\\PROMOTIONS_NAME_CI_UQ.sql",
+    "ECOMM\\INDEX\\PURCHASE_ORDER_ITEMS_ORDER_ORDER_IDX.sql",
+    "ECOMM\\INDEX\\PURCHASE_ORDER_ITEMS_PRODUCT_IDX.sql",
+    "ECOMM\\INDEX\\PURCHASE_ORDER_ITEMS_SUPPLIER_PRODUCT_IDX.sql",
+    "ECOMM\\INDEX\\PURCHASE_ORDERS_SUPPLIER_STATUS_IDX.sql",
+    "ECOMM\\INDEX\\PURCHASE_ORDERS_WAREHOUSE_STATUS_IDX.sql",
+    "ECOMM\\INDEX\\REFUNDS_PAYMENT_STATUS_IDX.sql",
+    "ECOMM\\INDEX\\RETURN_ITEMS_ORDER_ITEM_IDX.sql",
+    "ECOMM\\INDEX\\RETURN_ITEMS_PRODUCT_IDX.sql",
+    "ECOMM\\INDEX\\RETURN_ITEMS_REQUEST_DISPOSITION_IDX.sql",
+    "ECOMM\\INDEX\\RETURN_REQUESTS_CUSTOMER_STATUS_IDX.sql",
+    "ECOMM\\INDEX\\RETURN_REQUESTS_ORDER_STATUS_IDX.sql",
+    "ECOMM\\INDEX\\SHIPMENT_ITEMS_PRODUCT_IDX.sql",
+    "ECOMM\\INDEX\\SHIPMENT_ITEMS_SHIPMENT_ORDER_IDX.sql",
+    "ECOMM\\INDEX\\SHIPMENTS_CARRIER_STATUS_IDX.sql",
+    "ECOMM\\INDEX\\SHIPMENTS_ORDER_STATUS_IDX.sql",
+    "ECOMM\\INDEX\\SHIPMENTS_WAREHOUSE_STATUS_IDX.sql",
+    "ECOMM\\INDEX\\SHOPPING_CARTS_ACTIVE_CUSTOMER_UQ.sql",
+    "ECOMM\\INDEX\\SHOPPING_CARTS_CUSTOMER_STATUS_IDX.sql",
+    "ECOMM\\INDEX\\STOCK_MOVEMENTS_INVENTORY_CREATED_IDX.sql",
+    "ECOMM\\INDEX\\SUPPLIER_PRODUCTS_PRODUCT_ACTIVE_IDX.sql",
+    "ECOMM\\INDEX\\SUPPLIER_PRODUCTS_SKU_CI_UQ.sql",
+    "ECOMM\\INDEX\\SUPPLIERS_CODE_CI_UQ.sql",
+    "ECOMM\\INDEX\\SUPPLIERS_EMAIL_CI_UQ.sql",
+    "ECOMM\\INDEX\\SUPPLIERS_STATUS_NAME_IDX.sql",
+    "ECOMM\\INDEX\\WAREHOUSES_CODE_CI_UQ.sql",
+    "ECOMM\\INDEX\\WAREHOUSES_STATUS_IDX.sql",
+    "ECOMM\\REF_CONSTRAINT\\CARRIER_EVENTS_SHIPMENT_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\CART_ITEMS_CART_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\CART_ITEMS_PRODUCT_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\COUNTRIES_REGION_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\COUPONS_PROMOTION_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\CUSTOMER_ADDRESSES_CUSTOMER_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\CUSTOMER_PREFERENCES_CUSTOMER_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\DEPARTMENTS_LOCATION_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\EMPLOYEES_DEPARTMENT_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\EMPLOYEES_JOB_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\EMPLOYEES_MANAGER_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\FK_INVENTORY_PRODUCT.sql",
+    "ECOMM\\REF_CONSTRAINT\\FK_ORDER_ITEMS_ORDER.sql",
+    "ECOMM\\REF_CONSTRAINT\\FK_ORDER_ITEMS_PRODUCT.sql",
+    "ECOMM\\REF_CONSTRAINT\\FK_ORDERS_CUSTOMER.sql",
+    "ECOMM\\REF_CONSTRAINT\\FK_PAYMENTS_CUSTOMER.sql",
+    "ECOMM\\REF_CONSTRAINT\\FK_PAYMENTS_ORDER.sql",
+    "ECOMM\\REF_CONSTRAINT\\FK_PRODUCTS_CATEGORY.sql",
+    "ECOMM\\REF_CONSTRAINT\\GOODS_RECEIPTS_ORDER_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\GOODS_RECEIPTS_ORDER_ITEM_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\GOODS_RECEIPTS_PRODUCT_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\INVENTORY_AUDIT_LOG_INVENTORY_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\INVENTORY_RESERVATIONS_INVENTORY_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\INVENTORY_RESERVATIONS_ORDER_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\LOCATIONS_COUNTRY_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\LOYALTY_ACCOUNTS_CUSTOMER_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\LOYALTY_TRANSACTIONS_ACCOUNT_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\LOYALTY_TRANSACTIONS_CUSTOMER_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\ORDER_STATUS_HISTORY_ORDER_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\PAYMENT_ATTEMPTS_PAYMENT_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\PRICE_LIST_ITEMS_LIST_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\PRICE_LIST_ITEMS_PRODUCT_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\PRODUCT_ATTRIBUTE_VALUES_ATTRIBUTE_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\PRODUCT_ATTRIBUTE_VALUES_PRODUCT_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\PRODUCT_BUNDLE_ITEMS_BUNDLE_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\PRODUCT_BUNDLE_ITEMS_PRODUCT_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\PRODUCT_IMAGES_PRODUCT_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\PROMOTION_RULES_PROMOTION_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\PURCHASE_ORDER_ITEMS_ORDER_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\PURCHASE_ORDER_ITEMS_PRODUCT_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\PURCHASE_ORDER_ITEMS_SUPPLIER_PRODUCT_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\PURCHASE_ORDERS_SUPPLIER_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\PURCHASE_ORDERS_WAREHOUSE_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\REFUNDS_PAYMENT_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\RETURN_ITEMS_ORDER_ITEM_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\RETURN_ITEMS_PRODUCT_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\RETURN_ITEMS_REQUEST_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\RETURN_REQUESTS_CUSTOMER_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\RETURN_REQUESTS_ORDER_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\SHIPMENT_ITEMS_ORDER_ITEM_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\SHIPMENT_ITEMS_PRODUCT_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\SHIPMENT_ITEMS_SHIPMENT_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\SHIPMENTS_ORDER_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\SHIPMENTS_WAREHOUSE_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\SHOPPING_CARTS_CUSTOMER_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\STOCK_MOVEMENTS_INVENTORY_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\SUPPLIER_PRODUCTS_PRODUCT_FK.sql",
+    "ECOMM\\REF_CONSTRAINT\\SUPPLIER_PRODUCTS_SUPPLIER_FK.sql",
+    "ECOMM\\FUNCTION\\ASSIGN_MANAGER.sql",
+    "ECOMM\\FUNCTION\\ASSIGN_MANAGER__6_ARGS.sql",
+    "ECOMM\\FUNCTION\\CALCULATE_TIER.sql",
+    "ECOMM\\FUNCTION\\CREATE_PURCHASE_ORDER.sql",
+    "ECOMM\\FUNCTION\\CREATE_RETURN.sql",
+    "ECOMM\\FUNCTION\\CREATE_SHIPMENT.sql",
+    "ECOMM\\FUNCTION\\GET_EFFECTIVE_PRICE.sql",
+    "ECOMM\\FUNCTION\\MIGRATION_MISSING_CUSTOMER_LIFETIME_VALUE_V.sql",
+    "ECOMM\\FUNCTION\\MIGRATION_MISSING_PRODUCT_SALES_MV.sql",
+    "ECOMM\\FUNCTION\\PROMOTE_EMPLOYEE.sql",
+    "ECOMM\\FUNCTION\\PROMOTE_EMPLOYEE__9_ARGS.sql",
+    "ECOMM\\FUNCTION\\QUEUE_FRAUD_REVIEW.sql",
+    "ECOMM\\FUNCTION\\RECEIVE_GOODS.sql",
+    "ECOMM\\FUNCTION\\RECORD_CARRIER_EVENT.sql",
+    "ECOMM\\FUNCTION\\RECORD_PAYMENT.sql",
+    "ECOMM\\FUNCTION\\REQUEST_REFUND.sql",
+    "ECOMM\\FUNCTION\\RESERVE_STOCK.sql",
+    "ECOMM\\FUNCTION\\RETRY_PAYMENT.sql",
+    "ECOMM\\FUNCTION\\SUBMIT_ORDER.sql",
+    "ECOMM\\FUNCTION\\VALIDATE_COUPON.sql",
+    "ECOMM\\PROCEDURE\\ADD_ORDER_ITEM.sql",
+    "ECOMM\\PROCEDURE\\ADD_PURCHASE_ORDER_ITEM.sql",
+    "ECOMM\\PROCEDURE\\ADD_RETURN_ITEM.sql",
+    "ECOMM\\PROCEDURE\\ADD_SHIPMENT_ITEM.sql",
+    "ECOMM\\PROCEDURE\\ADJUST_STOCK.sql",
+    "ECOMM\\PROCEDURE\\APPROVE_PURCHASE_ORDER.sql",
+    "ECOMM\\PROCEDURE\\ASSIGN_TRACKING.sql",
+    "ECOMM\\PROCEDURE\\AUTHORIZE_RETURN.sql",
+    "ECOMM\\PROCEDURE\\CANCEL_ORDER.sql",
+    "ECOMM\\PROCEDURE\\CANCEL_PURCHASE_ORDER.sql",
+    "ECOMM\\PROCEDURE\\CANCEL_RETURN.sql",
+    "ECOMM\\PROCEDURE\\CANCEL_SHIPMENT.sql",
+    "ECOMM\\PROCEDURE\\CLOSE_PURCHASE_ORDER.sql",
+    "ECOMM\\PROCEDURE\\COMPLETE_RETURN.sql",
+    "ECOMM\\PROCEDURE\\DISPATCH_SHIPMENT.sql",
+    "ECOMM\\PROCEDURE\\READY_SHIPMENT.sql",
+    "ECOMM\\PROCEDURE\\RECEIVE_RETURN.sql",
+    "ECOMM\\PROCEDURE\\RECEIVE_STOCK.sql",
+    "ECOMM\\PROCEDURE\\RELEASE_STOCK.sql",
+    "ECOMM\\PROCEDURE\\REVIEW_FRAUD.sql",
+    "ECOMM\\PROCEDURE\\SET_ITEM_DISPOSITION.sql",
+    "ECOMM\\PROCEDURE\\SUBMIT_PURCHASE_ORDER.sql",
+    "ECOMM\\PROCEDURE\\UPDATE_PAYMENT_STATUS.sql",
+    "ECOMM\\PROCEDURE\\UPDATE_REFUND_STATUS.sql",
+    "ECOMM\\PROCEDURE\\UPDATE_STATUS.sql",
+    "ECOMM\\VIEW\\CUSTOMER_LIFETIME_VALUE_V.sql",
+    "ECOMM\\VIEW\\EMPLOYEE_DIRECTORY_V.sql",
+    "ECOMM\\VIEW\\PRODUCT_SALES_MV.sql"
+  ],
+  "objects": [
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "audit_events",
+        "audit_events_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\AUDIT_EVENTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "carrier_events",
+        "carrier_events_code_check"
+      ],
+      "file": "ECOMM\\TABLE\\CARRIER_EVENTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "carrier_events",
+        "carrier_events_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\CARRIER_EVENTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "carrier_events",
+        "carrier_events_shipment_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\CARRIER_EVENTS_SHIPMENT_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "cart_items",
+        "cart_items_cart_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\CART_ITEMS_CART_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "cart_items",
+        "cart_items_cart_product_key"
+      ],
+      "file": "ECOMM\\TABLE\\CART_ITEMS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "cart_items",
+        "cart_items_discount_check"
+      ],
+      "file": "ECOMM\\TABLE\\CART_ITEMS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "cart_items",
+        "cart_items_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\CART_ITEMS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "cart_items",
+        "cart_items_price_check"
+      ],
+      "file": "ECOMM\\TABLE\\CART_ITEMS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "cart_items",
+        "cart_items_product_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\CART_ITEMS_PRODUCT_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "cart_items",
+        "cart_items_quantity_check"
+      ],
+      "file": "ECOMM\\TABLE\\CART_ITEMS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "categories",
+        "categories_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\CATEGORIES.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "countries",
+        "countries_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\COUNTRIES.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "countries",
+        "countries_region_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\COUNTRIES_REGION_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "coupons",
+        "coupons_active_check"
+      ],
+      "file": "ECOMM\\TABLE\\COUPONS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "coupons",
+        "coupons_code_key"
+      ],
+      "file": "ECOMM\\TABLE\\COUPONS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "coupons",
+        "coupons_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\COUPONS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "coupons",
+        "coupons_promotion_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\COUPONS_PROMOTION_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "coupons",
+        "coupons_usage_check"
+      ],
+      "file": "ECOMM\\TABLE\\COUPONS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "coupons",
+        "coupons_window_check"
+      ],
+      "file": "ECOMM\\TABLE\\COUPONS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "customer_addresses",
+        "customer_addresses_country_code_check"
+      ],
+      "file": "ECOMM\\TABLE\\CUSTOMER_ADDRESSES.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "customer_addresses",
+        "customer_addresses_customer_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\CUSTOMER_ADDRESSES_CUSTOMER_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "customer_addresses",
+        "customer_addresses_default_check"
+      ],
+      "file": "ECOMM\\TABLE\\CUSTOMER_ADDRESSES.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "customer_addresses",
+        "customer_addresses_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\CUSTOMER_ADDRESSES.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "customer_addresses",
+        "customer_addresses_type_check"
+      ],
+      "file": "ECOMM\\TABLE\\CUSTOMER_ADDRESSES.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "customer_preferences",
+        "customer_preferences_customer_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\CUSTOMER_PREFERENCES_CUSTOMER_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "customer_preferences",
+        "customer_preferences_customer_key"
+      ],
+      "file": "ECOMM\\TABLE\\CUSTOMER_PREFERENCES.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "customer_preferences",
+        "customer_preferences_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\CUSTOMER_PREFERENCES.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "customers",
+        "customers_email_key"
+      ],
+      "file": "ECOMM\\TABLE\\CUSTOMERS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "customers",
+        "customers_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\CUSTOMERS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "departments",
+        "departments_location_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\DEPARTMENTS_LOCATION_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "departments",
+        "departments_name_key"
+      ],
+      "file": "ECOMM\\TABLE\\DEPARTMENTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "departments",
+        "departments_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\DEPARTMENTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "employees",
+        "employees_commission_check"
+      ],
+      "file": "ECOMM\\TABLE\\EMPLOYEES.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "employees",
+        "employees_department_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\EMPLOYEES_DEPARTMENT_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "employees",
+        "employees_email_key"
+      ],
+      "file": "ECOMM\\TABLE\\EMPLOYEES.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "employees",
+        "employees_job_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\EMPLOYEES_JOB_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "employees",
+        "employees_manager_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\EMPLOYEES_MANAGER_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "employees",
+        "employees_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\EMPLOYEES.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "employees",
+        "employees_salary_check"
+      ],
+      "file": "ECOMM\\TABLE\\EMPLOYEES.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "inventory",
+        "fk_inventory_product"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\FK_INVENTORY_PRODUCT.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "order_items",
+        "fk_order_items_order"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\FK_ORDER_ITEMS_ORDER.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "order_items",
+        "fk_order_items_product"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\FK_ORDER_ITEMS_PRODUCT.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "orders",
+        "fk_orders_customer"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\FK_ORDERS_CUSTOMER.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "payments",
+        "fk_payments_customer"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\FK_PAYMENTS_CUSTOMER.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "payments",
+        "fk_payments_order"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\FK_PAYMENTS_ORDER.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "products",
+        "fk_products_category"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\FK_PRODUCTS_CATEGORY.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "fraud_review_queue",
+        "fraud_review_queue_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\FRAUD_REVIEW_QUEUE.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "goods_receipts",
+        "goods_receipts_order_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\GOODS_RECEIPTS_ORDER_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "goods_receipts",
+        "goods_receipts_order_item_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\GOODS_RECEIPTS_ORDER_ITEM_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "goods_receipts",
+        "goods_receipts_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\GOODS_RECEIPTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "goods_receipts",
+        "goods_receipts_product_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\GOODS_RECEIPTS_PRODUCT_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "goods_receipts",
+        "goods_receipts_quantity_check"
+      ],
+      "file": "ECOMM\\TABLE\\GOODS_RECEIPTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "goods_receipts",
+        "goods_receipts_reference_key"
+      ],
+      "file": "ECOMM\\TABLE\\GOODS_RECEIPTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "inventory_audit_log",
+        "inventory_audit_log_inventory_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\INVENTORY_AUDIT_LOG_INVENTORY_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "inventory_audit_log",
+        "inventory_audit_log_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\INVENTORY_AUDIT_LOG.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "inventory",
+        "inventory_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\INVENTORY.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "inventory_reservations",
+        "inventory_reservations_inventory_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\INVENTORY_RESERVATIONS_INVENTORY_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "inventory_reservations",
+        "inventory_reservations_order_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\INVENTORY_RESERVATIONS_ORDER_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "inventory_reservations",
+        "inventory_reservations_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\INVENTORY_RESERVATIONS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "inventory_reservations",
+        "inventory_reservations_quantity_check"
+      ],
+      "file": "ECOMM\\TABLE\\INVENTORY_RESERVATIONS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "inventory_reservations",
+        "inventory_reservations_status_check"
+      ],
+      "file": "ECOMM\\TABLE\\INVENTORY_RESERVATIONS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "jobs",
+        "jobs_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\JOBS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "jobs",
+        "jobs_salary_range_check"
+      ],
+      "file": "ECOMM\\TABLE\\JOBS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "locations",
+        "locations_country_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\LOCATIONS_COUNTRY_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "locations",
+        "locations_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\LOCATIONS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "loyalty_accounts",
+        "loyalty_accounts_balance_check"
+      ],
+      "file": "ECOMM\\TABLE\\LOYALTY_ACCOUNTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "loyalty_accounts",
+        "loyalty_accounts_customer_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\LOYALTY_ACCOUNTS_CUSTOMER_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "loyalty_accounts",
+        "loyalty_accounts_customer_key"
+      ],
+      "file": "ECOMM\\TABLE\\LOYALTY_ACCOUNTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "loyalty_accounts",
+        "loyalty_accounts_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\LOYALTY_ACCOUNTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "loyalty_accounts",
+        "loyalty_accounts_tier_check"
+      ],
+      "file": "ECOMM\\TABLE\\LOYALTY_ACCOUNTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "loyalty_transactions",
+        "loyalty_transactions_account_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\LOYALTY_TRANSACTIONS_ACCOUNT_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "loyalty_transactions",
+        "loyalty_transactions_balance_check"
+      ],
+      "file": "ECOMM\\TABLE\\LOYALTY_TRANSACTIONS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "loyalty_transactions",
+        "loyalty_transactions_customer_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\LOYALTY_TRANSACTIONS_CUSTOMER_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "loyalty_transactions",
+        "loyalty_transactions_customer_reference_key"
+      ],
+      "file": "ECOMM\\TABLE\\LOYALTY_TRANSACTIONS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "loyalty_transactions",
+        "loyalty_transactions_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\LOYALTY_TRANSACTIONS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "loyalty_transactions",
+        "loyalty_transactions_type_check"
+      ],
+      "file": "ECOMM\\TABLE\\LOYALTY_TRANSACTIONS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "order_items",
+        "order_items_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\ORDER_ITEMS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "order_status_history",
+        "order_status_history_new_check"
+      ],
+      "file": "ECOMM\\TABLE\\ORDER_STATUS_HISTORY.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "order_status_history",
+        "order_status_history_order_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\ORDER_STATUS_HISTORY_ORDER_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "order_status_history",
+        "order_status_history_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\ORDER_STATUS_HISTORY.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "order_status_history",
+        "order_status_history_previous_check"
+      ],
+      "file": "ECOMM\\TABLE\\ORDER_STATUS_HISTORY.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "orders",
+        "orders_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\ORDERS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "payment_attempts",
+        "payment_attempts_idempotency_key"
+      ],
+      "file": "ECOMM\\TABLE\\PAYMENT_ATTEMPTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "payment_attempts",
+        "payment_attempts_number_check"
+      ],
+      "file": "ECOMM\\TABLE\\PAYMENT_ATTEMPTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "payment_attempts",
+        "payment_attempts_payment_attempt_key"
+      ],
+      "file": "ECOMM\\TABLE\\PAYMENT_ATTEMPTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "payment_attempts",
+        "payment_attempts_payment_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\PAYMENT_ATTEMPTS_PAYMENT_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "payment_attempts",
+        "payment_attempts_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\PAYMENT_ATTEMPTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "payment_attempts",
+        "payment_attempts_status_check"
+      ],
+      "file": "ECOMM\\TABLE\\PAYMENT_ATTEMPTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "payments",
+        "payments_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\PAYMENTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "price_list_items",
+        "price_list_items_list_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\PRICE_LIST_ITEMS_LIST_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "price_list_items",
+        "price_list_items_list_product_key"
+      ],
+      "file": "ECOMM\\TABLE\\PRICE_LIST_ITEMS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "price_list_items",
+        "price_list_items_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\PRICE_LIST_ITEMS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "price_list_items",
+        "price_list_items_price_check"
+      ],
+      "file": "ECOMM\\TABLE\\PRICE_LIST_ITEMS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "price_list_items",
+        "price_list_items_product_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\PRICE_LIST_ITEMS_PRODUCT_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "price_list_items",
+        "price_list_items_quantity_check"
+      ],
+      "file": "ECOMM\\TABLE\\PRICE_LIST_ITEMS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "price_list_items",
+        "price_list_items_window_check"
+      ],
+      "file": "ECOMM\\TABLE\\PRICE_LIST_ITEMS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "price_lists",
+        "price_lists_active_check"
+      ],
+      "file": "ECOMM\\TABLE\\PRICE_LISTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "price_lists",
+        "price_lists_name_key"
+      ],
+      "file": "ECOMM\\TABLE\\PRICE_LISTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "price_lists",
+        "price_lists_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\PRICE_LISTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "price_lists",
+        "price_lists_window_check"
+      ],
+      "file": "ECOMM\\TABLE\\PRICE_LISTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "product_attribute_values",
+        "product_attribute_values_attribute_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\PRODUCT_ATTRIBUTE_VALUES_ATTRIBUTE_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "product_attribute_values",
+        "product_attribute_values_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\PRODUCT_ATTRIBUTE_VALUES.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "product_attribute_values",
+        "product_attribute_values_product_attribute_key"
+      ],
+      "file": "ECOMM\\TABLE\\PRODUCT_ATTRIBUTE_VALUES.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "product_attribute_values",
+        "product_attribute_values_product_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\PRODUCT_ATTRIBUTE_VALUES_PRODUCT_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "product_attributes",
+        "product_attributes_data_type_check"
+      ],
+      "file": "ECOMM\\TABLE\\PRODUCT_ATTRIBUTES.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "product_attributes",
+        "product_attributes_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\PRODUCT_ATTRIBUTES.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "product_attributes",
+        "product_attributes_required_check"
+      ],
+      "file": "ECOMM\\TABLE\\PRODUCT_ATTRIBUTES.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "product_bundle_items",
+        "product_bundle_items_bundle_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\PRODUCT_BUNDLE_ITEMS_BUNDLE_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "product_bundle_items",
+        "product_bundle_items_bundle_product_key"
+      ],
+      "file": "ECOMM\\TABLE\\PRODUCT_BUNDLE_ITEMS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "product_bundle_items",
+        "product_bundle_items_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\PRODUCT_BUNDLE_ITEMS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "product_bundle_items",
+        "product_bundle_items_product_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\PRODUCT_BUNDLE_ITEMS_PRODUCT_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "product_bundle_items",
+        "product_bundle_items_quantity_check"
+      ],
+      "file": "ECOMM\\TABLE\\PRODUCT_BUNDLE_ITEMS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "product_bundles",
+        "product_bundles_active_check"
+      ],
+      "file": "ECOMM\\TABLE\\PRODUCT_BUNDLES.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "product_bundles",
+        "product_bundles_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\PRODUCT_BUNDLES.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "product_bundles",
+        "product_bundles_price_check"
+      ],
+      "file": "ECOMM\\TABLE\\PRODUCT_BUNDLES.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "product_images",
+        "product_images_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\PRODUCT_IMAGES.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "product_images",
+        "product_images_primary_check"
+      ],
+      "file": "ECOMM\\TABLE\\PRODUCT_IMAGES.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "product_images",
+        "product_images_product_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\PRODUCT_IMAGES_PRODUCT_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "product_images",
+        "product_images_sort_order_check"
+      ],
+      "file": "ECOMM\\TABLE\\PRODUCT_IMAGES.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "products",
+        "products_is_active_check"
+      ],
+      "file": "ECOMM\\TABLE\\PRODUCTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "products",
+        "products_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\PRODUCTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "products",
+        "products_price_check"
+      ],
+      "file": "ECOMM\\TABLE\\PRODUCTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "products",
+        "products_sku_key"
+      ],
+      "file": "ECOMM\\TABLE\\PRODUCTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "promotion_rules",
+        "promotion_rules_operator_check"
+      ],
+      "file": "ECOMM\\TABLE\\PROMOTION_RULES.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "promotion_rules",
+        "promotion_rules_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\PROMOTION_RULES.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "promotion_rules",
+        "promotion_rules_promotion_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\PROMOTION_RULES_PROMOTION_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "promotion_rules",
+        "promotion_rules_type_check"
+      ],
+      "file": "ECOMM\\TABLE\\PROMOTION_RULES.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "promotions",
+        "promotions_active_check"
+      ],
+      "file": "ECOMM\\TABLE\\PROMOTIONS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "promotions",
+        "promotions_discount_type_check"
+      ],
+      "file": "ECOMM\\TABLE\\PROMOTIONS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "promotions",
+        "promotions_discount_value_check"
+      ],
+      "file": "ECOMM\\TABLE\\PROMOTIONS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "promotions",
+        "promotions_name_key"
+      ],
+      "file": "ECOMM\\TABLE\\PROMOTIONS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "promotions",
+        "promotions_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\PROMOTIONS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "promotions",
+        "promotions_usage_check"
+      ],
+      "file": "ECOMM\\TABLE\\PROMOTIONS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "promotions",
+        "promotions_window_check"
+      ],
+      "file": "ECOMM\\TABLE\\PROMOTIONS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "purchase_order_items",
+        "purchase_order_items_amount_check"
+      ],
+      "file": "ECOMM\\TABLE\\PURCHASE_ORDER_ITEMS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "purchase_order_items",
+        "purchase_order_items_order_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\PURCHASE_ORDER_ITEMS_ORDER_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "purchase_order_items",
+        "purchase_order_items_order_product_key"
+      ],
+      "file": "ECOMM\\TABLE\\PURCHASE_ORDER_ITEMS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "purchase_order_items",
+        "purchase_order_items_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\PURCHASE_ORDER_ITEMS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "purchase_order_items",
+        "purchase_order_items_product_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\PURCHASE_ORDER_ITEMS_PRODUCT_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "purchase_order_items",
+        "purchase_order_items_quantity_check"
+      ],
+      "file": "ECOMM\\TABLE\\PURCHASE_ORDER_ITEMS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "purchase_order_items",
+        "purchase_order_items_supplier_product_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\PURCHASE_ORDER_ITEMS_SUPPLIER_PRODUCT_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "purchase_orders",
+        "purchase_orders_amount_check"
+      ],
+      "file": "ECOMM\\TABLE\\PURCHASE_ORDERS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "purchase_orders",
+        "purchase_orders_date_check"
+      ],
+      "file": "ECOMM\\TABLE\\PURCHASE_ORDERS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "purchase_orders",
+        "purchase_orders_number_key"
+      ],
+      "file": "ECOMM\\TABLE\\PURCHASE_ORDERS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "purchase_orders",
+        "purchase_orders_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\PURCHASE_ORDERS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "purchase_orders",
+        "purchase_orders_status_check"
+      ],
+      "file": "ECOMM\\TABLE\\PURCHASE_ORDERS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "purchase_orders",
+        "purchase_orders_supplier_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\PURCHASE_ORDERS_SUPPLIER_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "purchase_orders",
+        "purchase_orders_warehouse_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\PURCHASE_ORDERS_WAREHOUSE_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "refunds",
+        "refunds_amount_check"
+      ],
+      "file": "ECOMM\\TABLE\\REFUNDS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "refunds",
+        "refunds_idempotency_key"
+      ],
+      "file": "ECOMM\\TABLE\\REFUNDS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "refunds",
+        "refunds_payment_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\REFUNDS_PAYMENT_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "refunds",
+        "refunds_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\REFUNDS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "refunds",
+        "refunds_status_check"
+      ],
+      "file": "ECOMM\\TABLE\\REFUNDS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "regions",
+        "regions_name_key"
+      ],
+      "file": "ECOMM\\TABLE\\REGIONS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "regions",
+        "regions_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\REGIONS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "return_items",
+        "return_items_disposition_check"
+      ],
+      "file": "ECOMM\\TABLE\\RETURN_ITEMS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "return_items",
+        "return_items_order_item_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\RETURN_ITEMS_ORDER_ITEM_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "return_items",
+        "return_items_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\RETURN_ITEMS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "return_items",
+        "return_items_product_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\RETURN_ITEMS_PRODUCT_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "return_items",
+        "return_items_quantity_check"
+      ],
+      "file": "ECOMM\\TABLE\\RETURN_ITEMS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "return_items",
+        "return_items_refund_check"
+      ],
+      "file": "ECOMM\\TABLE\\RETURN_ITEMS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "return_items",
+        "return_items_request_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\RETURN_ITEMS_REQUEST_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "return_items",
+        "return_items_request_order_item_key"
+      ],
+      "file": "ECOMM\\TABLE\\RETURN_ITEMS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "return_requests",
+        "return_requests_authorization_key"
+      ],
+      "file": "ECOMM\\TABLE\\RETURN_REQUESTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "return_requests",
+        "return_requests_customer_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\RETURN_REQUESTS_CUSTOMER_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "return_requests",
+        "return_requests_order_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\RETURN_REQUESTS_ORDER_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "return_requests",
+        "return_requests_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\RETURN_REQUESTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "return_requests",
+        "return_requests_reason_check"
+      ],
+      "file": "ECOMM\\TABLE\\RETURN_REQUESTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "return_requests",
+        "return_requests_status_check"
+      ],
+      "file": "ECOMM\\TABLE\\RETURN_REQUESTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "shipment_items",
+        "shipment_items_order_item_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\SHIPMENT_ITEMS_ORDER_ITEM_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "shipment_items",
+        "shipment_items_order_item_key"
+      ],
+      "file": "ECOMM\\TABLE\\SHIPMENT_ITEMS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "shipment_items",
+        "shipment_items_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\SHIPMENT_ITEMS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "shipment_items",
+        "shipment_items_product_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\SHIPMENT_ITEMS_PRODUCT_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "shipment_items",
+        "shipment_items_quantity_check"
+      ],
+      "file": "ECOMM\\TABLE\\SHIPMENT_ITEMS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "shipment_items",
+        "shipment_items_shipment_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\SHIPMENT_ITEMS_SHIPMENT_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "shipments",
+        "shipments_order_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\SHIPMENTS_ORDER_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "shipments",
+        "shipments_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\SHIPMENTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "shipments",
+        "shipments_status_check"
+      ],
+      "file": "ECOMM\\TABLE\\SHIPMENTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "shipments",
+        "shipments_tracking_number_key"
+      ],
+      "file": "ECOMM\\TABLE\\SHIPMENTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "shipments",
+        "shipments_warehouse_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\SHIPMENTS_WAREHOUSE_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "shopping_carts",
+        "shopping_carts_customer_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\SHOPPING_CARTS_CUSTOMER_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "shopping_carts",
+        "shopping_carts_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\SHOPPING_CARTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "shopping_carts",
+        "shopping_carts_status_check"
+      ],
+      "file": "ECOMM\\TABLE\\SHOPPING_CARTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "stock_movements",
+        "stock_movements_inventory_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\STOCK_MOVEMENTS_INVENTORY_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "stock_movements",
+        "stock_movements_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\STOCK_MOVEMENTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "stock_movements",
+        "stock_movements_quantity_check"
+      ],
+      "file": "ECOMM\\TABLE\\STOCK_MOVEMENTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "stock_movements",
+        "stock_movements_type_check"
+      ],
+      "file": "ECOMM\\TABLE\\STOCK_MOVEMENTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "supplier_products",
+        "supplier_products_active_check"
+      ],
+      "file": "ECOMM\\TABLE\\SUPPLIER_PRODUCTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "supplier_products",
+        "supplier_products_cost_check"
+      ],
+      "file": "ECOMM\\TABLE\\SUPPLIER_PRODUCTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "supplier_products",
+        "supplier_products_lead_time_check"
+      ],
+      "file": "ECOMM\\TABLE\\SUPPLIER_PRODUCTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "supplier_products",
+        "supplier_products_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\SUPPLIER_PRODUCTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "supplier_products",
+        "supplier_products_product_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\SUPPLIER_PRODUCTS_PRODUCT_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "supplier_products",
+        "supplier_products_quantity_check"
+      ],
+      "file": "ECOMM\\TABLE\\SUPPLIER_PRODUCTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "supplier_products",
+        "supplier_products_supplier_fk"
+      ],
+      "file": "ECOMM\\REF_CONSTRAINT\\SUPPLIER_PRODUCTS_SUPPLIER_FK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "supplier_products",
+        "supplier_products_supplier_product_key"
+      ],
+      "file": "ECOMM\\TABLE\\SUPPLIER_PRODUCTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "supplier_products",
+        "supplier_products_supplier_sku_key"
+      ],
+      "file": "ECOMM\\TABLE\\SUPPLIER_PRODUCTS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "suppliers",
+        "suppliers_code_key"
+      ],
+      "file": "ECOMM\\TABLE\\SUPPLIERS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "suppliers",
+        "suppliers_lead_time_check"
+      ],
+      "file": "ECOMM\\TABLE\\SUPPLIERS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "suppliers",
+        "suppliers_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\SUPPLIERS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "suppliers",
+        "suppliers_status_check"
+      ],
+      "file": "ECOMM\\TABLE\\SUPPLIERS.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "warehouses",
+        "warehouses_capacity_check"
+      ],
+      "file": "ECOMM\\TABLE\\WAREHOUSES.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "warehouses",
+        "warehouses_code_key"
+      ],
+      "file": "ECOMM\\TABLE\\WAREHOUSES.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "warehouses",
+        "warehouses_pkey"
+      ],
+      "file": "ECOMM\\TABLE\\WAREHOUSES.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "constraint",
+      "identity": [
+        "ecomm",
+        "warehouses",
+        "warehouses_status_check"
+      ],
+      "file": "ECOMM\\TABLE\\WAREHOUSES.sql",
+      "installation": "embedded-in-table"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "audit_events_correlation_idx"
+      ],
+      "file": "ECOMM\\INDEX\\AUDIT_EVENTS_CORRELATION_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "audit_events_entity_idx"
+      ],
+      "file": "ECOMM\\INDEX\\AUDIT_EVENTS_ENTITY_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "audit_events_occurred_idx"
+      ],
+      "file": "ECOMM\\INDEX\\AUDIT_EVENTS_OCCURRED_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "audit_events_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\AUDIT_EVENTS_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "audit_events_type_idx"
+      ],
+      "file": "ECOMM\\INDEX\\AUDIT_EVENTS_TYPE_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "carrier_events_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\CARRIER_EVENTS_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "carrier_events_shipment_time_idx"
+      ],
+      "file": "ECOMM\\INDEX\\CARRIER_EVENTS_SHIPMENT_TIME_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "cart_items_cart_order_idx"
+      ],
+      "file": "ECOMM\\INDEX\\CART_ITEMS_CART_ORDER_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "cart_items_cart_product_key"
+      ],
+      "file": "ECOMM\\INDEX\\CART_ITEMS_CART_PRODUCT_KEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "cart_items_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\CART_ITEMS_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "cart_items_product_idx"
+      ],
+      "file": "ECOMM\\INDEX\\CART_ITEMS_PRODUCT_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "categories_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\CATEGORIES_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "countries_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\COUNTRIES_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "countries_region_idx"
+      ],
+      "file": "ECOMM\\INDEX\\COUNTRIES_REGION_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "coupons_code_ci_uq"
+      ],
+      "file": "ECOMM\\INDEX\\COUPONS_CODE_CI_UQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "coupons_code_key"
+      ],
+      "file": "ECOMM\\INDEX\\COUPONS_CODE_KEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "coupons_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\COUPONS_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "coupons_promotion_idx"
+      ],
+      "file": "ECOMM\\INDEX\\COUPONS_PROMOTION_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "customer_addresses_customer_sort_idx"
+      ],
+      "file": "ECOMM\\INDEX\\CUSTOMER_ADDRESSES_CUSTOMER_SORT_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "customer_addresses_default_uq"
+      ],
+      "file": "ECOMM\\INDEX\\CUSTOMER_ADDRESSES_DEFAULT_UQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "customer_addresses_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\CUSTOMER_ADDRESSES_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "customer_preferences_customer_key"
+      ],
+      "file": "ECOMM\\INDEX\\CUSTOMER_PREFERENCES_CUSTOMER_KEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "customer_preferences_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\CUSTOMER_PREFERENCES_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "customers_email_key"
+      ],
+      "file": "ECOMM\\INDEX\\CUSTOMERS_EMAIL_KEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "customers_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\CUSTOMERS_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "departments_location_idx"
+      ],
+      "file": "ECOMM\\INDEX\\DEPARTMENTS_LOCATION_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "departments_name_key"
+      ],
+      "file": "ECOMM\\INDEX\\DEPARTMENTS_NAME_KEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "departments_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\DEPARTMENTS_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "employees_department_idx"
+      ],
+      "file": "ECOMM\\INDEX\\EMPLOYEES_DEPARTMENT_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "employees_email_key"
+      ],
+      "file": "ECOMM\\INDEX\\EMPLOYEES_EMAIL_KEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "employees_job_idx"
+      ],
+      "file": "ECOMM\\INDEX\\EMPLOYEES_JOB_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "employees_manager_idx"
+      ],
+      "file": "ECOMM\\INDEX\\EMPLOYEES_MANAGER_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "employees_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\EMPLOYEES_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "fraud_review_queue_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\FRAUD_REVIEW_QUEUE_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "goods_receipts_order_item_idx"
+      ],
+      "file": "ECOMM\\INDEX\\GOODS_RECEIPTS_ORDER_ITEM_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "goods_receipts_order_received_idx"
+      ],
+      "file": "ECOMM\\INDEX\\GOODS_RECEIPTS_ORDER_RECEIVED_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "goods_receipts_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\GOODS_RECEIPTS_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "goods_receipts_product_idx"
+      ],
+      "file": "ECOMM\\INDEX\\GOODS_RECEIPTS_PRODUCT_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "goods_receipts_reference_key"
+      ],
+      "file": "ECOMM\\INDEX\\GOODS_RECEIPTS_REFERENCE_KEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "inventory_audit_log_inventory_changed_idx"
+      ],
+      "file": "ECOMM\\INDEX\\INVENTORY_AUDIT_LOG_INVENTORY_CHANGED_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "inventory_audit_log_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\INVENTORY_AUDIT_LOG_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "inventory_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\INVENTORY_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "inventory_reservations_active_uq"
+      ],
+      "file": "ECOMM\\INDEX\\INVENTORY_RESERVATIONS_ACTIVE_UQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "inventory_reservations_inventory_status_idx"
+      ],
+      "file": "ECOMM\\INDEX\\INVENTORY_RESERVATIONS_INVENTORY_STATUS_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "inventory_reservations_order_status_idx"
+      ],
+      "file": "ECOMM\\INDEX\\INVENTORY_RESERVATIONS_ORDER_STATUS_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "inventory_reservations_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\INVENTORY_RESERVATIONS_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "jobs_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\JOBS_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "locations_country_idx"
+      ],
+      "file": "ECOMM\\INDEX\\LOCATIONS_COUNTRY_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "locations_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\LOCATIONS_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "loyalty_accounts_customer_key"
+      ],
+      "file": "ECOMM\\INDEX\\LOYALTY_ACCOUNTS_CUSTOMER_KEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "loyalty_accounts_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\LOYALTY_ACCOUNTS_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "loyalty_transactions_account_idx"
+      ],
+      "file": "ECOMM\\INDEX\\LOYALTY_TRANSACTIONS_ACCOUNT_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "loyalty_transactions_customer_created_idx"
+      ],
+      "file": "ECOMM\\INDEX\\LOYALTY_TRANSACTIONS_CUSTOMER_CREATED_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "loyalty_transactions_customer_reference_key"
+      ],
+      "file": "ECOMM\\INDEX\\LOYALTY_TRANSACTIONS_CUSTOMER_REFERENCE_KEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "loyalty_transactions_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\LOYALTY_TRANSACTIONS_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "order_items_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\ORDER_ITEMS_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "order_status_history_order_changed_idx"
+      ],
+      "file": "ECOMM\\INDEX\\ORDER_STATUS_HISTORY_ORDER_CHANGED_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "order_status_history_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\ORDER_STATUS_HISTORY_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "orders_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\ORDERS_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "payment_attempts_idempotency_key"
+      ],
+      "file": "ECOMM\\INDEX\\PAYMENT_ATTEMPTS_IDEMPOTENCY_KEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "payment_attempts_payment_attempt_key"
+      ],
+      "file": "ECOMM\\INDEX\\PAYMENT_ATTEMPTS_PAYMENT_ATTEMPT_KEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "payment_attempts_payment_idx"
+      ],
+      "file": "ECOMM\\INDEX\\PAYMENT_ATTEMPTS_PAYMENT_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "payment_attempts_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\PAYMENT_ATTEMPTS_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "payments_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\PAYMENTS_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "price_list_items_list_product_key"
+      ],
+      "file": "ECOMM\\INDEX\\PRICE_LIST_ITEMS_LIST_PRODUCT_KEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "price_list_items_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\PRICE_LIST_ITEMS_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "price_list_items_product_effective_idx"
+      ],
+      "file": "ECOMM\\INDEX\\PRICE_LIST_ITEMS_PRODUCT_EFFECTIVE_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "price_lists_effective_idx"
+      ],
+      "file": "ECOMM\\INDEX\\PRICE_LISTS_EFFECTIVE_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "price_lists_name_ci_uq"
+      ],
+      "file": "ECOMM\\INDEX\\PRICE_LISTS_NAME_CI_UQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "price_lists_name_key"
+      ],
+      "file": "ECOMM\\INDEX\\PRICE_LISTS_NAME_KEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "price_lists_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\PRICE_LISTS_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "product_attribute_values_attribute_idx"
+      ],
+      "file": "ECOMM\\INDEX\\PRODUCT_ATTRIBUTE_VALUES_ATTRIBUTE_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "product_attribute_values_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\PRODUCT_ATTRIBUTE_VALUES_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "product_attribute_values_product_attribute_key"
+      ],
+      "file": "ECOMM\\INDEX\\PRODUCT_ATTRIBUTE_VALUES_PRODUCT_ATTRIBUTE_KEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "product_attributes_name_ci_uq"
+      ],
+      "file": "ECOMM\\INDEX\\PRODUCT_ATTRIBUTES_NAME_CI_UQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "product_attributes_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\PRODUCT_ATTRIBUTES_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "product_bundle_items_bundle_order_idx"
+      ],
+      "file": "ECOMM\\INDEX\\PRODUCT_BUNDLE_ITEMS_BUNDLE_ORDER_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "product_bundle_items_bundle_product_key"
+      ],
+      "file": "ECOMM\\INDEX\\PRODUCT_BUNDLE_ITEMS_BUNDLE_PRODUCT_KEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "product_bundle_items_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\PRODUCT_BUNDLE_ITEMS_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "product_bundle_items_product_idx"
+      ],
+      "file": "ECOMM\\INDEX\\PRODUCT_BUNDLE_ITEMS_PRODUCT_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "product_bundles_name_ci_uq"
+      ],
+      "file": "ECOMM\\INDEX\\PRODUCT_BUNDLES_NAME_CI_UQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "product_bundles_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\PRODUCT_BUNDLES_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "product_images_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\PRODUCT_IMAGES_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "product_images_primary_uq"
+      ],
+      "file": "ECOMM\\INDEX\\PRODUCT_IMAGES_PRIMARY_UQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "product_images_product_sort_idx"
+      ],
+      "file": "ECOMM\\INDEX\\PRODUCT_IMAGES_PRODUCT_SORT_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "products_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\PRODUCTS_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "products_sku_key"
+      ],
+      "file": "ECOMM\\INDEX\\PRODUCTS_SKU_KEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "promotion_rules_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\PROMOTION_RULES_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "promotion_rules_promotion_idx"
+      ],
+      "file": "ECOMM\\INDEX\\PROMOTION_RULES_PROMOTION_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "promotions_effective_idx"
+      ],
+      "file": "ECOMM\\INDEX\\PROMOTIONS_EFFECTIVE_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "promotions_name_ci_uq"
+      ],
+      "file": "ECOMM\\INDEX\\PROMOTIONS_NAME_CI_UQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "promotions_name_key"
+      ],
+      "file": "ECOMM\\INDEX\\PROMOTIONS_NAME_KEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "promotions_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\PROMOTIONS_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "purchase_order_items_order_order_idx"
+      ],
+      "file": "ECOMM\\INDEX\\PURCHASE_ORDER_ITEMS_ORDER_ORDER_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "purchase_order_items_order_product_key"
+      ],
+      "file": "ECOMM\\INDEX\\PURCHASE_ORDER_ITEMS_ORDER_PRODUCT_KEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "purchase_order_items_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\PURCHASE_ORDER_ITEMS_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "purchase_order_items_product_idx"
+      ],
+      "file": "ECOMM\\INDEX\\PURCHASE_ORDER_ITEMS_PRODUCT_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "purchase_order_items_supplier_product_idx"
+      ],
+      "file": "ECOMM\\INDEX\\PURCHASE_ORDER_ITEMS_SUPPLIER_PRODUCT_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "purchase_orders_number_key"
+      ],
+      "file": "ECOMM\\INDEX\\PURCHASE_ORDERS_NUMBER_KEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "purchase_orders_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\PURCHASE_ORDERS_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "purchase_orders_supplier_status_idx"
+      ],
+      "file": "ECOMM\\INDEX\\PURCHASE_ORDERS_SUPPLIER_STATUS_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "purchase_orders_warehouse_status_idx"
+      ],
+      "file": "ECOMM\\INDEX\\PURCHASE_ORDERS_WAREHOUSE_STATUS_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "refunds_idempotency_key"
+      ],
+      "file": "ECOMM\\INDEX\\REFUNDS_IDEMPOTENCY_KEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "refunds_payment_status_idx"
+      ],
+      "file": "ECOMM\\INDEX\\REFUNDS_PAYMENT_STATUS_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "refunds_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\REFUNDS_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "regions_name_key"
+      ],
+      "file": "ECOMM\\INDEX\\REGIONS_NAME_KEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "regions_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\REGIONS_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "return_items_order_item_idx"
+      ],
+      "file": "ECOMM\\INDEX\\RETURN_ITEMS_ORDER_ITEM_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "return_items_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\RETURN_ITEMS_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "return_items_product_idx"
+      ],
+      "file": "ECOMM\\INDEX\\RETURN_ITEMS_PRODUCT_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "return_items_request_disposition_idx"
+      ],
+      "file": "ECOMM\\INDEX\\RETURN_ITEMS_REQUEST_DISPOSITION_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "return_items_request_order_item_key"
+      ],
+      "file": "ECOMM\\INDEX\\RETURN_ITEMS_REQUEST_ORDER_ITEM_KEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "return_requests_authorization_key"
+      ],
+      "file": "ECOMM\\INDEX\\RETURN_REQUESTS_AUTHORIZATION_KEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "return_requests_customer_status_idx"
+      ],
+      "file": "ECOMM\\INDEX\\RETURN_REQUESTS_CUSTOMER_STATUS_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "return_requests_order_status_idx"
+      ],
+      "file": "ECOMM\\INDEX\\RETURN_REQUESTS_ORDER_STATUS_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "return_requests_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\RETURN_REQUESTS_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "shipment_items_order_item_key"
+      ],
+      "file": "ECOMM\\INDEX\\SHIPMENT_ITEMS_ORDER_ITEM_KEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "shipment_items_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\SHIPMENT_ITEMS_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "shipment_items_product_idx"
+      ],
+      "file": "ECOMM\\INDEX\\SHIPMENT_ITEMS_PRODUCT_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "shipment_items_shipment_order_idx"
+      ],
+      "file": "ECOMM\\INDEX\\SHIPMENT_ITEMS_SHIPMENT_ORDER_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "shipments_carrier_status_idx"
+      ],
+      "file": "ECOMM\\INDEX\\SHIPMENTS_CARRIER_STATUS_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "shipments_order_status_idx"
+      ],
+      "file": "ECOMM\\INDEX\\SHIPMENTS_ORDER_STATUS_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "shipments_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\SHIPMENTS_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "shipments_tracking_number_key"
+      ],
+      "file": "ECOMM\\INDEX\\SHIPMENTS_TRACKING_NUMBER_KEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "shipments_warehouse_status_idx"
+      ],
+      "file": "ECOMM\\INDEX\\SHIPMENTS_WAREHOUSE_STATUS_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "shopping_carts_active_customer_uq"
+      ],
+      "file": "ECOMM\\INDEX\\SHOPPING_CARTS_ACTIVE_CUSTOMER_UQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "shopping_carts_customer_status_idx"
+      ],
+      "file": "ECOMM\\INDEX\\SHOPPING_CARTS_CUSTOMER_STATUS_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "shopping_carts_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\SHOPPING_CARTS_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "stock_movements_inventory_created_idx"
+      ],
+      "file": "ECOMM\\INDEX\\STOCK_MOVEMENTS_INVENTORY_CREATED_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "stock_movements_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\STOCK_MOVEMENTS_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "supplier_products_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\SUPPLIER_PRODUCTS_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "supplier_products_product_active_idx"
+      ],
+      "file": "ECOMM\\INDEX\\SUPPLIER_PRODUCTS_PRODUCT_ACTIVE_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "supplier_products_sku_ci_uq"
+      ],
+      "file": "ECOMM\\INDEX\\SUPPLIER_PRODUCTS_SKU_CI_UQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "supplier_products_supplier_product_key"
+      ],
+      "file": "ECOMM\\INDEX\\SUPPLIER_PRODUCTS_SUPPLIER_PRODUCT_KEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "supplier_products_supplier_sku_key"
+      ],
+      "file": "ECOMM\\INDEX\\SUPPLIER_PRODUCTS_SUPPLIER_SKU_KEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "suppliers_code_ci_uq"
+      ],
+      "file": "ECOMM\\INDEX\\SUPPLIERS_CODE_CI_UQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "suppliers_code_key"
+      ],
+      "file": "ECOMM\\INDEX\\SUPPLIERS_CODE_KEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "suppliers_email_ci_uq"
+      ],
+      "file": "ECOMM\\INDEX\\SUPPLIERS_EMAIL_CI_UQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "suppliers_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\SUPPLIERS_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "suppliers_status_name_idx"
+      ],
+      "file": "ECOMM\\INDEX\\SUPPLIERS_STATUS_NAME_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "warehouses_code_ci_uq"
+      ],
+      "file": "ECOMM\\INDEX\\WAREHOUSES_CODE_CI_UQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "warehouses_code_key"
+      ],
+      "file": "ECOMM\\INDEX\\WAREHOUSES_CODE_KEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "warehouses_pkey"
+      ],
+      "file": "ECOMM\\INDEX\\WAREHOUSES_PKEY.sql",
+      "installation": "created-by-table-constraint"
+    },
+    {
+      "family": "index",
+      "identity": [
+        "ecomm",
+        "warehouses_status_idx"
+      ],
+      "file": "ECOMM\\INDEX\\WAREHOUSES_STATUS_IDX.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "audit_events"
+      ],
+      "file": "ECOMM\\TABLE\\AUDIT_EVENTS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "carrier_events"
+      ],
+      "file": "ECOMM\\TABLE\\CARRIER_EVENTS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "cart_items"
+      ],
+      "file": "ECOMM\\TABLE\\CART_ITEMS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "categories"
+      ],
+      "file": "ECOMM\\TABLE\\CATEGORIES.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "countries"
+      ],
+      "file": "ECOMM\\TABLE\\COUNTRIES.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "coupons"
+      ],
+      "file": "ECOMM\\TABLE\\COUPONS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "customer_addresses"
+      ],
+      "file": "ECOMM\\TABLE\\CUSTOMER_ADDRESSES.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "customer_lifetime_value_v"
+      ],
+      "file": "ECOMM\\VIEW\\CUSTOMER_LIFETIME_VALUE_V.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "customer_preferences"
+      ],
+      "file": "ECOMM\\TABLE\\CUSTOMER_PREFERENCES.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "customers"
+      ],
+      "file": "ECOMM\\TABLE\\CUSTOMERS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "departments"
+      ],
+      "file": "ECOMM\\TABLE\\DEPARTMENTS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "employee_directory_v"
+      ],
+      "file": "ECOMM\\VIEW\\EMPLOYEE_DIRECTORY_V.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "employees"
+      ],
+      "file": "ECOMM\\TABLE\\EMPLOYEES.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "fraud_review_queue"
+      ],
+      "file": "ECOMM\\TABLE\\FRAUD_REVIEW_QUEUE.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "goods_receipts"
+      ],
+      "file": "ECOMM\\TABLE\\GOODS_RECEIPTS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "inventory"
+      ],
+      "file": "ECOMM\\TABLE\\INVENTORY.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "inventory_audit_log"
+      ],
+      "file": "ECOMM\\TABLE\\INVENTORY_AUDIT_LOG.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "inventory_reservations"
+      ],
+      "file": "ECOMM\\TABLE\\INVENTORY_RESERVATIONS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "jobs"
+      ],
+      "file": "ECOMM\\TABLE\\JOBS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "locations"
+      ],
+      "file": "ECOMM\\TABLE\\LOCATIONS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "loyalty_accounts"
+      ],
+      "file": "ECOMM\\TABLE\\LOYALTY_ACCOUNTS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "loyalty_transactions"
+      ],
+      "file": "ECOMM\\TABLE\\LOYALTY_TRANSACTIONS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "order_items"
+      ],
+      "file": "ECOMM\\TABLE\\ORDER_ITEMS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "order_status_history"
+      ],
+      "file": "ECOMM\\TABLE\\ORDER_STATUS_HISTORY.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "orders"
+      ],
+      "file": "ECOMM\\TABLE\\ORDERS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "payment_attempts"
+      ],
+      "file": "ECOMM\\TABLE\\PAYMENT_ATTEMPTS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "payments"
+      ],
+      "file": "ECOMM\\TABLE\\PAYMENTS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "price_list_items"
+      ],
+      "file": "ECOMM\\TABLE\\PRICE_LIST_ITEMS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "price_lists"
+      ],
+      "file": "ECOMM\\TABLE\\PRICE_LISTS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "product_attribute_values"
+      ],
+      "file": "ECOMM\\TABLE\\PRODUCT_ATTRIBUTE_VALUES.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "product_attributes"
+      ],
+      "file": "ECOMM\\TABLE\\PRODUCT_ATTRIBUTES.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "product_bundle_items"
+      ],
+      "file": "ECOMM\\TABLE\\PRODUCT_BUNDLE_ITEMS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "product_bundles"
+      ],
+      "file": "ECOMM\\TABLE\\PRODUCT_BUNDLES.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "product_images"
+      ],
+      "file": "ECOMM\\TABLE\\PRODUCT_IMAGES.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "product_sales_mv"
+      ],
+      "file": "ECOMM\\VIEW\\PRODUCT_SALES_MV.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "products"
+      ],
+      "file": "ECOMM\\TABLE\\PRODUCTS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "promotion_rules"
+      ],
+      "file": "ECOMM\\TABLE\\PROMOTION_RULES.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "promotions"
+      ],
+      "file": "ECOMM\\TABLE\\PROMOTIONS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "purchase_order_items"
+      ],
+      "file": "ECOMM\\TABLE\\PURCHASE_ORDER_ITEMS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "purchase_orders"
+      ],
+      "file": "ECOMM\\TABLE\\PURCHASE_ORDERS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "refunds"
+      ],
+      "file": "ECOMM\\TABLE\\REFUNDS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "regions"
+      ],
+      "file": "ECOMM\\TABLE\\REGIONS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "return_items"
+      ],
+      "file": "ECOMM\\TABLE\\RETURN_ITEMS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "return_requests"
+      ],
+      "file": "ECOMM\\TABLE\\RETURN_REQUESTS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "shipment_items"
+      ],
+      "file": "ECOMM\\TABLE\\SHIPMENT_ITEMS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "shipments"
+      ],
+      "file": "ECOMM\\TABLE\\SHIPMENTS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "shopping_carts"
+      ],
+      "file": "ECOMM\\TABLE\\SHOPPING_CARTS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "stock_movements"
+      ],
+      "file": "ECOMM\\TABLE\\STOCK_MOVEMENTS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "supplier_products"
+      ],
+      "file": "ECOMM\\TABLE\\SUPPLIER_PRODUCTS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "suppliers"
+      ],
+      "file": "ECOMM\\TABLE\\SUPPLIERS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "relation",
+      "identity": [
+        "ecomm",
+        "warehouses"
+      ],
+      "file": "ECOMM\\TABLE\\WAREHOUSES.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "add_order_item",
+        "IN p_order_id bigint, IN p_product_id bigint, IN p_quantity numeric, IN p_unit_price numeric"
+      ],
+      "file": "ECOMM\\PROCEDURE\\ADD_ORDER_ITEM.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "add_purchase_order_item",
+        "IN p_purchase_order_id bigint, IN p_supplier_product_id bigint, IN p_quantity integer"
+      ],
+      "file": "ECOMM\\PROCEDURE\\ADD_PURCHASE_ORDER_ITEM.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "add_return_item",
+        "IN p_return_request_id bigint, IN p_order_item_id bigint, IN p_product_id bigint, IN p_quantity integer"
+      ],
+      "file": "ECOMM\\PROCEDURE\\ADD_RETURN_ITEM.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "add_shipment_item",
+        "IN p_shipment_id bigint, IN p_order_item_id bigint, IN p_product_id bigint, IN p_quantity integer"
+      ],
+      "file": "ECOMM\\PROCEDURE\\ADD_SHIPMENT_ITEM.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "adjust_stock",
+        "IN p_inventory_id bigint, IN p_quantity_delta numeric, IN p_reason text, IN p_performed_by text"
+      ],
+      "file": "ECOMM\\PROCEDURE\\ADJUST_STOCK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "approve_purchase_order",
+        "IN p_purchase_order_id bigint, IN p_approved_by text"
+      ],
+      "file": "ECOMM\\PROCEDURE\\APPROVE_PURCHASE_ORDER.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "assign_manager",
+        "p_employee_id bigint, p_manager_id bigint, p_effective_date timestamp without time zone, p_notes character varying, p_force_flag character, p_correlation_id bytea"
+      ],
+      "file": "ECOMM\\FUNCTION\\ASSIGN_MANAGER__6_ARGS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "assign_manager",
+        "p_employee_id bigint, p_manager_id bigint"
+      ],
+      "file": "ECOMM\\FUNCTION\\ASSIGN_MANAGER.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "assign_tracking",
+        "IN p_shipment_id bigint, IN p_tracking_number text, IN p_estimated_delivery_at timestamp with time zone"
+      ],
+      "file": "ECOMM\\PROCEDURE\\ASSIGN_TRACKING.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "authorize_return",
+        "IN p_return_request_id bigint, IN p_approved text, IN p_reviewed_by text, IN p_review_notes text"
+      ],
+      "file": "ECOMM\\PROCEDURE\\AUTHORIZE_RETURN.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "calculate_tier",
+        "p_points_balance bigint"
+      ],
+      "file": "ECOMM\\FUNCTION\\CALCULATE_TIER.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "cancel_order",
+        "IN p_order_id bigint, IN p_reason text, IN p_changed_by text"
+      ],
+      "file": "ECOMM\\PROCEDURE\\CANCEL_ORDER.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "cancel_purchase_order",
+        "IN p_purchase_order_id bigint, IN p_reason text"
+      ],
+      "file": "ECOMM\\PROCEDURE\\CANCEL_PURCHASE_ORDER.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "cancel_return",
+        "IN p_return_request_id bigint, IN p_reason text"
+      ],
+      "file": "ECOMM\\PROCEDURE\\CANCEL_RETURN.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "cancel_shipment",
+        "IN p_shipment_id bigint, IN p_reason text"
+      ],
+      "file": "ECOMM\\PROCEDURE\\CANCEL_SHIPMENT.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "close_purchase_order",
+        "IN p_purchase_order_id bigint"
+      ],
+      "file": "ECOMM\\PROCEDURE\\CLOSE_PURCHASE_ORDER.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "complete_return",
+        "IN p_return_request_id bigint"
+      ],
+      "file": "ECOMM\\PROCEDURE\\COMPLETE_RETURN.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "create_purchase_order",
+        "p_supplier_id bigint, p_warehouse_id bigint, p_expected_date date, p_tax_amount numeric, p_shipping_amount numeric, p_created_by text"
+      ],
+      "file": "ECOMM\\FUNCTION\\CREATE_PURCHASE_ORDER.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "create_return",
+        "p_order_id bigint, p_customer_id bigint, p_return_reason text, p_customer_notes text"
+      ],
+      "file": "ECOMM\\FUNCTION\\CREATE_RETURN.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "create_shipment",
+        "p_order_id bigint, p_warehouse_id bigint, p_carrier_code text, p_service_level text, p_tracking_number text, p_estimated_delivery_at timestamp with time zone"
+      ],
+      "file": "ECOMM\\FUNCTION\\CREATE_SHIPMENT.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "dispatch_shipment",
+        "IN p_shipment_id bigint, IN p_shipped_at timestamp with time zone"
+      ],
+      "file": "ECOMM\\PROCEDURE\\DISPATCH_SHIPMENT.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "get_effective_price",
+        "p_product_id bigint, p_quantity numeric, p_customer_id bigint, p_coupon_code text, p_as_of timestamp with time zone"
+      ],
+      "file": "ECOMM\\FUNCTION\\GET_EFFECTIVE_PRICE.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "migration_missing_customer_lifetime_value_v",
+        ""
+      ],
+      "file": "ECOMM\\FUNCTION\\MIGRATION_MISSING_CUSTOMER_LIFETIME_VALUE_V.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "migration_missing_product_sales_mv",
+        ""
+      ],
+      "file": "ECOMM\\FUNCTION\\MIGRATION_MISSING_PRODUCT_SALES_MV.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "promote_employee",
+        "p_employee_id bigint, p_raise_pct double precision, p_new_job_id character varying, p_effective_date timestamp without time zone, p_bonus_amount numeric, p_justification text, p_approved_by integer, p_review_ts timestamp with time zone, p_priority_score real"
+      ],
+      "file": "ECOMM\\FUNCTION\\PROMOTE_EMPLOYEE__9_ARGS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "promote_employee",
+        "p_employee_id bigint, p_raise_pct numeric"
+      ],
+      "file": "ECOMM\\FUNCTION\\PROMOTE_EMPLOYEE.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "queue_fraud_review",
+        "p_payment_id bigint, p_order_id bigint, p_customer_id bigint, p_risk_score numeric, p_risk_reason text"
+      ],
+      "file": "ECOMM\\FUNCTION\\QUEUE_FRAUD_REVIEW.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "ready_shipment",
+        "IN p_shipment_id bigint"
+      ],
+      "file": "ECOMM\\PROCEDURE\\READY_SHIPMENT.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "receive_goods",
+        "p_purchase_order_id bigint, p_purchase_order_item_id bigint, p_received_quantity integer, p_rejected_quantity integer, p_receipt_reference text, p_received_by text, p_received_at timestamp with time zone, p_notes text"
+      ],
+      "file": "ECOMM\\FUNCTION\\RECEIVE_GOODS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "receive_return",
+        "IN p_return_request_id bigint, IN p_received_at timestamp with time zone, IN p_received_by text"
+      ],
+      "file": "ECOMM\\PROCEDURE\\RECEIVE_RETURN.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "receive_stock",
+        "IN p_inventory_id bigint, IN p_quantity numeric, IN p_reference text, IN p_performed_by text"
+      ],
+      "file": "ECOMM\\PROCEDURE\\RECEIVE_STOCK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "record_carrier_event",
+        "p_shipment_id bigint, p_event_code text, p_event_description text, p_event_location text, p_event_time timestamp with time zone"
+      ],
+      "file": "ECOMM\\FUNCTION\\RECORD_CARRIER_EVENT.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "record_payment",
+        "p_order_id bigint, p_customer_id bigint, p_payment_method text, p_amount numeric, p_paid_at timestamp with time zone, p_confirmation text, p_processor_transaction_id text, p_payment_status text, p_failure_reason text"
+      ],
+      "file": "ECOMM\\FUNCTION\\RECORD_PAYMENT.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "release_stock",
+        "IN p_reservation_id bigint, IN p_reason text, IN p_performed_by text"
+      ],
+      "file": "ECOMM\\PROCEDURE\\RELEASE_STOCK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "request_refund",
+        "p_payment_id bigint, p_amount numeric, p_reason text, p_idempotency_key text"
+      ],
+      "file": "ECOMM\\FUNCTION\\REQUEST_REFUND.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "reserve_stock",
+        "p_inventory_id bigint, p_order_id bigint, p_quantity numeric, p_expires_at timestamp with time zone, p_performed_by text"
+      ],
+      "file": "ECOMM\\FUNCTION\\RESERVE_STOCK.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "retry_payment",
+        "p_payment_id bigint, p_idempotency_key text"
+      ],
+      "file": "ECOMM\\FUNCTION\\RETRY_PAYMENT.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "review_fraud",
+        "IN p_fraud_review_id bigint, IN p_decision text, IN p_reviewer text, IN p_notes text"
+      ],
+      "file": "ECOMM\\PROCEDURE\\REVIEW_FRAUD.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "set_item_disposition",
+        "IN p_return_request_id bigint, IN p_return_item_id bigint, IN p_disposition text, IN p_item_condition text, IN p_refund_amount numeric"
+      ],
+      "file": "ECOMM\\PROCEDURE\\SET_ITEM_DISPOSITION.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "submit_order",
+        "p_customer_id bigint, p_cart_id bigint, p_total_amount numeric, p_requested_by text"
+      ],
+      "file": "ECOMM\\FUNCTION\\SUBMIT_ORDER.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "submit_purchase_order",
+        "IN p_purchase_order_id bigint"
+      ],
+      "file": "ECOMM\\PROCEDURE\\SUBMIT_PURCHASE_ORDER.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "update_payment_status",
+        "IN p_payment_id bigint, IN p_status text, IN p_confirmation text, IN p_failure_reason text, IN p_paid_at timestamp with time zone"
+      ],
+      "file": "ECOMM\\PROCEDURE\\UPDATE_PAYMENT_STATUS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "update_refund_status",
+        "IN p_refund_id bigint, IN p_status text, IN p_processor_refund_id text"
+      ],
+      "file": "ECOMM\\PROCEDURE\\UPDATE_REFUND_STATUS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "update_status",
+        "IN p_order_id bigint, IN p_new_status text, IN p_changed_by text, IN p_notes text"
+      ],
+      "file": "ECOMM\\PROCEDURE\\UPDATE_STATUS.sql",
+      "installation": "included"
+    },
+    {
+      "family": "routine",
+      "identity": [
+        "ecomm",
+        "validate_coupon",
+        "p_coupon_code text, p_customer_id bigint, p_subtotal numeric, p_as_of timestamp with time zone"
+      ],
+      "file": "ECOMM\\FUNCTION\\VALIDATE_COUPON.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "audit_event_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\AUDIT_EVENT_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "carrier_event_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\CARRIER_EVENT_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "cart_item_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\CART_ITEM_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "category_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\CATEGORY_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "coupon_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\COUPON_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "customer_address_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\CUSTOMER_ADDRESS_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "customer_preference_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\CUSTOMER_PREFERENCE_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "customer_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\CUSTOMER_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "department_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\DEPARTMENT_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "employees2_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\EMPLOYEES2_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "employees_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\EMPLOYEES_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "fraud_review_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\FRAUD_REVIEW_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "goods_receipt_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\GOODS_RECEIPT_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "inventory_audit_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\INVENTORY_AUDIT_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "inventory_reservation_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\INVENTORY_RESERVATION_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "inventory_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\INVENTORY_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "location_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\LOCATION_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "loyalty_account_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\LOYALTY_ACCOUNT_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "loyalty_transaction_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\LOYALTY_TRANSACTION_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "order_item_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\ORDER_ITEM_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "order_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\ORDER_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "order_status_history_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\ORDER_STATUS_HISTORY_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "payment_attempt_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\PAYMENT_ATTEMPT_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "payment_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\PAYMENT_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "price_list_item_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\PRICE_LIST_ITEM_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "price_list_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\PRICE_LIST_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "product_attribute_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\PRODUCT_ATTRIBUTE_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "product_attribute_value_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\PRODUCT_ATTRIBUTE_VALUE_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "product_bundle_item_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\PRODUCT_BUNDLE_ITEM_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "product_bundle_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\PRODUCT_BUNDLE_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "product_image_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\PRODUCT_IMAGE_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "product_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\PRODUCT_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "promotion_rule_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\PROMOTION_RULE_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "promotion_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\PROMOTION_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "purchase_order_item_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\PURCHASE_ORDER_ITEM_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "purchase_order_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\PURCHASE_ORDER_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "refund_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\REFUND_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "region_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\REGION_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "return_item_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\RETURN_ITEM_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "return_request_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\RETURN_REQUEST_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "shipment_item_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\SHIPMENT_ITEM_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "shipment_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\SHIPMENT_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "shopping_cart_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\SHOPPING_CART_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "stock_movement_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\STOCK_MOVEMENT_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "supplier_product_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\SUPPLIER_PRODUCT_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "supplier_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\SUPPLIER_SEQ.sql",
+      "installation": "included"
+    },
+    {
+      "family": "sequence",
+      "identity": [
+        "ecomm",
+        "warehouse_seq"
+      ],
+      "file": "ECOMM\\SEQUENCE\\WAREHOUSE_SEQ.sql",
+      "installation": "included"
+    }
+  ],
+  "sql_sha256": {
+    "ECOMM\\FUNCTION\\ASSIGN_MANAGER.sql": "365803556116037b941ed64af87f2e00c96731ac0c23fb79724b407a3bc17cca",
+    "ECOMM\\FUNCTION\\ASSIGN_MANAGER__6_ARGS.sql": "bfbc860636b1384b30fc9e1aac6a622a7be7fc4d776ef0b77bbbb20ad5abc5d4",
+    "ECOMM\\FUNCTION\\CALCULATE_TIER.sql": "fa2903c9df8adaa5ad826f278ac236e0fa1ce095409055865b416123d4c2ae5d",
+    "ECOMM\\FUNCTION\\CREATE_PURCHASE_ORDER.sql": "fc20c848652b7d49d7ad6b8688752ce5730a87a5010dcf2e22c49e7768cd6636",
+    "ECOMM\\FUNCTION\\CREATE_RETURN.sql": "0c3e782187a06274fa54838c3dada9485e439cf5801a63dd26bbb6447baa5fa1",
+    "ECOMM\\FUNCTION\\CREATE_SHIPMENT.sql": "f44464280bcff0e786cde1d7d957b3a3245f1da59f0713861d5bf70db9126f13",
+    "ECOMM\\FUNCTION\\GET_EFFECTIVE_PRICE.sql": "3cccce912f1b5c85d55ae1cdb9124902bba2f114f11ad4fcd160a46789174f01",
+    "ECOMM\\FUNCTION\\MIGRATION_MISSING_CUSTOMER_LIFETIME_VALUE_V.sql": "c137c8f81db7a972a87ed2b8d9e4d4fa8c8f1e7389d29c5f01dd5872129a6776",
+    "ECOMM\\FUNCTION\\MIGRATION_MISSING_PRODUCT_SALES_MV.sql": "e4248b10a158f4d88b0dcf4232a240bcafa280529e4a722d18d9dbeec085280b",
+    "ECOMM\\FUNCTION\\PROMOTE_EMPLOYEE.sql": "8a3ea74fc0a724db4d0cef61f40853e33f73fe7a8afe58159fbe156e104b1b40",
+    "ECOMM\\FUNCTION\\PROMOTE_EMPLOYEE__9_ARGS.sql": "b140e13dfa538b82cbae3c665ebdb291e1521e2579e9a70a2ff605ced0a26e85",
+    "ECOMM\\FUNCTION\\QUEUE_FRAUD_REVIEW.sql": "ef3e0b4634e994b6aa2f51b42d25cfd99354289afa620dd2029a2862c8ad440b",
+    "ECOMM\\FUNCTION\\RECEIVE_GOODS.sql": "bd6711ae10a9640ea9791ef2cb89236ed9ff759fba10ab3d78ec78a14f3e72e8",
+    "ECOMM\\FUNCTION\\RECORD_CARRIER_EVENT.sql": "2ac30e1bb2f7ca02a150f8f37aa89e3205e60d8fba2d253b6d73bfb6bdff1c8f",
+    "ECOMM\\FUNCTION\\RECORD_PAYMENT.sql": "0da86369b9c58385cc7b35e9305d8ec40933414b1734d52d5de8b87575189917",
+    "ECOMM\\FUNCTION\\REQUEST_REFUND.sql": "48de35281743b75db9559561de1bfac299d8071479c918698f589c6d7b37d914",
+    "ECOMM\\FUNCTION\\RESERVE_STOCK.sql": "04b643e1ba73fd70c4465403a01c904dea45e9721d3e71f550ee66a1cf3589ba",
+    "ECOMM\\FUNCTION\\RETRY_PAYMENT.sql": "83715fa4f40cf59ba29911f0dfdb3734172e069b69b624484b27060f7350e2ef",
+    "ECOMM\\FUNCTION\\SUBMIT_ORDER.sql": "1c326575d2281f6ffd61ece33c37442986bc2c120d64b037ffbf1774888c3e86",
+    "ECOMM\\FUNCTION\\VALIDATE_COUPON.sql": "eb72cc1e1c3b78821add3a0855d07c4c170bc97f97bd4b9a97d0751581fab7fc",
+    "ECOMM\\INDEX\\AUDIT_EVENTS_CORRELATION_IDX.sql": "0d6e747e38d51df14ed2744cb0548be28480cd8f1be12ce490d323e193899f1f",
+    "ECOMM\\INDEX\\AUDIT_EVENTS_ENTITY_IDX.sql": "563c4a86baeece0aae921956b90f2c5e1e027aa96db57d8354bc8d5b91e7992a",
+    "ECOMM\\INDEX\\AUDIT_EVENTS_OCCURRED_IDX.sql": "0e71abd8bc43a0bbc63c425fc015b968010eda25774159a854847b6d4893fb2a",
+    "ECOMM\\INDEX\\AUDIT_EVENTS_PKEY.sql": "61bcaf3820e3ff59a8172e19bfbece7d7f630b131b10c1197185200a0b229dec",
+    "ECOMM\\INDEX\\AUDIT_EVENTS_TYPE_IDX.sql": "2b55fd3321a25586963a184dcb5d36baafeac602316f88e8c9ef30eb4103935a",
+    "ECOMM\\INDEX\\CARRIER_EVENTS_PKEY.sql": "5bbef5bc89fc0601cb1d954130ee4bf23ce97ffeb922c28f19387ddb8c67a444",
+    "ECOMM\\INDEX\\CARRIER_EVENTS_SHIPMENT_TIME_IDX.sql": "37dad87e5f06613cd0902750e82b6d58b5a2bc60841fc1f1d840b4bcc0a7fb95",
+    "ECOMM\\INDEX\\CART_ITEMS_CART_ORDER_IDX.sql": "8643ff8c181feb1b9fab709b65b47c608e2ff3326a736b30d057707bc8f261d1",
+    "ECOMM\\INDEX\\CART_ITEMS_CART_PRODUCT_KEY.sql": "1f8eb3680b134c4489f8cf0e3170d6935eb0e8210ae72db5fc86fbd07e25bdf5",
+    "ECOMM\\INDEX\\CART_ITEMS_PKEY.sql": "ef445015ea84720de410ccfda67dbbadded9313c22f43360c73180a2262d0ce3",
+    "ECOMM\\INDEX\\CART_ITEMS_PRODUCT_IDX.sql": "98041a43b735778483d6fe42ccd048dc89eade23f31a869cee30900f6dad1b2a",
+    "ECOMM\\INDEX\\CATEGORIES_PKEY.sql": "cae6fbdddfb5aa20c7056f45db85cab60a30db5c0c8e62e13e47bd048b74f2ce",
+    "ECOMM\\INDEX\\COUNTRIES_PKEY.sql": "c03283526b6fd1b958b109e7ca3e03ab6d41e24b92ee78f180f671eab928726d",
+    "ECOMM\\INDEX\\COUNTRIES_REGION_IDX.sql": "d1784c7f88c86d194812f4af06708ab7d4fbaab1686c3ac4bc1a8ea3544f6eea",
+    "ECOMM\\INDEX\\COUPONS_CODE_CI_UQ.sql": "36d24ff59e658d766e11cc401dc935e5c462fe28d12db54d51715987a2955649",
+    "ECOMM\\INDEX\\COUPONS_CODE_KEY.sql": "4fc1b356544982f5b9e378b8900a0f1ef99589549aa5d21c71bcfa821e632ce2",
+    "ECOMM\\INDEX\\COUPONS_PKEY.sql": "65210fea0268c3a66a9f5548f96dd805694a4610f1a1f788791fb77ad5bd736b",
+    "ECOMM\\INDEX\\COUPONS_PROMOTION_IDX.sql": "b8948cd6817289a25254c0df3ce27693a6776114696a92900283b6cda2472f51",
+    "ECOMM\\INDEX\\CUSTOMERS_EMAIL_KEY.sql": "3d76d5c6e702b70c0a4542e4a04d8f1c7462879a3dc165ac3ec4e29ed605c4ce",
+    "ECOMM\\INDEX\\CUSTOMERS_PKEY.sql": "1c6e43c5031530b95fc840d8ea6b755b3798f6ad473eadb6371a6e9987863d6b",
+    "ECOMM\\INDEX\\CUSTOMER_ADDRESSES_CUSTOMER_SORT_IDX.sql": "b456f7815b4e4b1ac53e04099fc3900b7843d11ae3a3522e942778492a4bbfd2",
+    "ECOMM\\INDEX\\CUSTOMER_ADDRESSES_DEFAULT_UQ.sql": "a5cfe64fd07aa138e905d5f8ece6ed48aa4277cc6c749273455663bafbdac6a8",
+    "ECOMM\\INDEX\\CUSTOMER_ADDRESSES_PKEY.sql": "22ff6affca9fffd0a899b512813dd475df564bfc2283c458264880a524df898d",
+    "ECOMM\\INDEX\\CUSTOMER_PREFERENCES_CUSTOMER_KEY.sql": "e57b7c20e86499c66b91f3e9118e4a3738b6120124b427f67c72a68ad6ad7d12",
+    "ECOMM\\INDEX\\CUSTOMER_PREFERENCES_PKEY.sql": "182f4c3d366306c95e24cd5ba0d1630d3580abe9ca11b4a3dbb34d5fbd3161e3",
+    "ECOMM\\INDEX\\DEPARTMENTS_LOCATION_IDX.sql": "5a8a15a55beffa462f92dc54bf316e4f44311248b8c6041b5ddcad5acf5ecf04",
+    "ECOMM\\INDEX\\DEPARTMENTS_NAME_KEY.sql": "247aae735be170edb0f19bc03039f63fccf321550271a4dafcf830de69edef4f",
+    "ECOMM\\INDEX\\DEPARTMENTS_PKEY.sql": "14f44982c15a01f71a5d49e83e0a47cb77781cc58313de8ef5f3e1a77817da2f",
+    "ECOMM\\INDEX\\EMPLOYEES_DEPARTMENT_IDX.sql": "dad517495d3dc715111cbf8ebe3a950dc30f066100b0aa238f35ec2c6b1b08d1",
+    "ECOMM\\INDEX\\EMPLOYEES_EMAIL_KEY.sql": "672db937d5db955808c297e6de2695edf95049da85ab1bf8e41eff9d4429b00b",
+    "ECOMM\\INDEX\\EMPLOYEES_JOB_IDX.sql": "c76acd1c08de7c65a6c1e84f61acd714c6310f5eb53f97b8c89ebf295e310078",
+    "ECOMM\\INDEX\\EMPLOYEES_MANAGER_IDX.sql": "808cd20486939cb28b2420a6eec38d0a9fd64e9c98280645afa14b9b56da5c89",
+    "ECOMM\\INDEX\\EMPLOYEES_PKEY.sql": "5751cfe68eaa82c7e5853b13dfd5c98ecd9cc37c6891cf8b2797e57f09c1bb67",
+    "ECOMM\\INDEX\\FRAUD_REVIEW_QUEUE_PKEY.sql": "7bda31296dd8ff0f18b6d09128f6d99b3b5d49dbd359d2f673a258f472eb73fb",
+    "ECOMM\\INDEX\\GOODS_RECEIPTS_ORDER_ITEM_IDX.sql": "8c46bb96f932929ee2bba6953ea48a1eb0cd2a30816a4eed0ef57a585a62edae",
+    "ECOMM\\INDEX\\GOODS_RECEIPTS_ORDER_RECEIVED_IDX.sql": "93d335212ba596f42c66a72cff352f193f6393cd3a2b193afee44b59e1419417",
+    "ECOMM\\INDEX\\GOODS_RECEIPTS_PKEY.sql": "8070368d3ec191a2dc1453737509574c4d9fbe020650336911f7ea022c9b716e",
+    "ECOMM\\INDEX\\GOODS_RECEIPTS_PRODUCT_IDX.sql": "9e7bdb5347dd41afd4c70e4f3b9af2d3142ebaf8a14510ed54ccfb96ea442749",
+    "ECOMM\\INDEX\\GOODS_RECEIPTS_REFERENCE_KEY.sql": "2982c71a5e0a213fb490b0b71b3c1be72d0806b83c785b49e20f46f66a6037b9",
+    "ECOMM\\INDEX\\INVENTORY_AUDIT_LOG_INVENTORY_CHANGED_IDX.sql": "d1ee37cc79e7add88e4797e4f1c961d5c2ec42b20c7acd0badc87ca53f952dd5",
+    "ECOMM\\INDEX\\INVENTORY_AUDIT_LOG_PKEY.sql": "e7451189e171c81fe3bb282904daee1f13007941de718d9525454579b1c9ca42",
+    "ECOMM\\INDEX\\INVENTORY_PKEY.sql": "a2289db0376c45e2002489673d165912b43ae39e63e8200cb3e8c11f9a29f6e6",
+    "ECOMM\\INDEX\\INVENTORY_RESERVATIONS_ACTIVE_UQ.sql": "8fb4da74bf525ff605718a8927dd96c1e54183440f04c1e66139c8222604fc29",
+    "ECOMM\\INDEX\\INVENTORY_RESERVATIONS_INVENTORY_STATUS_IDX.sql": "8ef1b012fa0f150ff8121fecfcf623a616a965ad3f465c8dde58307d8c9bcf26",
+    "ECOMM\\INDEX\\INVENTORY_RESERVATIONS_ORDER_STATUS_IDX.sql": "79dcbe3f71fe836f63ca9e28eef9e748e2eecaadf6293b7b8fe926f1204d2c2c",
+    "ECOMM\\INDEX\\INVENTORY_RESERVATIONS_PKEY.sql": "93d844850514738807eaefea9c9bd6378e0d3829cbd21d85654cbca9584ee03a",
+    "ECOMM\\INDEX\\JOBS_PKEY.sql": "6dbd32fe34194238ad252c0f6c7784322815297172655a36f8008a15d934d58b",
+    "ECOMM\\INDEX\\LOCATIONS_COUNTRY_IDX.sql": "a9924a4fef769302304df5455aa35af4cb5900a07a3b603f2ecb4698aba4eb46",
+    "ECOMM\\INDEX\\LOCATIONS_PKEY.sql": "87092194ccec38d5ee2971c2266085ff3e5fc1361cfecee0ea3062dba9fdbfb7",
+    "ECOMM\\INDEX\\LOYALTY_ACCOUNTS_CUSTOMER_KEY.sql": "defa25cdff5aff13c8780b99a48ebf938b07fbc8d31469106d7c0262dc6f5168",
+    "ECOMM\\INDEX\\LOYALTY_ACCOUNTS_PKEY.sql": "e48f9e67359c4a91e0bcbd2612c60d4a6bfed98caf0ca9c326bd0d39c36dac49",
+    "ECOMM\\INDEX\\LOYALTY_TRANSACTIONS_ACCOUNT_IDX.sql": "4fe3328151a0a3c9fe01da7c434e4ab8052d72bf94287e38a4cbe5ebdff6bf9d",
+    "ECOMM\\INDEX\\LOYALTY_TRANSACTIONS_CUSTOMER_CREATED_IDX.sql": "d9ba0c7acea4dd3a2762a9e836313738bf0d27778bf0a83a97396fa213851953",
+    "ECOMM\\INDEX\\LOYALTY_TRANSACTIONS_CUSTOMER_REFERENCE_KEY.sql": "e4f343a24d1b329c014c2e0f8c45d4327280b7b93bf03b2fa15e1af4e0662fe9",
+    "ECOMM\\INDEX\\LOYALTY_TRANSACTIONS_PKEY.sql": "a0ea484ce7b6602e4c970822dea32faab3b55b768ad14ade3e67a4f8512a43fe",
+    "ECOMM\\INDEX\\ORDERS_PKEY.sql": "80d9cfaaba7377bd2027bbefa09cd71a9a29c8474cb1ca6b3cb8e5b59990a353",
+    "ECOMM\\INDEX\\ORDER_ITEMS_PKEY.sql": "3ed893319c62479104e1c12727982e76391197adcd003450993132eb0593bf60",
+    "ECOMM\\INDEX\\ORDER_STATUS_HISTORY_ORDER_CHANGED_IDX.sql": "c12e4c78f555cd96dfe4cb55d8b24ae7b56c57d53e83a748c4b33f109eb4663a",
+    "ECOMM\\INDEX\\ORDER_STATUS_HISTORY_PKEY.sql": "36f9d72aef9529d8e2d3c3a290989add7ca4eb1e7b65159ae96bc33e6d2c8896",
+    "ECOMM\\INDEX\\PAYMENTS_PKEY.sql": "273e296f3f7aba2b358de15ac113021d7dc4ad8a81cf426d343e50d6e3d644a4",
+    "ECOMM\\INDEX\\PAYMENT_ATTEMPTS_IDEMPOTENCY_KEY.sql": "3551f5c1b0c6c4737f418bebc69456042e77e4fb8c4e83e541f8561ddd1c6355",
+    "ECOMM\\INDEX\\PAYMENT_ATTEMPTS_PAYMENT_ATTEMPT_KEY.sql": "0573e362f0a3a57eadacd83691351a8feb3450298085d233458dd4427b029f4b",
+    "ECOMM\\INDEX\\PAYMENT_ATTEMPTS_PAYMENT_IDX.sql": "cc7c1a5f3ec2d75ba99279a9bbbba1997d11b9a138d7226a09c12fecf32f6fce",
+    "ECOMM\\INDEX\\PAYMENT_ATTEMPTS_PKEY.sql": "9848a6c5cc03f53ce23fbff43ecd1083fd88537f6ccb9cedfae2f392cc58d4d2",
+    "ECOMM\\INDEX\\PRICE_LISTS_EFFECTIVE_IDX.sql": "859fdb34d888ccb1980c2b68b9ea703e9e74762c9d658a883de736e24b49badd",
+    "ECOMM\\INDEX\\PRICE_LISTS_NAME_CI_UQ.sql": "99a7322a706f7a8d9f386f769d4f83cedea3e44484b602f839adc9f203070f8f",
+    "ECOMM\\INDEX\\PRICE_LISTS_NAME_KEY.sql": "38f6bb4b47830a30218202a73c043d430f2aac2e0686ddb81c7ab67eb8b34d89",
+    "ECOMM\\INDEX\\PRICE_LISTS_PKEY.sql": "9e9cf8da1adc4b80ccee1e11763c90f679e13af9c8fe24c6d9780072d12f2c01",
+    "ECOMM\\INDEX\\PRICE_LIST_ITEMS_LIST_PRODUCT_KEY.sql": "f147927bd1167b5b7f50a564194a5bc8a679b7ae584471328a2ea4d34abd534d",
+    "ECOMM\\INDEX\\PRICE_LIST_ITEMS_PKEY.sql": "e511df4c974ae26663b5ef4c5e130ed0ca3bfc30df579fe02f9d7cc239ae4ac1",
+    "ECOMM\\INDEX\\PRICE_LIST_ITEMS_PRODUCT_EFFECTIVE_IDX.sql": "3d66c58fc6ec0c6c30cb33e60d195a2b79def8e02e7dd3acefff89280dac9606",
+    "ECOMM\\INDEX\\PRODUCTS_PKEY.sql": "814d0ef26b029b3ecd2a8d43d17affb3393de273d9c68457b187a1c6ad7a2c9a",
+    "ECOMM\\INDEX\\PRODUCTS_SKU_KEY.sql": "a46eb3109439f3c3746d6997d6be605965be06d6fc679593bf9c1c389e3aedc6",
+    "ECOMM\\INDEX\\PRODUCT_ATTRIBUTES_NAME_CI_UQ.sql": "29078959ecd675bd7787ed54682f5a70399e0d12553558da9c41d4b869e918f6",
+    "ECOMM\\INDEX\\PRODUCT_ATTRIBUTES_PKEY.sql": "debb753ed85da81d34cbe35eec9e185b2388f011835a43b16d166128ca64a1df",
+    "ECOMM\\INDEX\\PRODUCT_ATTRIBUTE_VALUES_ATTRIBUTE_IDX.sql": "798769ba8b111d6d1d93e9be66f354773904c6adecbb9ed421ab01c4329c8123",
+    "ECOMM\\INDEX\\PRODUCT_ATTRIBUTE_VALUES_PKEY.sql": "37f78ac44cd1f422112fe9e4c9e7f28233421d103bed1566ba598deb5eee8343",
+    "ECOMM\\INDEX\\PRODUCT_ATTRIBUTE_VALUES_PRODUCT_ATTRIBUTE_KEY.sql": "b70ae79ebb4ecd457aab54df1922504e6c57bdbe303604713174bad071f2560c",
+    "ECOMM\\INDEX\\PRODUCT_BUNDLES_NAME_CI_UQ.sql": "20edc5bf9715b0cd00e2362a4b7ea6515218148c3faae7b1677bdb4b688daeec",
+    "ECOMM\\INDEX\\PRODUCT_BUNDLES_PKEY.sql": "233f3bdf3eb68c8a32058ac26b8a3ce7d0792ae86c14f7a4193c146e61077580",
+    "ECOMM\\INDEX\\PRODUCT_BUNDLE_ITEMS_BUNDLE_ORDER_IDX.sql": "49b6979bd545dbe9958db1f0ec08b74c294f285b82cce9868a75fc0db4eb6668",
+    "ECOMM\\INDEX\\PRODUCT_BUNDLE_ITEMS_BUNDLE_PRODUCT_KEY.sql": "99116eb074befef261adf7e66119cac60d2d71d4e4a20996c1807ff762b586a8",
+    "ECOMM\\INDEX\\PRODUCT_BUNDLE_ITEMS_PKEY.sql": "b477841d2bd3794eac7e10a6863e23252a6a5f357f0541c5e25a21605526c547",
+    "ECOMM\\INDEX\\PRODUCT_BUNDLE_ITEMS_PRODUCT_IDX.sql": "727c48d4a74abf81d00a239b0ac2354b7bbc4d8563e06c49b50b38d73bafe347",
+    "ECOMM\\INDEX\\PRODUCT_IMAGES_PKEY.sql": "c15fde8647af99fe02fe19c74b835ade4c0151c3e877a34efc1b5426cae443c2",
+    "ECOMM\\INDEX\\PRODUCT_IMAGES_PRIMARY_UQ.sql": "3e5c6dd34b3eaa4b4ab93619e03a954aacf8f9d08af6fc9a37ad3213b1b49263",
+    "ECOMM\\INDEX\\PRODUCT_IMAGES_PRODUCT_SORT_IDX.sql": "5b58de9fffeac73c5faf5ccc063cbe92749493d15fd0e31e7ffc2962b1e63cc4",
+    "ECOMM\\INDEX\\PROMOTIONS_EFFECTIVE_IDX.sql": "929582f0081b3cd5ece5e747267d7ffaec837fe8749391d221e29c33481199fb",
+    "ECOMM\\INDEX\\PROMOTIONS_NAME_CI_UQ.sql": "457bb73b26807bf6c08b363970b87ebd95f9e23e495806648180ff861657ff55",
+    "ECOMM\\INDEX\\PROMOTIONS_NAME_KEY.sql": "62439e43b4b21d3a817d95b46303fbbc2aa4dff7466138b6ff675287dac7e88f",
+    "ECOMM\\INDEX\\PROMOTIONS_PKEY.sql": "3d99a5f654b3d24e323b860f76b798c07a0be607a1b64fb6578a924c9abb2864",
+    "ECOMM\\INDEX\\PROMOTION_RULES_PKEY.sql": "4bfde8144b1d4839bf41003bde034ef0197978df9246b5000f25b8bf531fa5cc",
+    "ECOMM\\INDEX\\PROMOTION_RULES_PROMOTION_IDX.sql": "9e6302b02769099ffcf62eb4c1d91ae11e2dc8e59c4c31712d5bec3ca2572807",
+    "ECOMM\\INDEX\\PURCHASE_ORDERS_NUMBER_KEY.sql": "e0176811db2ef7f6b6bc3cf0ee8c39957435380a5ddff48d01be3b914b302d37",
+    "ECOMM\\INDEX\\PURCHASE_ORDERS_PKEY.sql": "d1f3e38669a142b8b24eadc30732a51f306424fbd414b01bacb33221a0dbe1fc",
+    "ECOMM\\INDEX\\PURCHASE_ORDERS_SUPPLIER_STATUS_IDX.sql": "94d64f15a500fd815ee4cab786d678719b9f6320b73b27eb8c629783290e97bf",
+    "ECOMM\\INDEX\\PURCHASE_ORDERS_WAREHOUSE_STATUS_IDX.sql": "90485c8786a6a6bd7bd1419e83a2c61ac728935d1f369f9947a8828c6a9c4f67",
+    "ECOMM\\INDEX\\PURCHASE_ORDER_ITEMS_ORDER_ORDER_IDX.sql": "47c6e509c6d799ef8d5574fd7650f23d3dcd29ba8cce03fec5a69487e8ad3032",
+    "ECOMM\\INDEX\\PURCHASE_ORDER_ITEMS_ORDER_PRODUCT_KEY.sql": "b47b93a63bab6c0a4d6a3fbeab862cc6ca8020729bed00336c57abcab90b238f",
+    "ECOMM\\INDEX\\PURCHASE_ORDER_ITEMS_PKEY.sql": "0bca73ab7d1bf8107be14f3c0a2e382b8c3aaf6498ac288cc13594b5bf33e5ed",
+    "ECOMM\\INDEX\\PURCHASE_ORDER_ITEMS_PRODUCT_IDX.sql": "b3560371c54f5df43d7806712dfbeab382611e8b63c402f2c3a3a1864af58d09",
+    "ECOMM\\INDEX\\PURCHASE_ORDER_ITEMS_SUPPLIER_PRODUCT_IDX.sql": "209d76b25c1156a5a56184e96b366b0fa94a91a22367cd09b4dfbf191dac45a5",
+    "ECOMM\\INDEX\\REFUNDS_IDEMPOTENCY_KEY.sql": "183cea3cae61035b54b6c9913aac0f4268915504d31c17438edd269352f1a0b0",
+    "ECOMM\\INDEX\\REFUNDS_PAYMENT_STATUS_IDX.sql": "821548e790b57e09fda9967547056026175399f2d86189f6fbf38dd35e0aaf31",
+    "ECOMM\\INDEX\\REFUNDS_PKEY.sql": "18a2ec679c0f0acef7f03e9e4719db49cf489bb96d77000c6fae57921d861382",
+    "ECOMM\\INDEX\\REGIONS_NAME_KEY.sql": "0420583deb0fa15ac47fc0fded0fabc0171f75a4f61c70790119893acaa1a71d",
+    "ECOMM\\INDEX\\REGIONS_PKEY.sql": "d4eaa3e6cd895d413f57996ddcf890c161083ff6b21df95c06174e8176d8157c",
+    "ECOMM\\INDEX\\RETURN_ITEMS_ORDER_ITEM_IDX.sql": "cb5ba2bbed2132bf9b0be99df70437034f0cbb1f2df6dded006c08166b7b1a0e",
+    "ECOMM\\INDEX\\RETURN_ITEMS_PKEY.sql": "3df79314abdbf03636fbcecf67b46d6513e02fd8d877baf5070959abac6b52a8",
+    "ECOMM\\INDEX\\RETURN_ITEMS_PRODUCT_IDX.sql": "69634f2ceeb40b53d3d8e84771739f80b019e7527a82a6beb3522015ae7a7088",
+    "ECOMM\\INDEX\\RETURN_ITEMS_REQUEST_DISPOSITION_IDX.sql": "083d8ab6086d42ae2fca9e703f47a9402f470bb5ad5861f5db28acab23600fb3",
+    "ECOMM\\INDEX\\RETURN_ITEMS_REQUEST_ORDER_ITEM_KEY.sql": "39148f702a3fd03dd01201c4a03e7f8cdbc64eae702b75a6e3104cd9de78021d",
+    "ECOMM\\INDEX\\RETURN_REQUESTS_AUTHORIZATION_KEY.sql": "fb5228ec3ee06b09b62357f3023777aa8d2e0cec53d618a763fda6d93fc07d06",
+    "ECOMM\\INDEX\\RETURN_REQUESTS_CUSTOMER_STATUS_IDX.sql": "2e35627bdabcea2df9ab5f5413fa978ce472e0aac225cd1b7506610109a00fca",
+    "ECOMM\\INDEX\\RETURN_REQUESTS_ORDER_STATUS_IDX.sql": "3124a9dd516c62042e3be2c0809a7022765730ed356c66af219d4af401f14825",
+    "ECOMM\\INDEX\\RETURN_REQUESTS_PKEY.sql": "c823f558885c60065305fd4d315717c4dd5a14324a6b3bd87471acdc38b30d74",
+    "ECOMM\\INDEX\\SHIPMENTS_CARRIER_STATUS_IDX.sql": "7ab074d4de92023d88addf1e95b448376e466508c852008fa1c582f6e69b1319",
+    "ECOMM\\INDEX\\SHIPMENTS_ORDER_STATUS_IDX.sql": "f358fe7fe7ccdca900ebebffabe9237dea2ef3d5db20fc991b1c2518792c7a9a",
+    "ECOMM\\INDEX\\SHIPMENTS_PKEY.sql": "8722e01917d18b1601a03921449485540a59eb7da500a4995613d93c740596ea",
+    "ECOMM\\INDEX\\SHIPMENTS_TRACKING_NUMBER_KEY.sql": "44f633eeb08296a4fc9ba449b15ffa635cd5d091c38145fd579cbadf1c1fb6eb",
+    "ECOMM\\INDEX\\SHIPMENTS_WAREHOUSE_STATUS_IDX.sql": "2d1085643d21c851eb7b1d0c41b0b666ad729bfbf7e1680647cbc2ba55100bcc",
+    "ECOMM\\INDEX\\SHIPMENT_ITEMS_ORDER_ITEM_KEY.sql": "29cbf9bf717ce609d093279e6109834373ca7a3ea1a434ff0717c0ea7034cc36",
+    "ECOMM\\INDEX\\SHIPMENT_ITEMS_PKEY.sql": "761d6a7c01396f13221a7466dab74bea87f664b40a6570177e6ba3613edf78b9",
+    "ECOMM\\INDEX\\SHIPMENT_ITEMS_PRODUCT_IDX.sql": "66cc1069d7142b3db12f3c48a1671d6e76540b82020b01bf7c5fb048471602e1",
+    "ECOMM\\INDEX\\SHIPMENT_ITEMS_SHIPMENT_ORDER_IDX.sql": "9257de8f8b51cb30f7df3d7f24b7ab847ae3ee986ed2e960c62357bbcfc991e2",
+    "ECOMM\\INDEX\\SHOPPING_CARTS_ACTIVE_CUSTOMER_UQ.sql": "d2817085fe525745979d8de3e83ac630a1ffe76cd2f88491d5bd7f9f95624160",
+    "ECOMM\\INDEX\\SHOPPING_CARTS_CUSTOMER_STATUS_IDX.sql": "d776caa85f99582939baefbaf34e1a59c7e73f3818e60376e38f720485d2ecb7",
+    "ECOMM\\INDEX\\SHOPPING_CARTS_PKEY.sql": "c7de53e038207c63c7caa477f3b32ea48768376f1a0be3752f37a39ed6e2acda",
+    "ECOMM\\INDEX\\STOCK_MOVEMENTS_INVENTORY_CREATED_IDX.sql": "562a79473a661d35b63fd333aa90079d8cb6e475bd782ef1f8dd4264415bcd27",
+    "ECOMM\\INDEX\\STOCK_MOVEMENTS_PKEY.sql": "e7c402b90553a3cd2549c6152e9a72701e02294bc94076402edd33dab9ceca69",
+    "ECOMM\\INDEX\\SUPPLIERS_CODE_CI_UQ.sql": "36bc023353844909c2b959e16c3d64fc3c8593f9c8545e2832f76d10a2e1626a",
+    "ECOMM\\INDEX\\SUPPLIERS_CODE_KEY.sql": "0ee9ba8f7c17034e4fd146eae5713c6a8b470f68c13ab80f3f807e1e2d19028d",
+    "ECOMM\\INDEX\\SUPPLIERS_EMAIL_CI_UQ.sql": "d2c0b37b156f469d009c0b251e821dcdbc0f6e919612e1aa80e3ada7eece9b00",
+    "ECOMM\\INDEX\\SUPPLIERS_PKEY.sql": "5a99b4b703ee33bb6349a585b653128ed5fdcddba50a63c086505484f2c196b9",
+    "ECOMM\\INDEX\\SUPPLIERS_STATUS_NAME_IDX.sql": "867af1f16bc9c1fdc7d0fba3caedb70b0f28286987a04287e7c0899a6b935c29",
+    "ECOMM\\INDEX\\SUPPLIER_PRODUCTS_PKEY.sql": "832326ce4ee2a623f99ca11a62eda2fe187f4978607331b8fb7ef8455a82b518",
+    "ECOMM\\INDEX\\SUPPLIER_PRODUCTS_PRODUCT_ACTIVE_IDX.sql": "22d026bf9fd533f2948175c7d7a7b369142269534436c954abdfda5bf8dd7e66",
+    "ECOMM\\INDEX\\SUPPLIER_PRODUCTS_SKU_CI_UQ.sql": "89aa57577939b7d8f48b85dc71a9760e95a29426d9afd5b17bbfdd83a69b328e",
+    "ECOMM\\INDEX\\SUPPLIER_PRODUCTS_SUPPLIER_PRODUCT_KEY.sql": "cf4d1dc2ee221d0f8994099db644949126259e6374c1a1fe862ff6509ed8f100",
+    "ECOMM\\INDEX\\SUPPLIER_PRODUCTS_SUPPLIER_SKU_KEY.sql": "6311aa49fcfa2afcfbd11ff9ea2389d9a0584a688072f600a788c5be3c71e7d9",
+    "ECOMM\\INDEX\\WAREHOUSES_CODE_CI_UQ.sql": "be2759cffd2925de3b68c54ec6ccacb497150eec7ba36a8075ae632ad6ade90e",
+    "ECOMM\\INDEX\\WAREHOUSES_CODE_KEY.sql": "b267c33cd4cabb43008d822db74a540ab9d1a3783255ea39c6e11aaf42e0e511",
+    "ECOMM\\INDEX\\WAREHOUSES_PKEY.sql": "90ef6a21d85c6244e8e25b2aafec9e2afcd5914b354427fcc946143319e1a758",
+    "ECOMM\\INDEX\\WAREHOUSES_STATUS_IDX.sql": "ebf786b38d0410790681a2156d8ab53b007f76435daf1d5f1aa36f49b850e9b9",
+    "ECOMM\\PROCEDURE\\ADD_ORDER_ITEM.sql": "38a2ad1588abcdc30696f0a5e51a79ffc479da870faf7e6af22fa9fef12c2966",
+    "ECOMM\\PROCEDURE\\ADD_PURCHASE_ORDER_ITEM.sql": "3d0fc8f0ab5c500cdd4c3bd1cadd45732bfd9f9b4482d9e896f955f8397c574a",
+    "ECOMM\\PROCEDURE\\ADD_RETURN_ITEM.sql": "b27fcb12abdb78831c0cf54220b0d4e997a6fc73e59778a47f0e37b9237faf03",
+    "ECOMM\\PROCEDURE\\ADD_SHIPMENT_ITEM.sql": "0d2e3dc39c067676aa03fa4f9573138adb746a01dd1647fda2126a6193d0b698",
+    "ECOMM\\PROCEDURE\\ADJUST_STOCK.sql": "5d2e0fe3f088113c0ca3e7bb465b74e6f95ee1ba4751f9be657e7ed0c86d6a0c",
+    "ECOMM\\PROCEDURE\\APPROVE_PURCHASE_ORDER.sql": "e24065c78a3e2f7c09097427b69d3839dfc8716860b6f4d1ae050d0697c99f62",
+    "ECOMM\\PROCEDURE\\ASSIGN_TRACKING.sql": "57274789a6f666c6a1dfe1d0bb5b478e0b2c57c07f9254b91d83add4e5df9405",
+    "ECOMM\\PROCEDURE\\AUTHORIZE_RETURN.sql": "e34266187eba94e9479d83089ffd605b8981e3f2a3739dcb43eb1b5d49fd0c70",
+    "ECOMM\\PROCEDURE\\CANCEL_ORDER.sql": "f53a9f7571423d65ad4cbb1249c7fc3899d13f55cd11a7d168ae431b704528cd",
+    "ECOMM\\PROCEDURE\\CANCEL_PURCHASE_ORDER.sql": "8c14be68318b48dc55c43b2941809c781b7c0a265f72464bff68077802a8a4ee",
+    "ECOMM\\PROCEDURE\\CANCEL_RETURN.sql": "3f832d189a7d5f539f45bfb87412ed792937a272dcc25ef542e6882d8155d5d3",
+    "ECOMM\\PROCEDURE\\CANCEL_SHIPMENT.sql": "bb17299be75e720eff9a105cb1a60b5f67f8c9aade6dd5b5b52aff5f3d897db7",
+    "ECOMM\\PROCEDURE\\CLOSE_PURCHASE_ORDER.sql": "4ecdfe7bd154c71bbe5b3b851ec22c719f886127163df99b69432dfbd2823530",
+    "ECOMM\\PROCEDURE\\COMPLETE_RETURN.sql": "1954c934d643df369642ea9a952364b09a46a4fba55060b91efb2c02c975e7bf",
+    "ECOMM\\PROCEDURE\\DISPATCH_SHIPMENT.sql": "e787189f672dcf8de26fb9e8b2a17ebf1530653cdbae8e6dbd5f3550e41012d0",
+    "ECOMM\\PROCEDURE\\READY_SHIPMENT.sql": "b91741c4365919f954ff0bfbf5ad087c77775b72cd511e0caaadef232341cd7e",
+    "ECOMM\\PROCEDURE\\RECEIVE_RETURN.sql": "4155633f4ab2b6bc4f958bae4191682d58115e7daf1bd995830a4fe9eeb13592",
+    "ECOMM\\PROCEDURE\\RECEIVE_STOCK.sql": "0ecb0665b4e7e24cdadf4b0b4da177a5450f38345eb1c222e0d52d8609a00b0d",
+    "ECOMM\\PROCEDURE\\RELEASE_STOCK.sql": "3864942c601fd6da2d7fe101183d5eb626d6f48fbe1501b125b169ec4ba1df88",
+    "ECOMM\\PROCEDURE\\REVIEW_FRAUD.sql": "45cb41749cd3ae0489f0687822311deeabc4e6cda114e611f4f37bc30e087599",
+    "ECOMM\\PROCEDURE\\SET_ITEM_DISPOSITION.sql": "325c080ca7b661204833ed414c1b875ada96377e59b8e5bfd24711e829221bb9",
+    "ECOMM\\PROCEDURE\\SUBMIT_PURCHASE_ORDER.sql": "a39060bbddce0c81efcba76876439c1157bb2fc6f425698aa207f6a5b9e0595c",
+    "ECOMM\\PROCEDURE\\UPDATE_PAYMENT_STATUS.sql": "5858547ae3037fc2a70f4a2943e308b249982ddaaf4064a1a4a2a9a3492edbb3",
+    "ECOMM\\PROCEDURE\\UPDATE_REFUND_STATUS.sql": "ca5bbebd5d080b4deaef12a48186409be8c285b807ced868d82e1bf715f2f153",
+    "ECOMM\\PROCEDURE\\UPDATE_STATUS.sql": "9616d24ac678b2ce73b1825240769ece82d8f7129108336865c7c1a601160690",
+    "ECOMM\\REF_CONSTRAINT\\CARRIER_EVENTS_SHIPMENT_FK.sql": "04f835a471c2abe0bfc51a6c611b55cfda9770d7a5d48146faf47bb4b9b20fb1",
+    "ECOMM\\REF_CONSTRAINT\\CART_ITEMS_CART_FK.sql": "71a57d2996d412931d5a7280ddff332e51971c4dd22aa9ffaf7496367f741bb9",
+    "ECOMM\\REF_CONSTRAINT\\CART_ITEMS_PRODUCT_FK.sql": "90e03ad29bd851c91718db633e10ce6acdd4356425641ba83badd226945b79fc",
+    "ECOMM\\REF_CONSTRAINT\\COUNTRIES_REGION_FK.sql": "8cbaf7ca20347c6aa1ea9a69b18ce011dc9e37faf297861a3e6c8764f78dc6d6",
+    "ECOMM\\REF_CONSTRAINT\\COUPONS_PROMOTION_FK.sql": "e36a8397a43e2d949739553427c27d83812f57525e4f2d56a016abb305fb721d",
+    "ECOMM\\REF_CONSTRAINT\\CUSTOMER_ADDRESSES_CUSTOMER_FK.sql": "ee43f85bfe75d2cd8eee0131c2da8737df7b0f8abe5ed459116ea2fad0c5b510",
+    "ECOMM\\REF_CONSTRAINT\\CUSTOMER_PREFERENCES_CUSTOMER_FK.sql": "36036b3f3d9885c1f48431d71815c4c031510c21a882fd14f48491d06a3fd3aa",
+    "ECOMM\\REF_CONSTRAINT\\DEPARTMENTS_LOCATION_FK.sql": "4599adca6d02c244edc20caf0e46b84290a05c05076086ca8c86d5647e7bb13e",
+    "ECOMM\\REF_CONSTRAINT\\EMPLOYEES_DEPARTMENT_FK.sql": "04138d23c6fd85c527ee8d17ce736e5e39876f1868a5cbd9b6d6b6352e1d17e6",
+    "ECOMM\\REF_CONSTRAINT\\EMPLOYEES_JOB_FK.sql": "e2e39ddcec5b78bf678154ac677afc9c7a3e4a54cb7fbaeffe82a0f2421b8282",
+    "ECOMM\\REF_CONSTRAINT\\EMPLOYEES_MANAGER_FK.sql": "60eb4f28e61a3df91f2492c2d8580aaeb136791a5beeb0dfe5c8a123a27a716d",
+    "ECOMM\\REF_CONSTRAINT\\FK_INVENTORY_PRODUCT.sql": "f7acf7e861a33f51bf785492dce8f0ed433d51d6117e6cf882efba44e9f4305b",
+    "ECOMM\\REF_CONSTRAINT\\FK_ORDERS_CUSTOMER.sql": "6c87edf77422824e87737aa579ef33d8f3a8244d3cef48ab69b6dfd7d4352a4c",
+    "ECOMM\\REF_CONSTRAINT\\FK_ORDER_ITEMS_ORDER.sql": "c8ca55cf56eea5c79d8861bec60e5376623fb5aebec37137c23b7fd5e3598445",
+    "ECOMM\\REF_CONSTRAINT\\FK_ORDER_ITEMS_PRODUCT.sql": "baa81e1b53b108697b1c060feb65963105e5d4d7dac046e7491b95ec2872db6a",
+    "ECOMM\\REF_CONSTRAINT\\FK_PAYMENTS_CUSTOMER.sql": "6427e6d436437e5cc9dba00637087d400e2952094777ff580a38f92a031b03a1",
+    "ECOMM\\REF_CONSTRAINT\\FK_PAYMENTS_ORDER.sql": "f925f7df405ea0b726a277f2e62119c64f7c9a1c84effb2ebbc611d6969dad2c",
+    "ECOMM\\REF_CONSTRAINT\\FK_PRODUCTS_CATEGORY.sql": "c701feb7d3489e24f62a494d9141d1bcc7e3a16a264df2bc13ace3b6cef5b876",
+    "ECOMM\\REF_CONSTRAINT\\GOODS_RECEIPTS_ORDER_FK.sql": "4139170a61aa7463e297e14843197b2fad63c0c90d0b9932d22fcc46ac0dea7a",
+    "ECOMM\\REF_CONSTRAINT\\GOODS_RECEIPTS_ORDER_ITEM_FK.sql": "953e518f1f14b15b33e616aab51dcabbf41951d740c06abfbb9987c2fb5b24e9",
+    "ECOMM\\REF_CONSTRAINT\\GOODS_RECEIPTS_PRODUCT_FK.sql": "db92ecae5f4962f38b04ba208dbc94f789169cb52877918439bc794d8b108c9d",
+    "ECOMM\\REF_CONSTRAINT\\INVENTORY_AUDIT_LOG_INVENTORY_FK.sql": "1b55b2027e4b20e86cd8e42e1228c0406f661afb1817244f6e65191f53d3aea7",
+    "ECOMM\\REF_CONSTRAINT\\INVENTORY_RESERVATIONS_INVENTORY_FK.sql": "2a9602defa24b538021e578e9cb725761fa8ccf5c627cf02a9bf36be6747d205",
+    "ECOMM\\REF_CONSTRAINT\\INVENTORY_RESERVATIONS_ORDER_FK.sql": "3bd767763ed2a0e28f5b966e23a9a8ab7c2e70870eb833059f7073b254d1d9e3",
+    "ECOMM\\REF_CONSTRAINT\\LOCATIONS_COUNTRY_FK.sql": "6c11896b3bbe5ab88eb1cfb5dd9ffd9d4bd44fed25b6d3e576a559928fe66efc",
+    "ECOMM\\REF_CONSTRAINT\\LOYALTY_ACCOUNTS_CUSTOMER_FK.sql": "8c041f330ed4bdc82485b45e67b9c3cf40a31b20c9ff2442d8cbc9d6f05da311",
+    "ECOMM\\REF_CONSTRAINT\\LOYALTY_TRANSACTIONS_ACCOUNT_FK.sql": "3a6b07c2e3c958da4cea9530af39812b05388256ec7156b2ad62a48da72fc848",
+    "ECOMM\\REF_CONSTRAINT\\LOYALTY_TRANSACTIONS_CUSTOMER_FK.sql": "66bf5d2a1034c7c124e168fee0336b93b7ccf038e2428ff3a08a28ff14631a2d",
+    "ECOMM\\REF_CONSTRAINT\\ORDER_STATUS_HISTORY_ORDER_FK.sql": "00203ab4adbfde968d35b862877b45f8e502360bf77ba090240e337b2536372a",
+    "ECOMM\\REF_CONSTRAINT\\PAYMENT_ATTEMPTS_PAYMENT_FK.sql": "143703ddd91390592647f72cea3a41067c29c03e5f8e73e66edec801f2ab2771",
+    "ECOMM\\REF_CONSTRAINT\\PRICE_LIST_ITEMS_LIST_FK.sql": "7dd15be81f4510e35fa294cebaf0f398d3b37e22011530b5b70eca4fa43fe030",
+    "ECOMM\\REF_CONSTRAINT\\PRICE_LIST_ITEMS_PRODUCT_FK.sql": "2cf75521616b97e9d0153126e7cc96fbc56b8d5c90dd50b257973fd42ea96eb0",
+    "ECOMM\\REF_CONSTRAINT\\PRODUCT_ATTRIBUTE_VALUES_ATTRIBUTE_FK.sql": "b310f0dc050ad2868aff5665c8732538bf626ff6484438c75cea2dd5ac4abecf",
+    "ECOMM\\REF_CONSTRAINT\\PRODUCT_ATTRIBUTE_VALUES_PRODUCT_FK.sql": "36b00f1f51c7b9131c6c02d9fc0decdc1a353f7b1860d2d18dc41b48ccfc0149",
+    "ECOMM\\REF_CONSTRAINT\\PRODUCT_BUNDLE_ITEMS_BUNDLE_FK.sql": "4b4bee3fc9afcf0337b4ed260fad1cff941162fb93d9be6a8c51f15f08c72979",
+    "ECOMM\\REF_CONSTRAINT\\PRODUCT_BUNDLE_ITEMS_PRODUCT_FK.sql": "9a61466b22945f1246e09c566159ec1810aa51e787f49a99ba0ad9b201c4947f",
+    "ECOMM\\REF_CONSTRAINT\\PRODUCT_IMAGES_PRODUCT_FK.sql": "d54e9d56f3c5baba20d766beebf407f9c92234c47ab7acc91e3eae58680fd00a",
+    "ECOMM\\REF_CONSTRAINT\\PROMOTION_RULES_PROMOTION_FK.sql": "f4cfb6c45f69e9c306bf43d376e6d7821e83b773a193d8aba54be20a4e216285",
+    "ECOMM\\REF_CONSTRAINT\\PURCHASE_ORDERS_SUPPLIER_FK.sql": "982a830af40043791fb327fc56d911be19541317f7e371c871afa2565b39a750",
+    "ECOMM\\REF_CONSTRAINT\\PURCHASE_ORDERS_WAREHOUSE_FK.sql": "24b76507abac6c60017cfba311886fd47e8be76aec55df48d5a7ee0db18b146c",
+    "ECOMM\\REF_CONSTRAINT\\PURCHASE_ORDER_ITEMS_ORDER_FK.sql": "57f684e79153c6cf0a409df6db376860404d1a140445d199188da444cd874bde",
+    "ECOMM\\REF_CONSTRAINT\\PURCHASE_ORDER_ITEMS_PRODUCT_FK.sql": "73c3e9466f8c45b9384f5e7bebd64a306ef062b79160544256d639c9d6847eb0",
+    "ECOMM\\REF_CONSTRAINT\\PURCHASE_ORDER_ITEMS_SUPPLIER_PRODUCT_FK.sql": "48e4f602e3192dddf74bfe4cb30da0cb38887227ee9913e0233b6f13556a7b54",
+    "ECOMM\\REF_CONSTRAINT\\REFUNDS_PAYMENT_FK.sql": "8d24dfb205e09dd8ecffa3ab2d061d9c9f04c8c49b756aa7160e266816b8e654",
+    "ECOMM\\REF_CONSTRAINT\\RETURN_ITEMS_ORDER_ITEM_FK.sql": "55006de2c6b3546e881469c3844c6733b75464811e3a59c183f0c28a70626a22",
+    "ECOMM\\REF_CONSTRAINT\\RETURN_ITEMS_PRODUCT_FK.sql": "3d1bd2ce1e0355f6a9c664ffafb325b8181c6e06b6336d1bf09cd444c18c4d96",
+    "ECOMM\\REF_CONSTRAINT\\RETURN_ITEMS_REQUEST_FK.sql": "0d24f96b061a5a1f0a1374ed98cbb5c087aa8be64ef59c003f9df72ef3467c2f",
+    "ECOMM\\REF_CONSTRAINT\\RETURN_REQUESTS_CUSTOMER_FK.sql": "7999aa9589e847660e895c0230b42b34a7431146324e06f0aad909932ebbcaaa",
+    "ECOMM\\REF_CONSTRAINT\\RETURN_REQUESTS_ORDER_FK.sql": "179370fd5be0e40f6b852f5bf8a01c57119a24c1aee8cc471a91f0636019e8cf",
+    "ECOMM\\REF_CONSTRAINT\\SHIPMENTS_ORDER_FK.sql": "057ccff46669377b319fe06e30f77ffbd07f7c36c0f2d899999ef96f10d8c8db",
+    "ECOMM\\REF_CONSTRAINT\\SHIPMENTS_WAREHOUSE_FK.sql": "ce3279cd3e2886bbc0603bda4ee665a0128526ab5e403337058acab8e93449bd",
+    "ECOMM\\REF_CONSTRAINT\\SHIPMENT_ITEMS_ORDER_ITEM_FK.sql": "e3bbd3fbc22917265b6e080f0dc8c26bf4d7ff3f7201ecd66d437f665c5b0c5e",
+    "ECOMM\\REF_CONSTRAINT\\SHIPMENT_ITEMS_PRODUCT_FK.sql": "7603956ffd9653a4a4faba7dd672d6729906b4b5889333614d989e092360fa1e",
+    "ECOMM\\REF_CONSTRAINT\\SHIPMENT_ITEMS_SHIPMENT_FK.sql": "e64fbdcc249b0d76210af7e186a85c2e7ee69d2f035c84f65bf720765c054df1",
+    "ECOMM\\REF_CONSTRAINT\\SHOPPING_CARTS_CUSTOMER_FK.sql": "966bf94f6e1a0199d66b3b17d7840f8e661fd17d2523c23a6a1433d9ccfde62b",
+    "ECOMM\\REF_CONSTRAINT\\STOCK_MOVEMENTS_INVENTORY_FK.sql": "e50006baec5a73f53eb864bed0d2b814acc827b4ad867dff3f0d75cbb9e84616",
+    "ECOMM\\REF_CONSTRAINT\\SUPPLIER_PRODUCTS_PRODUCT_FK.sql": "049a2b0d85f151ca7fb7c74aa98c3e36242b7edaaa1f946683ff1ea2bc9e9673",
+    "ECOMM\\REF_CONSTRAINT\\SUPPLIER_PRODUCTS_SUPPLIER_FK.sql": "dbb4bace9b17744de747e6b9e304b3eb9ab74255462b4535668a449b288fbe1c",
+    "ECOMM\\SEQUENCE\\AUDIT_EVENT_SEQ.sql": "f5c3486ce62e3358dc9a444c2e81258f3bc246009d01bb57cfab8d1aab9630b0",
+    "ECOMM\\SEQUENCE\\CARRIER_EVENT_SEQ.sql": "6863f9cd14272f3d23a154bbcffcd3f4f9dfb8982c824a9398c7cbf9de1ee670",
+    "ECOMM\\SEQUENCE\\CART_ITEM_SEQ.sql": "ee627d7534f842fee7b5810c886aafa9707403690f6ab0349a40e1bccfa83131",
+    "ECOMM\\SEQUENCE\\CATEGORY_SEQ.sql": "2454345e16774538d071075cf300b304de0e980c391a8588805a5c850bcedce7",
+    "ECOMM\\SEQUENCE\\COUPON_SEQ.sql": "986c34c230821e6e625dba5c22847b28afb17428231f59d33800bfda61ebe30b",
+    "ECOMM\\SEQUENCE\\CUSTOMER_ADDRESS_SEQ.sql": "e05a554fe3c30b722be799f8536e10009706058e188ece64d56e55b8cf661d81",
+    "ECOMM\\SEQUENCE\\CUSTOMER_PREFERENCE_SEQ.sql": "06f29fb5a5a015a4c1a67537b56c6d53658a9ccdc21d940d818447f79dfa030a",
+    "ECOMM\\SEQUENCE\\CUSTOMER_SEQ.sql": "4be0131cb5ce2ee8b238da184a636631436151c17d516fe95cdd2238b15a1ea4",
+    "ECOMM\\SEQUENCE\\DEPARTMENT_SEQ.sql": "32cdf4da9ead510ab03cc6c388c1676c007d1d4c252f7714c5d4fa438f75a4a2",
+    "ECOMM\\SEQUENCE\\EMPLOYEES2_SEQ.sql": "44de51ad3eb33b20597b2bac4cb8b41b52e0e5bdeb2648ac549fb14c9fdda46f",
+    "ECOMM\\SEQUENCE\\EMPLOYEES_SEQ.sql": "3c289b7b4ed8a0552ad50409d034583230d9b832ac47f031ab005cac5eb38909",
+    "ECOMM\\SEQUENCE\\FRAUD_REVIEW_SEQ.sql": "265f2e68d211dba798ec179e06a0e54af6d1f11db5f43831881f7e3f0251312f",
+    "ECOMM\\SEQUENCE\\GOODS_RECEIPT_SEQ.sql": "6d01f8a114045491a1fc3beac23cce3d3e8faf609272e8aa8aefe58ba9646b65",
+    "ECOMM\\SEQUENCE\\INVENTORY_AUDIT_SEQ.sql": "446ea0204c4770f7bdaf8713aef644b0e95de5b10af34cf41a3fa9c5ed6bc863",
+    "ECOMM\\SEQUENCE\\INVENTORY_RESERVATION_SEQ.sql": "ef3397b795d4978f624462b8762d2c63692a65caeba607572b74ff4546d31c83",
+    "ECOMM\\SEQUENCE\\INVENTORY_SEQ.sql": "562df397f060b0feb4e3cc81b74338c7d4d2fec968d130e4b6f1800e0a21d209",
+    "ECOMM\\SEQUENCE\\LOCATION_SEQ.sql": "20e01c8f1030ba6ce24272f4849592b7e7900a43e242010840cfdd3f4905fa05",
+    "ECOMM\\SEQUENCE\\LOYALTY_ACCOUNT_SEQ.sql": "859cb334b87baa51f0cf405482f16122a9c58c489e2631f56f0a2ea34f611951",
+    "ECOMM\\SEQUENCE\\LOYALTY_TRANSACTION_SEQ.sql": "ddf32583fbeec09167f9ea1936faa531b7a92c46a5887888c4bb9e6af7cf3ae8",
+    "ECOMM\\SEQUENCE\\ORDER_ITEM_SEQ.sql": "4213831083d43bbcc28524484ba283206da71d67f2f257e801758d761e2d9a92",
+    "ECOMM\\SEQUENCE\\ORDER_SEQ.sql": "ac3bfdf6d590c4af001d616b123c0ac1d6c5c326db246a1e796959784bf6ff96",
+    "ECOMM\\SEQUENCE\\ORDER_STATUS_HISTORY_SEQ.sql": "f355ed0ce021c414623a3b583caf506604cb96fbf4e4d9d5e5df93b26ae09751",
+    "ECOMM\\SEQUENCE\\PAYMENT_ATTEMPT_SEQ.sql": "969aecbd8e8db9044f24b8065b22c7f5e258b0ed64acaf62a997fb3d84f4604a",
+    "ECOMM\\SEQUENCE\\PAYMENT_SEQ.sql": "60bc4b29207b2cabade313ceb4c73bf5cba6399cfef152761664803abd8f3f03",
+    "ECOMM\\SEQUENCE\\PRICE_LIST_ITEM_SEQ.sql": "6c188e23842adacf2fba7d51e4ec5ea1ca803da91b392bc92343f6ae8bc71d08",
+    "ECOMM\\SEQUENCE\\PRICE_LIST_SEQ.sql": "55e018e1ee680128b5e9a9280dd8178faa6c2115b5ed1cc8a75d3ce5d0226800",
+    "ECOMM\\SEQUENCE\\PRODUCT_ATTRIBUTE_SEQ.sql": "49de5f37b65ba2397145fe8aed8db4e480ebbe476d02cf271b04393992765f47",
+    "ECOMM\\SEQUENCE\\PRODUCT_ATTRIBUTE_VALUE_SEQ.sql": "b8a59f1b46d835670df6c458fa73edb596c44ee48a9f5c039fcd2b64f3bb2370",
+    "ECOMM\\SEQUENCE\\PRODUCT_BUNDLE_ITEM_SEQ.sql": "e38c189a00a64d08c170ca42b4e199a4b903480915e09487f3969c780632b7ff",
+    "ECOMM\\SEQUENCE\\PRODUCT_BUNDLE_SEQ.sql": "aa75efcd7506a68b7df1bb73973cc64350ccf4eb2cc556986ea97f4c53e49daa",
+    "ECOMM\\SEQUENCE\\PRODUCT_IMAGE_SEQ.sql": "960adec492daa13138ffce4583cbe69301dcad32bfb079ce6d54784df5b764fa",
+    "ECOMM\\SEQUENCE\\PRODUCT_SEQ.sql": "216b21a3eeb1932489a6603383a89d3c53a692136332d5c1c1a74feaf4ad25de",
+    "ECOMM\\SEQUENCE\\PROMOTION_RULE_SEQ.sql": "a8691f575e88a06954657797d9d5d11793f6464dd22bf45f4a051448efa2a948",
+    "ECOMM\\SEQUENCE\\PROMOTION_SEQ.sql": "02e0bb40a1c825cea302a04bc6c0dde6c80262c9724c6dec079c098009dfc78f",
+    "ECOMM\\SEQUENCE\\PURCHASE_ORDER_ITEM_SEQ.sql": "ea46252fac3ee44f5393c07aff39c6d244c5714487e6c9ed17577ae4e64be63a",
+    "ECOMM\\SEQUENCE\\PURCHASE_ORDER_SEQ.sql": "8da8a0680ef41898886591446181818403df8a4d7a6a7bc5dcde24f7424162f5",
+    "ECOMM\\SEQUENCE\\REFUND_SEQ.sql": "ae0a14ba30367ffd9be1c008f36c09ce28a3c49150f20972bfe7eb5ba22c183f",
+    "ECOMM\\SEQUENCE\\REGION_SEQ.sql": "6a990b234151820af067de222219e80e430fbc2341c710e371ca4df1f126e3ed",
+    "ECOMM\\SEQUENCE\\RETURN_ITEM_SEQ.sql": "e1337097b908f8fd6b90f574485557f567dd2ddc8016e69f54c2eab045b6a990",
+    "ECOMM\\SEQUENCE\\RETURN_REQUEST_SEQ.sql": "c284b758bb1811bb19c7aa2900c4cbb2d983babc21e3af579c15c16f748548ab",
+    "ECOMM\\SEQUENCE\\SHIPMENT_ITEM_SEQ.sql": "ef47b6013a5295f5b2935ed17833d63da3838db8a3836f72e78ea82dd9917cda",
+    "ECOMM\\SEQUENCE\\SHIPMENT_SEQ.sql": "1ead6930944f6b058c6d7f293c71a1a3238fece0996368b85cbd7292c94a5065",
+    "ECOMM\\SEQUENCE\\SHOPPING_CART_SEQ.sql": "d2c9c7aca8eadce545b78f4f03cc1a253148a660e45a57d376efc7b85b58d3a2",
+    "ECOMM\\SEQUENCE\\STOCK_MOVEMENT_SEQ.sql": "a0ba9e7f6f6d8cf3d3385ce5c67165f32f17988060663451a4802777349ab71a",
+    "ECOMM\\SEQUENCE\\SUPPLIER_PRODUCT_SEQ.sql": "203cb75145a41e70656fb37a69580633142aac50b6a992278e3771ebd7119214",
+    "ECOMM\\SEQUENCE\\SUPPLIER_SEQ.sql": "4703b9bba1d59fc66dd9881ab47c44966ad6445ed298ed30f74cb4bf1a0d9f04",
+    "ECOMM\\SEQUENCE\\WAREHOUSE_SEQ.sql": "f0789ef2f872ae5dfd7e2d02fda43590806f15b76bcd0eeda3dd5a0e229d2685",
+    "ECOMM\\TABLE\\AUDIT_EVENTS.sql": "add07a2d422a0ff52c539a8a961810905df1033c3b30d16b74240f122b383175",
+    "ECOMM\\TABLE\\CARRIER_EVENTS.sql": "137d191438862bbad8acfe7ba6d51c2f5f3f62b1671fcf720127b1011f2310ce",
+    "ECOMM\\TABLE\\CART_ITEMS.sql": "f97234120f5a3ce459d88d61e01a6ac68c85398c5552f050398bde296030dac5",
+    "ECOMM\\TABLE\\CATEGORIES.sql": "4348bf62b2c3528bef1596fc44b2ed6e9022723ccc97feecedc791e7bdd31495",
+    "ECOMM\\TABLE\\COUNTRIES.sql": "c78379ebd8b22a4c6da6291efd62cec4a515409b02bc72657cfd0715af1b5c5d",
+    "ECOMM\\TABLE\\COUPONS.sql": "80e21cd4d1fb64d641a2984f955452ddd0fabd22710a9256365351aea64c9568",
+    "ECOMM\\TABLE\\CUSTOMERS.sql": "53fea46f3a5fbd5be26b819c65383b171884462d5e235a0667031a7a34287bd6",
+    "ECOMM\\TABLE\\CUSTOMER_ADDRESSES.sql": "150cf2005a9855fc2b47a37c0d41ebf7671b63ad4243abcaf40ee8447ee69ee5",
+    "ECOMM\\TABLE\\CUSTOMER_PREFERENCES.sql": "6efe348bc7e56eff474593cc520c8624b205ea7c8d493578c62b91e0229538d6",
+    "ECOMM\\TABLE\\DEPARTMENTS.sql": "f140bf499375806ddbf58d22d9e14fa70928d10ad4467e262e089f43e97bdd66",
+    "ECOMM\\TABLE\\EMPLOYEES.sql": "b31bde1212dc364591c5e60cfae918025f974436c4a2f912ea80da17827e0998",
+    "ECOMM\\TABLE\\FRAUD_REVIEW_QUEUE.sql": "a06cbcaeaf3b38e87ffc04aa2879099b4357674803a25887938f312eebec33ca",
+    "ECOMM\\TABLE\\GOODS_RECEIPTS.sql": "955b9776e966ca6aab96312000898e1f582c6abe4a238690dc88a6ed2a8bf07b",
+    "ECOMM\\TABLE\\INVENTORY.sql": "67ab5f51eb87b99d9197341260cea2bb907064d82abda6c3acbe8649266f74a5",
+    "ECOMM\\TABLE\\INVENTORY_AUDIT_LOG.sql": "279560c17350bc2204cc401c01b767a7640f2ffa5305128a8b43b6d6be859cb8",
+    "ECOMM\\TABLE\\INVENTORY_RESERVATIONS.sql": "846a7ce7161f8f50812d29341904cf38fc158155707ed120392e0d5e63721cf3",
+    "ECOMM\\TABLE\\JOBS.sql": "5fd5d613948c674ae2c0bc84f6f20a7aa7b4a05ad9c553bb67757676ed143772",
+    "ECOMM\\TABLE\\LOCATIONS.sql": "2d55e040cfc657d28cab0462b16dcb585d61c662e127351425728c0355f9042a",
+    "ECOMM\\TABLE\\LOYALTY_ACCOUNTS.sql": "b901ae98d483152a2986e21e4d1982bdb5f9e1f95ab2c50f3153786f7596e613",
+    "ECOMM\\TABLE\\LOYALTY_TRANSACTIONS.sql": "4cdf6b793ca341d2a051d0beda54b7594073bbba15f225dd974784e5c261c7c1",
+    "ECOMM\\TABLE\\ORDERS.sql": "91183418d534ea68faff628d1415a6f1fe4e8ab78c7936d800c3fff48de6a111",
+    "ECOMM\\TABLE\\ORDER_ITEMS.sql": "7ec2cd39b17b8b3b9006eb7c68db2fdee58001805025f96b70841aefd5b7ca73",
+    "ECOMM\\TABLE\\ORDER_STATUS_HISTORY.sql": "b1baeb50807b9553fd8fac88a9e4ee30ed052f784c64a5183f2bbc944c14bbef",
+    "ECOMM\\TABLE\\PAYMENTS.sql": "3444cae4e2dc1843b6e542fa8c4ebce7c48de6ed75b5c384719392aae4d5bdda",
+    "ECOMM\\TABLE\\PAYMENT_ATTEMPTS.sql": "bc216c2f28f4a71f070bd0cbc9d06399add7a84575ae4880225fd96f5b70414e",
+    "ECOMM\\TABLE\\PRICE_LISTS.sql": "bf22f8d04ed85103827ef673dd802d7fbaa2370ecbf2616b1f66f0627961da38",
+    "ECOMM\\TABLE\\PRICE_LIST_ITEMS.sql": "05c7f88173b132ead10f48b409f3ff8bc2d7191e27a06de5913f836bb32bc86f",
+    "ECOMM\\TABLE\\PRODUCTS.sql": "88ae2e483551ea6532002884ddc704c31f93fb5dcbfe81619a726029fe49bdfd",
+    "ECOMM\\TABLE\\PRODUCT_ATTRIBUTES.sql": "a77408a47184d61de43ad5e1bec0bc38fa82619c3372e246fcd94d54187e7131",
+    "ECOMM\\TABLE\\PRODUCT_ATTRIBUTE_VALUES.sql": "a7fea45cc4109e37ac9d384d547ec057f0fad61d68ba1083a60f8f739fed08ce",
+    "ECOMM\\TABLE\\PRODUCT_BUNDLES.sql": "3b028283412f289ea64774d8055f33ec920a1c19d7edab8a3d30e354dff80179",
+    "ECOMM\\TABLE\\PRODUCT_BUNDLE_ITEMS.sql": "81cb50daf8c7555aa7f0ee7948674446ebfe8397d053490553bb21c5de88c29b",
+    "ECOMM\\TABLE\\PRODUCT_IMAGES.sql": "d45f77c0144dc23fa6257354fb347559bcfb3ec2e706c1f2c7cc31d31afbb352",
+    "ECOMM\\TABLE\\PROMOTIONS.sql": "d53d4f69ab4ff22300b9d721f0cd80b4f52ff142d69fa0878310df25bfdbdf87",
+    "ECOMM\\TABLE\\PROMOTION_RULES.sql": "031cc10f41a73dd3b1ac92ae056438e2637e7866e73a2a897dc600bdd24d5af4",
+    "ECOMM\\TABLE\\PURCHASE_ORDERS.sql": "d26e4af9583901eddff5ddb28b9671a96e47483648b3c5b9f72305efc0552f94",
+    "ECOMM\\TABLE\\PURCHASE_ORDER_ITEMS.sql": "86b2a92608f4503a78cb186afd946d7e299e69347302a87357bcd5cb4ea4c7ef",
+    "ECOMM\\TABLE\\REFUNDS.sql": "83d4fd4ea7a56bae3841db715ea7568049839c18cd15445e80c3fec79777d1c6",
+    "ECOMM\\TABLE\\REGIONS.sql": "0a876cc37f3c68c814b271ae0569348b350c6f7412be7f1efff78ad415abb280",
+    "ECOMM\\TABLE\\RETURN_ITEMS.sql": "dc5cf8614590679657308ec88a55d75b7bf7ce47db6b0f3fca965dd2074cfcfe",
+    "ECOMM\\TABLE\\RETURN_REQUESTS.sql": "87c6c15bdb43374b0ac9366399022d22a7d4e5edbc1e909972fc5fbc858767dd",
+    "ECOMM\\TABLE\\SHIPMENTS.sql": "624d39fe20bae028885639bad05ca8ba7a48c3a907052853cd48bd1354b9234e",
+    "ECOMM\\TABLE\\SHIPMENT_ITEMS.sql": "73374739df0a2ff578f524a2f947f8b5bbdcac3f462fc08d9dffce7a8900dbed",
+    "ECOMM\\TABLE\\SHOPPING_CARTS.sql": "a265a79b08c04d73a4eade91bff18ca34c56ea0616b63041a8f5c102ec43037e",
+    "ECOMM\\TABLE\\STOCK_MOVEMENTS.sql": "8321fb1fdfdea5b0d88887759cabb336c629722e5794b764529256d0b3ef6564",
+    "ECOMM\\TABLE\\SUPPLIERS.sql": "04e2bb4d95a25b6da08cc0f1abe4f75555e3dcde11c73c4d7a03f9209cb751b0",
+    "ECOMM\\TABLE\\SUPPLIER_PRODUCTS.sql": "e517d95e6a3235b61775ca19cca46141cc05b95f5f86a9efc7c47f8b8c837b01",
+    "ECOMM\\TABLE\\WAREHOUSES.sql": "ae5e1ac1f2df39149800bc328a60a98a0f8c424b92239ea2e7bd38e8eb2e531b",
+    "ECOMM\\VIEW\\CUSTOMER_LIFETIME_VALUE_V.sql": "1909e3955d12fd318f36995f3134fe65cf733f167a98a0eff5d38b5c0a873deb",
+    "ECOMM\\VIEW\\EMPLOYEE_DIRECTORY_V.sql": "33f2c5fed636ef28a83608ac0de531faf4f52eaa7f59b55fc5587be377bfee2a",
+    "ECOMM\\VIEW\\PRODUCT_SALES_MV.sql": "1be778db8270bff52beb52f3f3441e694445e78304880a5601cfbb55e096dbdc",
+    "install.sql": "51c4abd397d6d2ccdfa293abab79562f4153280b60f30fbbc9d3fe3f685a36e7",
+    "refresh_materialized_views.sql": "864a2e5481e1031b3d79f944680f38dbafbfb6e03a5e37d6b3423bbfb29f2691",
+    "validate.sql": "e7041730beb51f08c2183a897adb2c9a7f2dc260ec09f4cf0d964f2375142969"
+  }
+}

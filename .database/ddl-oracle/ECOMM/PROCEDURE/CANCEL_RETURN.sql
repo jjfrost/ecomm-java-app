@@ -1,0 +1,39 @@
+CREATE OR REPLACE PROCEDURE ECOMM.CANCEL_RETURN (
+    P_RETURN_REQUEST_ID IN NUMBER,
+    P_REASON IN VARCHAR2
+)
+AUTHID CURRENT_USER
+AS
+    V_STATUS VARCHAR2(30 CHAR);
+BEGIN
+    IF TRIM(P_REASON) IS NULL THEN
+        RAISE_APPLICATION_ERROR(-20505, 'Return cancellation reason is required');
+    END IF;
+
+    BEGIN
+        SELECT RETURN_STATUS
+          INTO V_STATUS
+          FROM ECOMM.RETURN_REQUESTS
+         WHERE RETURN_REQUEST_ID = P_RETURN_REQUEST_ID
+         FOR UPDATE;
+    EXCEPTION
+        WHEN NO_DATA_FOUND THEN
+            RAISE_APPLICATION_ERROR(
+                -20505,
+                'Return request ID ' || NVL(TO_CHAR(P_RETURN_REQUEST_ID, 'TM9'), '<NULL>') ||
+                ' was not found'
+            );
+    END;
+    IF V_STATUS NOT IN ('REQUESTED', 'AUTHORIZED') THEN
+        RAISE_APPLICATION_ERROR(
+            -20505,
+            'Return cannot be cancelled in state ' || V_STATUS
+        );
+    END IF;
+
+    UPDATE ECOMM.RETURN_REQUESTS
+       SET RETURN_STATUS = 'CANCELLED',
+           COMPLETED_AT = SYSTIMESTAMP
+     WHERE RETURN_REQUEST_ID = P_RETURN_REQUEST_ID;
+END CANCEL_RETURN;
+/
