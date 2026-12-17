@@ -110,7 +110,7 @@ The [`.database`](./.database) folder contains database artifacts for testing th
 
 | Artifact | Contents | Use |
 |---|---|---|
-| [`ddl-oracle/`](./.database/ddl-oracle) | Oracle 19c DDL for the `ECOMM` schema, one file per object under `ECOMM/<OBJECT_TYPE>/` | Skill input `oracle-ddl-folder` (always) |
+| [`ddl-oracle/`](./.database/ddl-oracle) | Oracle DDL for the app's original `ECOMM` schema, including the 9 PL/SQL packages the app calls, one file per object under `ECOMM/<OBJECT_TYPE>/`; `install.sql` creates the schema | Skill input `oracle-ddl-folder` (always) |
 | [`postgres-backup/migration_test_ecomm.sql`](./.database/postgres-backup/migration_test_ecomm.sql) | `pg_dump` of the converted `ecomm` schema with deterministic test data (20 rows in each of 47 tables) | Restore it to create the PostgreSQL target |
 | [`coding-notes/coding_notes.json`](./.database/coding-notes/coding_notes.json) | Schema-conversion coding notes: Oracle-to-PostgreSQL mappings and the changes the application code needs | Skill input `notes` |
 | [`ddl-postgres/`](./.database/ddl-postgres) | PostgreSQL DDL for the converted `ecomm` schema, one file per object under `ECOMM/<OBJECT_TYPE>/` | Fallback when no live PostgreSQL database is available |
@@ -177,7 +177,7 @@ Then convert, adding the options you want to test:
 To run both stages in one pass, use `mode=assess-and-convert`. The skill writes its reports under `.github/migrate-oracle-app/`.
 
 - Pass `.database/ddl-oracle` as `oracle-ddl-folder`, not `.database`. The parent folder contains two `ECOMM` schema folders, so the skill rejects it as ambiguous.
-- The PostgreSQL target is only partly converted, so expect findings. For example, `calculate_tier`, `validate_coupon`, and the functions behind the `customer_lifetime_value_v` and `product_sales_mv` views are placeholders that always raise an error. The coding notes list these and the other high-impact items.
+- The PostgreSQL target differs from the Oracle schema, so expect findings. PostgreSQL has no packages, so the package members are schema-level routines, and the two `HR_PKG` procedures became functions. The inventory audit trigger is missing, `product_sales_mv` is a plain view, several core tables have narrower columns, and many routines validate more than the Oracle packages do. The coding notes list these and the other high-impact items.
 
 ### 5. Without a live PostgreSQL database
 
