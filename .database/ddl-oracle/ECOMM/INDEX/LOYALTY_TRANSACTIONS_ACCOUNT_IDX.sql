@@ -1,4 +1,2 @@
-CREATE INDEX ECOMM.LOYALTY_TRANSACTIONS_ACCOUNT_IDX
-    ON ECOMM.LOYALTY_TRANSACTIONS (
-        LOYALTY_ACCOUNT_ID
-    );
+CREATE INDEX loyalty_transactions_account_idx
+    ON ECOMM.loyalty_transactions (loyalty_account_id) TABLESPACE USERS;

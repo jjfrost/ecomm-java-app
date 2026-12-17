@@ -1,5 +1,2 @@
-CREATE INDEX ECOMM.SHIPMENT_ITEMS_SHIPMENT_ORDER_IDX
-    ON ECOMM.SHIPMENT_ITEMS (
-        SHIPMENT_ID,
-        SHIPMENT_ITEM_ID
-    );
+CREATE INDEX shipment_items_shipment_order_idx
+    ON ECOMM.shipment_items (shipment_id, shipment_item_id) TABLESPACE USERS;

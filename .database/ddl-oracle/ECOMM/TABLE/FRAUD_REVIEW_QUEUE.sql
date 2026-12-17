@@ -1,22 +1,25 @@
-CREATE TABLE ECOMM.FRAUD_REVIEW_QUEUE (
-    FRAUD_REVIEW_ID NUMBER(19,0) DEFAULT ECOMM.FRAUD_REVIEW_SEQ.NEXTVAL NOT NULL,
-    PAYMENT_ID NUMBER(19,0) NOT NULL,
-    ORDER_ID NUMBER(19,0) NOT NULL,
-    CUSTOMER_ID NUMBER(19,0) NOT NULL,
-    RISK_SCORE NUMBER(5,2) NOT NULL,
-    RISK_REASON CLOB NOT NULL,
-    REVIEW_STATUS VARCHAR2(30 CHAR) NOT NULL,
-    QUEUED_AT TIMESTAMP(6) WITH TIME ZONE NOT NULL,
-    REVIEWED_AT TIMESTAMP(6) WITH TIME ZONE,
-    REVIEWED_BY VARCHAR2(200 CHAR),
-    REVIEW_NOTES VARCHAR2(2000 CHAR)
-);
-
-ALTER TABLE ECOMM.FRAUD_REVIEW_QUEUE
-    ADD CONSTRAINT FRAUD_REVIEW_QUEUE_PKEY PRIMARY KEY (FRAUD_REVIEW_ID)
-    USING INDEX (
-        CREATE UNIQUE INDEX ECOMM.FRAUD_REVIEW_QUEUE_PKEY
-            ON ECOMM.FRAUD_REVIEW_QUEUE (
-                FRAUD_REVIEW_ID
-            )
-    ) ENABLE VALIDATE;
+CREATE TABLE ECOMM.fraud_review_queue (
+    fraud_review_id NUMBER(19) NOT NULL,
+    payment_id NUMBER(19) NOT NULL,
+    order_id NUMBER(19) NOT NULL,
+    customer_id NUMBER(19) NOT NULL,
+    risk_score NUMBER(5,2) NOT NULL,
+    risk_reason VARCHAR2(1000 CHAR) NOT NULL,
+    review_status VARCHAR2(30 CHAR) DEFAULT 'PENDING' NOT NULL,
+    queued_at TIMESTAMP(6) WITH TIME ZONE DEFAULT SYSTIMESTAMP NOT NULL,
+    reviewed_at TIMESTAMP(6) WITH TIME ZONE,
+    reviewed_by VARCHAR2(200 CHAR),
+    review_notes VARCHAR2(2000 CHAR),
+    CONSTRAINT fraud_review_queue_pkey PRIMARY KEY (fraud_review_id),
+    CONSTRAINT fraud_review_payment_fk FOREIGN KEY (payment_id)
+        REFERENCES ECOMM.payments(payment_id),
+    CONSTRAINT fraud_review_order_fk FOREIGN KEY (order_id)
+        REFERENCES ECOMM.orders(order_id),
+    CONSTRAINT fraud_review_customer_fk FOREIGN KEY (customer_id)
+        REFERENCES ECOMM.customers(customer_id),
+    CONSTRAINT fraud_review_score_check CHECK (risk_score BETWEEN 0 AND 100),
+    CONSTRAINT fraud_review_status_check CHECK (
+        review_status IN ('PENDING', 'IN_REVIEW', 'APPROVED',
+                          'REJECTED', 'CANCELLED')
+    )
+) TABLESPACE USERS;

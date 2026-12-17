@@ -1,5 +1,2 @@
-CREATE INDEX ECOMM.PURCHASE_ORDERS_SUPPLIER_STATUS_IDX
-    ON ECOMM.PURCHASE_ORDERS (
-        SUPPLIER_ID,
-        PURCHASE_ORDER_STATUS
-    );
+CREATE INDEX purchase_orders_supplier_status_idx
+    ON ECOMM.purchase_orders (supplier_id, purchase_order_status) TABLESPACE USERS;

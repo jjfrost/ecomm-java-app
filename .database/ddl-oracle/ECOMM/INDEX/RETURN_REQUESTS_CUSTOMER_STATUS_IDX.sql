@@ -1,5 +1,2 @@
-CREATE INDEX ECOMM.RETURN_REQUESTS_CUSTOMER_STATUS_IDX
-    ON ECOMM.RETURN_REQUESTS (
-        CUSTOMER_ID,
-        RETURN_STATUS
-    );
+CREATE INDEX return_requests_customer_status_idx
+    ON ECOMM.return_requests (customer_id, return_status) TABLESPACE USERS;

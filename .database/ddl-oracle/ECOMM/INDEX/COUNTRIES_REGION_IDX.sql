@@ -1,4 +1,2 @@
-CREATE INDEX ECOMM.COUNTRIES_REGION_IDX
-    ON ECOMM.COUNTRIES (
-        REGION_ID
-    );
+CREATE INDEX countries_region_idx
+    ON ECOMM.countries (region_id) TABLESPACE USERS;

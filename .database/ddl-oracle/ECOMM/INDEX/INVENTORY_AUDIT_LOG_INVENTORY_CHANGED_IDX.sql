@@ -1,6 +1,2 @@
-CREATE INDEX ECOMM.INVENTORY_AUDIT_LOG_INVENTORY_CHANGED_IDX
-    ON ECOMM.INVENTORY_AUDIT_LOG (
-        INVENTORY_ID,
-        CHANGED_AT DESC,
-        AUDIT_ID DESC
-    );
+CREATE INDEX inventory_audit_log_inventory_changed_idx
+    ON ECOMM.inventory_audit_log (inventory_id, changed_at DESC, audit_id DESC) TABLESPACE USERS;

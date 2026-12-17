@@ -1,21 +1,31 @@
-CREATE TABLE ECOMM.PROMOTION_RULES (
-    PROMOTION_RULE_ID NUMBER(19,0) NOT NULL,
-    PROMOTION_ID NUMBER(19,0) NOT NULL,
-    RULE_TYPE VARCHAR2(30 CHAR) NOT NULL,
-    RULE_OPERATOR VARCHAR2(30 CHAR) NOT NULL,
-    RULE_VALUE VARCHAR2(500 CHAR) NOT NULL,
-    CREATED_AT TIMESTAMP(6) WITH TIME ZONE NOT NULL,
-    CONSTRAINT PROMOTION_RULES_OPERATOR_CHECK
-        CHECK (((RULE_OPERATOR) IN ('EQUALS', 'NOT_EQUALS', 'GREATER_THAN', 'GREATER_THAN_OR_EQUAL', 'LESS_THAN', 'IN'))) ENABLE VALIDATE,
-    CONSTRAINT PROMOTION_RULES_TYPE_CHECK
-        CHECK (((RULE_TYPE) IN ('MINIMUM_SUBTOTAL', 'MINIMUM_QUANTITY', 'PRODUCT', 'CUSTOMER_SEGMENT', 'FIRST_ORDER'))) ENABLE VALIDATE
-);
-
-ALTER TABLE ECOMM.PROMOTION_RULES
-    ADD CONSTRAINT PROMOTION_RULES_PKEY PRIMARY KEY (PROMOTION_RULE_ID)
-    USING INDEX (
-        CREATE UNIQUE INDEX ECOMM.PROMOTION_RULES_PKEY
-            ON ECOMM.PROMOTION_RULES (
-                PROMOTION_RULE_ID
-            )
-    ) ENABLE VALIDATE;
+CREATE TABLE ECOMM.promotion_rules (
+    promotion_rule_id NUMBER(19) NOT NULL,
+    promotion_id NUMBER(19) NOT NULL,
+    rule_type VARCHAR2(30 CHAR) NOT NULL,
+    rule_operator VARCHAR2(30 CHAR) NOT NULL,
+    rule_value VARCHAR2(500 CHAR) NOT NULL,
+    created_at TIMESTAMP(6) WITH TIME ZONE NOT NULL,
+    CONSTRAINT promotion_rules_pkey PRIMARY KEY (promotion_rule_id),
+    CONSTRAINT promotion_rules_promotion_fk
+        FOREIGN KEY (promotion_id)
+        REFERENCES ECOMM.promotions(promotion_id),
+    CONSTRAINT promotion_rules_type_check CHECK (
+        rule_type IN (
+            'MINIMUM_SUBTOTAL',
+            'MINIMUM_QUANTITY',
+            'PRODUCT',
+            'CUSTOMER_SEGMENT',
+            'FIRST_ORDER'
+        )
+    ),
+    CONSTRAINT promotion_rules_operator_check CHECK (
+        rule_operator IN (
+            'EQUALS',
+            'NOT_EQUALS',
+            'GREATER_THAN',
+            'GREATER_THAN_OR_EQUAL',
+            'LESS_THAN',
+            'IN'
+        )
+    )
+) TABLESPACE USERS;

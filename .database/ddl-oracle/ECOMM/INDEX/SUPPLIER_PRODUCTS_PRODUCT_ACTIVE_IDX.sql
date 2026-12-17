@@ -1,5 +1,2 @@
-CREATE INDEX ECOMM.SUPPLIER_PRODUCTS_PRODUCT_ACTIVE_IDX
-    ON ECOMM.SUPPLIER_PRODUCTS (
-        PRODUCT_ID,
-        ACTIVE_FLAG
-    );
+CREATE INDEX supplier_products_product_active_idx
+    ON ECOMM.supplier_products (product_id, active_flag) TABLESPACE USERS;

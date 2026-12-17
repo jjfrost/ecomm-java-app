@@ -1,5 +1,2 @@
-CREATE INDEX ECOMM.AUDIT_EVENTS_OCCURRED_IDX
-    ON ECOMM.AUDIT_EVENTS (
-        OCCURRED_AT DESC,
-        AUDIT_EVENT_ID DESC
-    );
+CREATE INDEX audit_events_occurred_idx
+    ON ECOMM.audit_events (occurred_at DESC, audit_event_id DESC) TABLESPACE USERS;

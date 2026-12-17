@@ -1,4 +1,2 @@
-CREATE INDEX ECOMM.RETURN_ITEMS_PRODUCT_IDX
-    ON ECOMM.RETURN_ITEMS (
-        PRODUCT_ID
-    );
+CREATE INDEX return_items_product_idx
+    ON ECOMM.return_items (product_id) TABLESPACE USERS;

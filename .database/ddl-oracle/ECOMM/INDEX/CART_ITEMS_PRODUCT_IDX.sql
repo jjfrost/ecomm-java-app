@@ -1,4 +1,2 @@
-CREATE INDEX ECOMM.CART_ITEMS_PRODUCT_IDX
-    ON ECOMM.CART_ITEMS (
-        PRODUCT_ID
-    );
+CREATE INDEX cart_items_product_idx
+    ON ECOMM.cart_items (product_id) TABLESPACE USERS;

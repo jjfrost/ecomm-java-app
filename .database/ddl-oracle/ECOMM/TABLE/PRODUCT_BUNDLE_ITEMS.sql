@@ -1,27 +1,18 @@
-CREATE TABLE ECOMM.PRODUCT_BUNDLE_ITEMS (
-    BUNDLE_ITEM_ID NUMBER(19,0) NOT NULL,
-    BUNDLE_ID NUMBER(19,0) NOT NULL,
-    PRODUCT_ID NUMBER(19,0) NOT NULL,
-    QUANTITY NUMBER(10,0) NOT NULL,
-    CONSTRAINT PRODUCT_BUNDLE_ITEMS_QUANTITY_CHECK
-        CHECK (((QUANTITY >= 1) AND (QUANTITY <= 99))) ENABLE VALIDATE
-);
-
-ALTER TABLE ECOMM.PRODUCT_BUNDLE_ITEMS
-    ADD CONSTRAINT PRODUCT_BUNDLE_ITEMS_PKEY PRIMARY KEY (BUNDLE_ITEM_ID)
-    USING INDEX (
-        CREATE UNIQUE INDEX ECOMM.PRODUCT_BUNDLE_ITEMS_PKEY
-            ON ECOMM.PRODUCT_BUNDLE_ITEMS (
-                BUNDLE_ITEM_ID
-            )
-    ) ENABLE VALIDATE;
-
-ALTER TABLE ECOMM.PRODUCT_BUNDLE_ITEMS
-    ADD CONSTRAINT PRODUCT_BUNDLE_ITEMS_BUNDLE_PRODUCT_KEY UNIQUE (BUNDLE_ID, PRODUCT_ID)
-    USING INDEX (
-        CREATE UNIQUE INDEX ECOMM.PRODUCT_BUNDLE_ITEMS_BUNDLE_PRODUCT_KEY
-            ON ECOMM.PRODUCT_BUNDLE_ITEMS (
-                BUNDLE_ID,
-                PRODUCT_ID
-            )
-    ) ENABLE VALIDATE;
+CREATE TABLE ECOMM.product_bundle_items (
+    bundle_item_id NUMBER(19) NOT NULL,
+    bundle_id NUMBER(19) NOT NULL,
+    product_id NUMBER(19) NOT NULL,
+    quantity NUMBER(10) NOT NULL,
+    CONSTRAINT product_bundle_items_pkey PRIMARY KEY (bundle_item_id),
+    CONSTRAINT product_bundle_items_bundle_product_key
+        UNIQUE (bundle_id, product_id),
+    CONSTRAINT product_bundle_items_bundle_fk
+        FOREIGN KEY (bundle_id)
+        REFERENCES ECOMM.product_bundles(bundle_id),
+    CONSTRAINT product_bundle_items_product_fk
+        FOREIGN KEY (product_id)
+        REFERENCES ECOMM.products(product_id),
+    CONSTRAINT product_bundle_items_quantity_check CHECK (
+        quantity BETWEEN 1 AND 99
+    )
+) TABLESPACE USERS;

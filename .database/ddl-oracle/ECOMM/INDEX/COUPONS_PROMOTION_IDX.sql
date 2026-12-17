@@ -1,4 +1,2 @@
-CREATE INDEX ECOMM.COUPONS_PROMOTION_IDX
-    ON ECOMM.COUPONS (
-        PROMOTION_ID
-    );
+CREATE INDEX coupons_promotion_idx
+    ON ECOMM.coupons (promotion_id) TABLESPACE USERS;

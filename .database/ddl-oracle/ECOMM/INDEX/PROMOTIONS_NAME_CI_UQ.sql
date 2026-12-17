@@ -1,4 +1,2 @@
-CREATE UNIQUE INDEX ECOMM.PROMOTIONS_NAME_CI_UQ
-    ON ECOMM.PROMOTIONS (
-        UPPER((NAME))
-    );
+CREATE UNIQUE INDEX promotions_name_ci_uq
+    ON ECOMM.promotions (upper(name)) TABLESPACE USERS;

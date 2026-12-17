@@ -1,4 +1,2 @@
-CREATE UNIQUE INDEX ECOMM.PRODUCT_BUNDLES_NAME_CI_UQ
-    ON ECOMM.PRODUCT_BUNDLES (
-        UPPER((BUNDLE_NAME))
-    );
+CREATE UNIQUE INDEX product_bundles_name_ci_uq
+    ON ECOMM.product_bundles (upper(bundle_name)) TABLESPACE USERS;

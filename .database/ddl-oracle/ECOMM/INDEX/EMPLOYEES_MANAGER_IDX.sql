@@ -1,4 +1,2 @@
-CREATE INDEX ECOMM.EMPLOYEES_MANAGER_IDX
-    ON ECOMM.EMPLOYEES (
-        MANAGER_ID
-    );
+CREATE INDEX employees_manager_idx
+    ON ECOMM.employees (manager_id) TABLESPACE USERS;

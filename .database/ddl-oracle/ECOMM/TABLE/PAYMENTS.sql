@@ -1,22 +1,28 @@
-CREATE TABLE ECOMM.PAYMENTS (
-    PAYMENT_ID NUMBER(19,0) NOT NULL,
-    ORDER_ID NUMBER(19,0) NOT NULL,
-    CUSTOMER_ID NUMBER(19,0) NOT NULL,
-    PAYMENT_METHOD VARCHAR2(30 CHAR) NOT NULL,
-    AMOUNT NUMBER(12,2) NOT NULL,
-    PAID_AT TIMESTAMP(6) NOT NULL,
-    CONFIRMATION VARCHAR2(100 CHAR),
-    CREATED_AT TIMESTAMP(6),
-    PROCESSOR_TRANSACTION_ID VARCHAR2(100 CHAR),
-    PAYMENT_STATUS VARCHAR2(20 CHAR) DEFAULT 'PENDING',
-    FAILURE_REASON VARCHAR2(500 CHAR)
-);
-
-ALTER TABLE ECOMM.PAYMENTS
-    ADD CONSTRAINT PAYMENTS_PKEY PRIMARY KEY (PAYMENT_ID)
-    USING INDEX (
-        CREATE UNIQUE INDEX ECOMM.PAYMENTS_PKEY
-            ON ECOMM.PAYMENTS (
-                PAYMENT_ID
-            )
-    ) ENABLE VALIDATE;
+CREATE TABLE ECOMM.payments (
+    payment_id NUMBER(19) NOT NULL,
+    order_id NUMBER(19) NOT NULL,
+    customer_id NUMBER(19) NOT NULL,
+    payment_method VARCHAR2(30 CHAR) NOT NULL,
+    amount NUMBER(19,2) NOT NULL,
+    paid_at TIMESTAMP(6) WITH TIME ZONE,
+    confirmation VARCHAR2(100 CHAR),
+    created_at TIMESTAMP(6) WITH TIME ZONE DEFAULT SYSTIMESTAMP NOT NULL,
+    processor_transaction_id VARCHAR2(150 CHAR) NOT NULL,
+    payment_status VARCHAR2(30 CHAR) DEFAULT 'PENDING' NOT NULL,
+    failure_reason VARCHAR2(500 CHAR),
+    CONSTRAINT payments_pkey PRIMARY KEY (payment_id),
+    CONSTRAINT payments_processor_key UNIQUE (processor_transaction_id),
+    CONSTRAINT payments_order_fk FOREIGN KEY (order_id)
+        REFERENCES ECOMM.orders(order_id),
+    CONSTRAINT payments_customer_fk FOREIGN KEY (customer_id)
+        REFERENCES ECOMM.customers(customer_id),
+    CONSTRAINT payments_amount_check CHECK (amount > 0),
+    CONSTRAINT payments_method_check CHECK (
+        payment_method IN ('CARD', 'DIGITAL_WALLET', 'BANK_TRANSFER',
+                           'GIFT_CARD', 'CASH_ON_DELIVERY')
+    ),
+    CONSTRAINT payments_status_check CHECK (
+        payment_status IN ('PENDING', 'AUTHORIZED', 'CAPTURED', 'SETTLED',
+                           'FAILED', 'VOIDED', 'PARTIALLY_REFUNDED', 'REFUNDED')
+    )
+) TABLESPACE USERS;

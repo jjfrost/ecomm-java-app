@@ -1,5 +1,2 @@
-CREATE INDEX ECOMM.PROMOTION_RULES_PROMOTION_IDX
-    ON ECOMM.PROMOTION_RULES (
-        PROMOTION_ID,
-        PROMOTION_RULE_ID
-    );
+CREATE INDEX promotion_rules_promotion_idx
+    ON ECOMM.promotion_rules (promotion_id, promotion_rule_id) TABLESPACE USERS;

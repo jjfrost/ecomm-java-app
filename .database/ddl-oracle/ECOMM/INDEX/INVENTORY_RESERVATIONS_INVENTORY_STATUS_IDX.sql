@@ -1,5 +1,2 @@
-CREATE INDEX ECOMM.INVENTORY_RESERVATIONS_INVENTORY_STATUS_IDX
-    ON ECOMM.INVENTORY_RESERVATIONS (
-        INVENTORY_ID,
-        STATUS
-    );
+CREATE INDEX inventory_reservations_inventory_status_idx
+    ON ECOMM.inventory_reservations (inventory_id, status) TABLESPACE USERS;

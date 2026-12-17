@@ -1,22 +1,34 @@
-CREATE TABLE ECOMM.ORDER_STATUS_HISTORY (
-    HISTORY_ID NUMBER(19,0) NOT NULL,
-    ORDER_ID NUMBER(19,0) NOT NULL,
-    PREVIOUS_STATUS VARCHAR2(20 CHAR),
-    NEW_STATUS VARCHAR2(20 CHAR) NOT NULL,
-    CHANGED_AT TIMESTAMP(6) WITH TIME ZONE NOT NULL,
-    CHANGED_BY VARCHAR2(100 CHAR) NOT NULL,
-    NOTES VARCHAR2(500 CHAR),
-    CONSTRAINT ORDER_STATUS_HISTORY_NEW_CHECK
-        CHECK (((NEW_STATUS) IN ('PENDING', 'CONFIRMED', 'PROCESSING', 'SHIPPED', 'DELIVERED', 'CANCELLED'))) ENABLE VALIDATE,
-    CONSTRAINT ORDER_STATUS_HISTORY_PREVIOUS_CHECK
-        CHECK (((PREVIOUS_STATUS IS NULL) OR ((PREVIOUS_STATUS) IN ('PENDING', 'CONFIRMED', 'PROCESSING', 'SHIPPED', 'DELIVERED', 'CANCELLED')))) ENABLE VALIDATE
-);
-
-ALTER TABLE ECOMM.ORDER_STATUS_HISTORY
-    ADD CONSTRAINT ORDER_STATUS_HISTORY_PKEY PRIMARY KEY (HISTORY_ID)
-    USING INDEX (
-        CREATE UNIQUE INDEX ECOMM.ORDER_STATUS_HISTORY_PKEY
-            ON ECOMM.ORDER_STATUS_HISTORY (
-                HISTORY_ID
-            )
-    ) ENABLE VALIDATE;
+CREATE TABLE ECOMM.order_status_history (
+    history_id NUMBER(19) NOT NULL,
+    order_id NUMBER(19) NOT NULL,
+    previous_status VARCHAR2(20 CHAR),
+    new_status VARCHAR2(20 CHAR) NOT NULL,
+    changed_at TIMESTAMP(6) WITH TIME ZONE NOT NULL,
+    changed_by VARCHAR2(100 CHAR) NOT NULL,
+    notes VARCHAR2(500 CHAR),
+    CONSTRAINT order_status_history_pkey PRIMARY KEY (history_id),
+    CONSTRAINT order_status_history_order_fk
+        FOREIGN KEY (order_id)
+        REFERENCES ECOMM.orders(order_id),
+    CONSTRAINT order_status_history_previous_check CHECK (
+        previous_status IS NULL
+        OR previous_status IN (
+            'PENDING',
+            'CONFIRMED',
+            'PROCESSING',
+            'SHIPPED',
+            'DELIVERED',
+            'CANCELLED'
+        )
+    ),
+    CONSTRAINT order_status_history_new_check CHECK (
+        new_status IN (
+            'PENDING',
+            'CONFIRMED',
+            'PROCESSING',
+            'SHIPPED',
+            'DELIVERED',
+            'CANCELLED'
+        )
+    )
+) TABLESPACE USERS;

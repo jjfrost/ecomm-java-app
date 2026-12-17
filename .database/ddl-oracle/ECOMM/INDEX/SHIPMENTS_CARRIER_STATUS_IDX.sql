@@ -1,5 +1,2 @@
-CREATE INDEX ECOMM.SHIPMENTS_CARRIER_STATUS_IDX
-    ON ECOMM.SHIPMENTS (
-        UPPER((CARRIER_CODE)),
-        SHIPMENT_STATUS
-    );
+CREATE INDEX shipments_carrier_status_idx
+    ON ECOMM.shipments (upper(carrier_code), shipment_status) TABLESPACE USERS;

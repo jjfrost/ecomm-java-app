@@ -1,4 +1,4 @@
-CREATE UNIQUE INDEX ECOMM.SHOPPING_CARTS_ACTIVE_CUSTOMER_UQ
-    ON ECOMM.SHOPPING_CARTS (
-        CASE WHEN ((STATUS) = 'ACTIVE') THEN CUSTOMER_ID END
-    );
+CREATE UNIQUE INDEX shopping_carts_active_customer_uq
+    ON ECOMM.shopping_carts (
+        CASE WHEN status = 'ACTIVE' THEN customer_id END
+    ) TABLESPACE USERS;
