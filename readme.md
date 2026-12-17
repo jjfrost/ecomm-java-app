@@ -52,6 +52,29 @@ The reference baseline deliberately contains 26 Java files that require applicat
 
 The embedded queries exercise `NVL`, `DECODE`, `INSTR`, `LISTAGG`, `JSON_VALUE`, `TRUNC`, `SYSDATE`, `SYSTIMESTAMP`, `NUMTODSINTERVAL`, `ROWNUM`, `FETCH FIRST`, `FOR UPDATE SKIP LOCKED`, and `FOR UPDATE NOWAIT`. All values remain parameter-bound; no SQL concatenation is used.
 
+## Oracle Database Setup
+
+The `.database/ddl-oracle` folder includes scripts that create the `ecomm` schema and load test data. Run them with SQLcl or SQL*Plus.
+
+1. As an administrator connected to the pluggable database the app will use (for example `ORCLPDB1`), create the `ecomm` user and grant these privileges directly, not through a role:
+
+   ```sql
+   CREATE USER ecomm IDENTIFIED BY "<password>" QUOTA UNLIMITED ON users;
+   GRANT CREATE SESSION, CREATE TABLE, CREATE SEQUENCE, CREATE VIEW,
+         CREATE MATERIALIZED VIEW, CREATE PROCEDURE, CREATE TRIGGER TO ecomm;
+   ```
+
+2. From the repository root, connect as `ecomm` and run the schema script, then the test data script:
+
+   ```sql
+   @.database/ddl-oracle/install.sql
+   @.database/ddl-oracle/ecomm_test_data.sql
+   ```
+
+   `install.sql` creates the tables, views, materialized view, trigger, and the 9 PL/SQL packages the app calls, and stops at the first error. The data script needs an empty schema and loads 20 fixed rows into every table.
+
+To start over, drop the user with `DROP USER ecomm CASCADE` and repeat both steps.
+
 ## Required Environment Variables
 
 | Variable | Description |
@@ -111,6 +134,7 @@ The [`.database`](./.database) folder contains database artifacts for testing th
 | Artifact | Contents | Use |
 |---|---|---|
 | [`ddl-oracle/`](./.database/ddl-oracle) | Oracle DDL for the app's original `ECOMM` schema, including the 9 PL/SQL packages the app calls, one file per object under `ECOMM/<OBJECT_TYPE>/`; `install.sql` creates the schema | Skill input `oracle-ddl-folder` (always) |
+| [`ddl-oracle/ecomm_test_data.sql`](./.database/ddl-oracle/ecomm_test_data.sql) | Oracle test data: 20 fixed rows in every `ECOMM` table | Load it after `install.sql` to run the app on Oracle; see [Oracle Database Setup](#oracle-database-setup). The skill indexes only the `ECOMM` subfolder, so it skips this script |
 | [`postgres-backup/migration_test_ecomm.sql`](./.database/postgres-backup/migration_test_ecomm.sql) | `pg_dump` of the converted `ecomm` schema with deterministic test data (20 rows in each of 47 tables) | Restore it to create the PostgreSQL target |
 | [`coding-notes/coding_notes.json`](./.database/coding-notes/coding_notes.json) | Schema-conversion coding notes: Oracle-to-PostgreSQL mappings and the changes the application code needs | Skill input `notes` |
 | [`ddl-postgres/`](./.database/ddl-postgres) | PostgreSQL DDL for the converted `ecomm` schema, one file per object under `ECOMM/<OBJECT_TYPE>/` | Fallback when no live PostgreSQL database is available |
