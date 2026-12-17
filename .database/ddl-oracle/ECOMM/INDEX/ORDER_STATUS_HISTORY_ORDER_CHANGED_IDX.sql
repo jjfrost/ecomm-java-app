@@ -1,6 +1,2 @@
-CREATE INDEX ECOMM.ORDER_STATUS_HISTORY_ORDER_CHANGED_IDX
-    ON ECOMM.ORDER_STATUS_HISTORY (
-        ORDER_ID,
-        CHANGED_AT DESC,
-        HISTORY_ID DESC
-    );
+CREATE INDEX order_status_history_order_changed_idx
+    ON ECOMM.order_status_history (order_id, changed_at DESC, history_id DESC) TABLESPACE USERS;

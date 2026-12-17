@@ -1,4 +1,2 @@
-CREATE INDEX ECOMM.PRODUCT_ATTRIBUTE_VALUES_ATTRIBUTE_IDX
-    ON ECOMM.PRODUCT_ATTRIBUTE_VALUES (
-        ATTRIBUTE_ID
-    );
+CREATE INDEX product_attribute_values_attribute_idx
+    ON ECOMM.product_attribute_values (attribute_id) TABLESPACE USERS;

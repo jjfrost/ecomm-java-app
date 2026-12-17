@@ -1,6 +1,2 @@
-CREATE INDEX ECOMM.CARRIER_EVENTS_SHIPMENT_TIME_IDX
-    ON ECOMM.CARRIER_EVENTS (
-        SHIPMENT_ID,
-        EVENT_TIME,
-        CARRIER_EVENT_ID
-    );
+CREATE INDEX carrier_events_shipment_time_idx
+    ON ECOMM.carrier_events (shipment_id, event_time, carrier_event_id) TABLESPACE USERS;

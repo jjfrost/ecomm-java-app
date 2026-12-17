@@ -1,27 +1,19 @@
-CREATE TABLE ECOMM.SHIPMENT_ITEMS (
-    SHIPMENT_ITEM_ID NUMBER(19,0) NOT NULL,
-    SHIPMENT_ID NUMBER(19,0) NOT NULL,
-    ORDER_ITEM_ID NUMBER(19,0) NOT NULL,
-    PRODUCT_ID NUMBER(19,0) NOT NULL,
-    QUANTITY NUMBER(10,0) NOT NULL,
-    CONSTRAINT SHIPMENT_ITEMS_QUANTITY_CHECK
-        CHECK ((QUANTITY > 0)) ENABLE VALIDATE
-);
-
-ALTER TABLE ECOMM.SHIPMENT_ITEMS
-    ADD CONSTRAINT SHIPMENT_ITEMS_PKEY PRIMARY KEY (SHIPMENT_ITEM_ID)
-    USING INDEX (
-        CREATE UNIQUE INDEX ECOMM.SHIPMENT_ITEMS_PKEY
-            ON ECOMM.SHIPMENT_ITEMS (
-                SHIPMENT_ITEM_ID
-            )
-    ) ENABLE VALIDATE;
-
-ALTER TABLE ECOMM.SHIPMENT_ITEMS
-    ADD CONSTRAINT SHIPMENT_ITEMS_ORDER_ITEM_KEY UNIQUE (ORDER_ITEM_ID)
-    USING INDEX (
-        CREATE UNIQUE INDEX ECOMM.SHIPMENT_ITEMS_ORDER_ITEM_KEY
-            ON ECOMM.SHIPMENT_ITEMS (
-                ORDER_ITEM_ID
-            )
-    ) ENABLE VALIDATE;
+CREATE TABLE ECOMM.shipment_items (
+    shipment_item_id NUMBER(19) NOT NULL,
+    shipment_id NUMBER(19) NOT NULL,
+    order_item_id NUMBER(19) NOT NULL,
+    product_id NUMBER(19) NOT NULL,
+    quantity NUMBER(10) NOT NULL,
+    CONSTRAINT shipment_items_pkey PRIMARY KEY (shipment_item_id),
+    CONSTRAINT shipment_items_order_item_key UNIQUE (order_item_id),
+    CONSTRAINT shipment_items_shipment_fk
+        FOREIGN KEY (shipment_id)
+        REFERENCES ECOMM.shipments(shipment_id),
+    CONSTRAINT shipment_items_order_item_fk
+        FOREIGN KEY (order_item_id)
+        REFERENCES ECOMM.order_items(order_item_id),
+    CONSTRAINT shipment_items_product_fk
+        FOREIGN KEY (product_id)
+        REFERENCES ECOMM.products(product_id),
+    CONSTRAINT shipment_items_quantity_check CHECK (quantity > 0)
+) TABLESPACE USERS;

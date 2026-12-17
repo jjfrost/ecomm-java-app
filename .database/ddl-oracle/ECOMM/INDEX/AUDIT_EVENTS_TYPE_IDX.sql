@@ -1,5 +1,2 @@
-CREATE INDEX ECOMM.AUDIT_EVENTS_TYPE_IDX
-    ON ECOMM.AUDIT_EVENTS (
-        UPPER((EVENT_TYPE)),
-        OCCURRED_AT DESC
-    );
+CREATE INDEX audit_events_type_idx
+    ON ECOMM.audit_events (upper(event_type), occurred_at DESC) TABLESPACE USERS;

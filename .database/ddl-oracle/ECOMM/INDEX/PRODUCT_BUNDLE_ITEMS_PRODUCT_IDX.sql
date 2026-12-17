@@ -1,4 +1,2 @@
-CREATE INDEX ECOMM.PRODUCT_BUNDLE_ITEMS_PRODUCT_IDX
-    ON ECOMM.PRODUCT_BUNDLE_ITEMS (
-        PRODUCT_ID
-    );
+CREATE INDEX product_bundle_items_product_idx
+    ON ECOMM.product_bundle_items (product_id) TABLESPACE USERS;

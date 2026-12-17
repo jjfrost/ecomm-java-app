@@ -1,32 +1,26 @@
-CREATE TABLE ECOMM.GOODS_RECEIPTS (
-    GOODS_RECEIPT_ID NUMBER(19,0) NOT NULL,
-    PURCHASE_ORDER_ID NUMBER(19,0) NOT NULL,
-    PURCHASE_ORDER_ITEM_ID NUMBER(19,0) NOT NULL,
-    PRODUCT_ID NUMBER(19,0) NOT NULL,
-    RECEIVED_QUANTITY NUMBER(10,0) NOT NULL,
-    REJECTED_QUANTITY NUMBER(10,0) NOT NULL,
-    RECEIPT_REFERENCE VARCHAR2(100 CHAR) NOT NULL,
-    RECEIVED_BY VARCHAR2(200 CHAR) NOT NULL,
-    RECEIVED_AT TIMESTAMP(6) WITH TIME ZONE NOT NULL,
-    NOTES VARCHAR2(1000 CHAR),
-    CONSTRAINT GOODS_RECEIPTS_QUANTITY_CHECK
-        CHECK (((RECEIVED_QUANTITY > 0) AND (REJECTED_QUANTITY >= 0))) ENABLE VALIDATE
-);
-
-ALTER TABLE ECOMM.GOODS_RECEIPTS
-    ADD CONSTRAINT GOODS_RECEIPTS_PKEY PRIMARY KEY (GOODS_RECEIPT_ID)
-    USING INDEX (
-        CREATE UNIQUE INDEX ECOMM.GOODS_RECEIPTS_PKEY
-            ON ECOMM.GOODS_RECEIPTS (
-                GOODS_RECEIPT_ID
-            )
-    ) ENABLE VALIDATE;
-
-ALTER TABLE ECOMM.GOODS_RECEIPTS
-    ADD CONSTRAINT GOODS_RECEIPTS_REFERENCE_KEY UNIQUE (RECEIPT_REFERENCE)
-    USING INDEX (
-        CREATE UNIQUE INDEX ECOMM.GOODS_RECEIPTS_REFERENCE_KEY
-            ON ECOMM.GOODS_RECEIPTS (
-                RECEIPT_REFERENCE
-            )
-    ) ENABLE VALIDATE;
+CREATE TABLE ECOMM.goods_receipts (
+    goods_receipt_id NUMBER(19) NOT NULL,
+    purchase_order_id NUMBER(19) NOT NULL,
+    purchase_order_item_id NUMBER(19) NOT NULL,
+    product_id NUMBER(19) NOT NULL,
+    received_quantity NUMBER(10) NOT NULL,
+    rejected_quantity NUMBER(10) NOT NULL,
+    receipt_reference VARCHAR2(100 CHAR) NOT NULL,
+    received_by VARCHAR2(200 CHAR) NOT NULL,
+    received_at TIMESTAMP(6) WITH TIME ZONE NOT NULL,
+    notes VARCHAR2(1000 CHAR),
+    CONSTRAINT goods_receipts_pkey PRIMARY KEY (goods_receipt_id),
+    CONSTRAINT goods_receipts_reference_key UNIQUE (receipt_reference),
+    CONSTRAINT goods_receipts_order_fk
+        FOREIGN KEY (purchase_order_id)
+        REFERENCES ECOMM.purchase_orders(purchase_order_id),
+    CONSTRAINT goods_receipts_order_item_fk
+        FOREIGN KEY (purchase_order_item_id)
+        REFERENCES ECOMM.purchase_order_items(purchase_order_item_id),
+    CONSTRAINT goods_receipts_product_fk
+        FOREIGN KEY (product_id)
+        REFERENCES ECOMM.products(product_id),
+    CONSTRAINT goods_receipts_quantity_check CHECK (
+        received_quantity > 0 AND rejected_quantity >= 0
+    )
+) TABLESPACE USERS;

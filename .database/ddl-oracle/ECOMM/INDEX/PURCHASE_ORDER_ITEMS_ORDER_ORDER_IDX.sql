@@ -1,5 +1,5 @@
-CREATE INDEX ECOMM.PURCHASE_ORDER_ITEMS_ORDER_ORDER_IDX
-    ON ECOMM.PURCHASE_ORDER_ITEMS (
-        PURCHASE_ORDER_ID,
-        PURCHASE_ORDER_ITEM_ID
-    );
+CREATE INDEX purchase_order_items_order_order_idx
+    ON ECOMM.purchase_order_items (
+        purchase_order_id,
+        purchase_order_item_id
+    ) TABLESPACE USERS;

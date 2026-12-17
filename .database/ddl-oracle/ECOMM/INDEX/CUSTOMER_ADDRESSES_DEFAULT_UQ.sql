@@ -1,4 +1,4 @@
-CREATE UNIQUE INDEX ECOMM.CUSTOMER_ADDRESSES_DEFAULT_UQ
-    ON ECOMM.CUSTOMER_ADDRESSES (
-        CASE WHEN (IS_DEFAULT = 'Y') THEN CUSTOMER_ID END
-    );
+CREATE UNIQUE INDEX customer_addresses_default_uq
+    ON ECOMM.customer_addresses (
+        CASE WHEN is_default = 'Y' THEN customer_id END
+    ) TABLESPACE USERS;

@@ -1,5 +1,2 @@
-CREATE UNIQUE INDEX ECOMM.SUPPLIER_PRODUCTS_SKU_CI_UQ
-    ON ECOMM.SUPPLIER_PRODUCTS (
-        SUPPLIER_ID,
-        UPPER((SUPPLIER_SKU))
-    );
+CREATE UNIQUE INDEX supplier_products_sku_ci_uq
+    ON ECOMM.supplier_products (supplier_id, upper(supplier_sku)) TABLESPACE USERS;

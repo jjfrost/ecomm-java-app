@@ -1,26 +1,24 @@
--- Reconstructed complete-refresh summary; net equals gross without discount allocation.
-CREATE MATERIALIZED VIEW ECOMM.PRODUCT_SALES_MV
-    BUILD IMMEDIATE
-    REFRESH COMPLETE ON DEMAND
+CREATE MATERIALIZED VIEW ECOMM.product_sales_mv
+BUILD IMMEDIATE
+REFRESH COMPLETE ON DEMAND
 AS
-SELECT P.PRODUCT_ID,
-       P.NAME AS PRODUCT_NAME,
-       P.CATEGORY_ID,
-       CAST(ROUND(COALESCE(S.UNITS_SOLD, 0)) AS NUMBER(19,0)) AS UNITS_SOLD,
-       CAST(COALESCE(S.ORDER_COUNT, 0) AS NUMBER(19,0)) AS ORDER_COUNT,
-       COALESCE(S.GROSS_REVENUE, 0) AS GROSS_REVENUE,
-       COALESCE(S.GROSS_REVENUE, 0) AS NET_REVENUE,
-       COALESCE(S.GROSS_REVENUE / NULLIF(S.UNITS_SOLD, 0), 0) AS AVERAGE_UNIT_PRICE,
-       CAST(S.LAST_SOLD_AT AS TIMESTAMP(6) WITH TIME ZONE) AS LAST_SOLD_AT
-  FROM ECOMM.PRODUCTS P
-  LEFT JOIN (
-      SELECT OI.PRODUCT_ID,
-             SUM(OI.QUANTITY) AS UNITS_SOLD,
-             COUNT(DISTINCT O.ORDER_ID) AS ORDER_COUNT,
-             SUM(OI.QUANTITY * OI.UNIT_PRICE) AS GROSS_REVENUE,
-             MAX(O.ORDER_DATE) AS LAST_SOLD_AT
-        FROM ECOMM.ORDER_ITEMS OI
-        JOIN ECOMM.ORDERS O ON O.ORDER_ID = OI.ORDER_ID
-       WHERE O.STATUS <> 'CANCELLED'
-       GROUP BY OI.PRODUCT_ID
-  ) S ON S.PRODUCT_ID = P.PRODUCT_ID;
+SELECT p.product_id,
+       p.name AS product_name,
+       p.category_id,
+       CAST(NVL(SUM(CASE WHEN o.status <> 'CANCELLED'
+                         THEN oi.quantity ELSE 0 END), 0) AS NUMBER(19)) AS units_sold,
+       COUNT(DISTINCT CASE WHEN o.status <> 'CANCELLED' THEN o.order_id END)
+           AS order_count,
+       NVL(SUM(CASE WHEN o.status <> 'CANCELLED'
+                    THEN oi.quantity * oi.unit_price ELSE 0 END), 0) AS gross_revenue,
+       NVL(SUM(CASE WHEN o.status <> 'CANCELLED'
+                    THEN oi.quantity * oi.unit_price ELSE 0 END), 0) AS net_revenue,
+       NVL(AVG(CASE WHEN o.status <> 'CANCELLED' THEN oi.unit_price END), 0)
+           AS average_unit_price,
+       MAX(CASE WHEN o.status <> 'CANCELLED' THEN o.order_date END) AS last_sold_at
+  FROM ECOMM.products p
+  LEFT JOIN ECOMM.order_items oi
+    ON oi.product_id = p.product_id
+  LEFT JOIN ECOMM.orders o
+    ON o.order_id = oi.order_id
+ GROUP BY p.product_id, p.name, p.category_id;

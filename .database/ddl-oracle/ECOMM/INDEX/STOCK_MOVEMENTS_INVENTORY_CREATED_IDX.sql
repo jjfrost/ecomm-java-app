@@ -1,6 +1,2 @@
-CREATE INDEX ECOMM.STOCK_MOVEMENTS_INVENTORY_CREATED_IDX
-    ON ECOMM.STOCK_MOVEMENTS (
-        INVENTORY_ID,
-        CREATED_AT DESC,
-        MOVEMENT_ID DESC
-    );
+CREATE INDEX stock_movements_inventory_created_idx
+    ON ECOMM.stock_movements (inventory_id, created_at DESC, movement_id DESC) TABLESPACE USERS;

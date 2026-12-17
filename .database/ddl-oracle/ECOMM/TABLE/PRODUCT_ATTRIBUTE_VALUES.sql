@@ -1,25 +1,15 @@
-CREATE TABLE ECOMM.PRODUCT_ATTRIBUTE_VALUES (
-    VALUE_ID NUMBER(19,0) NOT NULL,
-    PRODUCT_ID NUMBER(19,0) NOT NULL,
-    ATTRIBUTE_ID NUMBER(19,0) NOT NULL,
-    ATTRIBUTE_VALUE VARCHAR2(1000 CHAR) NOT NULL
-);
-
-ALTER TABLE ECOMM.PRODUCT_ATTRIBUTE_VALUES
-    ADD CONSTRAINT PRODUCT_ATTRIBUTE_VALUES_PKEY PRIMARY KEY (VALUE_ID)
-    USING INDEX (
-        CREATE UNIQUE INDEX ECOMM.PRODUCT_ATTRIBUTE_VALUES_PKEY
-            ON ECOMM.PRODUCT_ATTRIBUTE_VALUES (
-                VALUE_ID
-            )
-    ) ENABLE VALIDATE;
-
-ALTER TABLE ECOMM.PRODUCT_ATTRIBUTE_VALUES
-    ADD CONSTRAINT PRODUCT_ATTRIBUTE_VALUES_PRODUCT_ATTRIBUTE_KEY UNIQUE (PRODUCT_ID, ATTRIBUTE_ID)
-    USING INDEX (
-        CREATE UNIQUE INDEX ECOMM.PRODUCT_ATTRIBUTE_VALUES_PRODUCT_ATTRIBUTE_KEY
-            ON ECOMM.PRODUCT_ATTRIBUTE_VALUES (
-                PRODUCT_ID,
-                ATTRIBUTE_ID
-            )
-    ) ENABLE VALIDATE;
+CREATE TABLE ECOMM.product_attribute_values (
+    value_id NUMBER(19) NOT NULL,
+    product_id NUMBER(19) NOT NULL,
+    attribute_id NUMBER(19) NOT NULL,
+    attribute_value VARCHAR2(1000 CHAR) NOT NULL,
+    CONSTRAINT product_attribute_values_pkey PRIMARY KEY (value_id),
+    CONSTRAINT product_attribute_values_product_attribute_key
+        UNIQUE (product_id, attribute_id),
+    CONSTRAINT product_attribute_values_product_fk
+        FOREIGN KEY (product_id)
+        REFERENCES ECOMM.products(product_id),
+    CONSTRAINT product_attribute_values_attribute_fk
+        FOREIGN KEY (attribute_id)
+        REFERENCES ECOMM.product_attributes(attribute_id)
+) TABLESPACE USERS;

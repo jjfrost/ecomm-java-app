@@ -1,6 +1,19 @@
 {
-  "generated_at_utc": "2026-10-29T22:24:11.372415+00:00",
-  "result": "Source catalog reconciliation and static SQL validation passed; clean restore and application behavior were not tested.",
+  "generated_at_utc": "2026-12-16T18:11:04.718386+00:00",
+  "result": "The refreshed export matches the live source catalog (905 of 905 contracts), and a clean install on PostgreSQL 16.15 created every object and passed the same validation. Application behavior was not tested.",
+  "refresh": {
+    "original_export_generated_at_utc": "2026-10-29T22:24:11.372415+00:00",
+    "description": "Six live objects changed after the original export and were re-exported: calculate_tier, validate_coupon, migration_missing_customer_lifetime_value_v and migration_missing_product_sales_mv now have implemented bodies, and the customer_lifetime_value_v and product_sales_mv views now read tables directly (the migration_missing_* functions read the views). Every other exported file already matched the live catalog.",
+    "files_changed": [
+      "ECOMM\\FUNCTION\\CALCULATE_TIER.sql",
+      "ECOMM\\FUNCTION\\MIGRATION_MISSING_CUSTOMER_LIFETIME_VALUE_V.sql",
+      "ECOMM\\FUNCTION\\MIGRATION_MISSING_PRODUCT_SALES_MV.sql",
+      "ECOMM\\FUNCTION\\VALIDATE_COUPON.sql",
+      "ECOMM\\VIEW\\CUSTOMER_LIFETIME_VALUE_V.sql",
+      "ECOMM\\VIEW\\PRODUCT_SALES_MV.sql",
+      "validate.sql"
+    ]
+  },
   "source_database_unchanged": true,
   "business_rows_exported": 0,
   "source_objects_accounted_for": 492,
@@ -43,7 +56,8 @@
     "expanded_installer_statements_parsed": 427,
     "plpgsql_routines_checked": 45,
     "plpgsql_source_findings": [],
-    "limitation": "Parser grammar is PostgreSQL 18; source server is PostgreSQL 16.15. Parsing is not a restore or behavior test."
+    "limitation": "Parser grammar is PostgreSQL 18; source server is PostgreSQL 16.15. Parsing is not a restore or behavior test.",
+    "scope": "Static parse of the original export; not re-run for the refresh. The PostgreSQL 16.15 restore below executed the six refreshed object files."
   },
   "catalog_contracts": {
     "expected": 905,
@@ -51,7 +65,9 @@
     "matched": 905,
     "mismatches": 0,
     "source_unchanged_since_export": true,
-    "readback_sha256": "baeafd5cb6da69fe7bf6bdd7f5d199fab50a25bde90c2dbcd81f265bc7d3e0da",
+    "readback_sha256": "56b8a5068ad27373d2808a0695a37c3404c9079878adffe1828b968d2fb8d66e",
+    "readback_sha256_method": "SHA-256 of one 'family<TAB>identity<TAB>fingerprint' line per catalog contract, LF-terminated, in validate.sql order, from a read-only live readback.",
+    "restored_check_renderings_accepted": 22,
     "coverage": "Schema, every relation and column, all sequences and ownership, full routine definitions, index definitions and state, and all constraints."
   },
   "installer": {
@@ -62,24 +78,30 @@
     "sequence_ownership_dependencies_deferred_until_tables_exist": 1,
     "overloaded_routine_signatures_preserved": 4,
     "transactional": true,
-    "nonempty_schema_guard": true
+    "nonempty_schema_guard": true,
+    "failed_validation_prevents_commit": true
   },
   "restore_validation": {
-    "status": "not_run",
-    "reason": "Docker's Linux engine is not running; no local server was started and the source database was not modified.",
-    "limitation": "SQL/PLpgSQL parsing and catalog fidelity checks do not prove a clean restore or application runtime behavior."
+    "status": "passed",
+    "server": "PostgreSQL 16.15 (postgres:16.15 Docker image)",
+    "install": "install.sql into an empty database created 48 tables, 3 views, 47 sequences, 144 indexes and 45 routines; its embedded validate.sql passed 905 of 905 contracts (22 CHECK constraints in the equivalent restored rendering) and the transaction committed.",
+    "routine_compile_check": "All 45 routine definitions were re-executed with check_function_bodies = on, then rolled back.",
+    "backup_restore": "../postgres-backup/migration_test_ecomm.sql restored into a second database also passed validate.sql (905 of 905). Its only restore error on PostgreSQL 16 was the unsupported transaction_timeout setting written by pg_dump 17.",
+    "negative_test": "With one expected fingerprint altered, validate.sql exited with status 3, and install.sql exited with status 3 without committing.",
+    "limitation": "Restore and catalog checks do not test application runtime behavior."
   },
-  "catalog_sha256": "d4d5948b6e1c4e11847a227c8df2474a99a181a364fd0a75cf732c8536aec110",
+  "catalog_sha256": "56b8a5068ad27373d2808a0695a37c3404c9079878adffe1828b968d2fb8d66e",
+  "catalog_sha256_method": "SHA-256 of one 'family<TAB>identity<TAB>fingerprint' line per catalog contract, LF-terminated, in validate.sql order, from a read-only live readback.",
   "sql_sha256": {
     "ECOMM\\FUNCTION\\ASSIGN_MANAGER.sql": "365803556116037b941ed64af87f2e00c96731ac0c23fb79724b407a3bc17cca",
     "ECOMM\\FUNCTION\\ASSIGN_MANAGER__6_ARGS.sql": "bfbc860636b1384b30fc9e1aac6a622a7be7fc4d776ef0b77bbbb20ad5abc5d4",
-    "ECOMM\\FUNCTION\\CALCULATE_TIER.sql": "fa2903c9df8adaa5ad826f278ac236e0fa1ce095409055865b416123d4c2ae5d",
+    "ECOMM\\FUNCTION\\CALCULATE_TIER.sql": "ba7ec3a92c8237a17bbb72834db4f1c1667e70f7885f10ab87ebc4a01b599bce",
     "ECOMM\\FUNCTION\\CREATE_PURCHASE_ORDER.sql": "fc20c848652b7d49d7ad6b8688752ce5730a87a5010dcf2e22c49e7768cd6636",
     "ECOMM\\FUNCTION\\CREATE_RETURN.sql": "0c3e782187a06274fa54838c3dada9485e439cf5801a63dd26bbb6447baa5fa1",
     "ECOMM\\FUNCTION\\CREATE_SHIPMENT.sql": "f44464280bcff0e786cde1d7d957b3a3245f1da59f0713861d5bf70db9126f13",
     "ECOMM\\FUNCTION\\GET_EFFECTIVE_PRICE.sql": "3cccce912f1b5c85d55ae1cdb9124902bba2f114f11ad4fcd160a46789174f01",
-    "ECOMM\\FUNCTION\\MIGRATION_MISSING_CUSTOMER_LIFETIME_VALUE_V.sql": "c137c8f81db7a972a87ed2b8d9e4d4fa8c8f1e7389d29c5f01dd5872129a6776",
-    "ECOMM\\FUNCTION\\MIGRATION_MISSING_PRODUCT_SALES_MV.sql": "e4248b10a158f4d88b0dcf4232a240bcafa280529e4a722d18d9dbeec085280b",
+    "ECOMM\\FUNCTION\\MIGRATION_MISSING_CUSTOMER_LIFETIME_VALUE_V.sql": "04dfc670da90a05a4e5233632335f7b2ecf9f280778773f8cbded704c32d1487",
+    "ECOMM\\FUNCTION\\MIGRATION_MISSING_PRODUCT_SALES_MV.sql": "d15011b84193fd09f6affc0f0c424dc508428d7c6f8fede4bba06a7def2531e6",
     "ECOMM\\FUNCTION\\PROMOTE_EMPLOYEE.sql": "8a3ea74fc0a724db4d0cef61f40853e33f73fe7a8afe58159fbe156e104b1b40",
     "ECOMM\\FUNCTION\\PROMOTE_EMPLOYEE__9_ARGS.sql": "b140e13dfa538b82cbae3c665ebdb291e1521e2579e9a70a2ff605ced0a26e85",
     "ECOMM\\FUNCTION\\QUEUE_FRAUD_REVIEW.sql": "ef3e0b4634e994b6aa2f51b42d25cfd99354289afa620dd2029a2862c8ad440b",
@@ -90,7 +112,7 @@
     "ECOMM\\FUNCTION\\RESERVE_STOCK.sql": "04b643e1ba73fd70c4465403a01c904dea45e9721d3e71f550ee66a1cf3589ba",
     "ECOMM\\FUNCTION\\RETRY_PAYMENT.sql": "83715fa4f40cf59ba29911f0dfdb3734172e069b69b624484b27060f7350e2ef",
     "ECOMM\\FUNCTION\\SUBMIT_ORDER.sql": "1c326575d2281f6ffd61ece33c37442986bc2c120d64b037ffbf1774888c3e86",
-    "ECOMM\\FUNCTION\\VALIDATE_COUPON.sql": "eb72cc1e1c3b78821add3a0855d07c4c170bc97f97bd4b9a97d0751581fab7fc",
+    "ECOMM\\FUNCTION\\VALIDATE_COUPON.sql": "17ed5234955c666069028a92efbc469516f99e77aa53da813f0b6367e1f5eb97",
     "ECOMM\\INDEX\\AUDIT_EVENTS_CORRELATION_IDX.sql": "0d6e747e38d51df14ed2744cb0548be28480cd8f1be12ce490d323e193899f1f",
     "ECOMM\\INDEX\\AUDIT_EVENTS_ENTITY_IDX.sql": "563c4a86baeece0aae921956b90f2c5e1e027aa96db57d8354bc8d5b91e7992a",
     "ECOMM\\INDEX\\AUDIT_EVENTS_OCCURRED_IDX.sql": "0e71abd8bc43a0bbc63c425fc015b968010eda25774159a854847b6d4893fb2a",
@@ -413,15 +435,15 @@
     "ECOMM\\TABLE\\SUPPLIERS.sql": "04e2bb4d95a25b6da08cc0f1abe4f75555e3dcde11c73c4d7a03f9209cb751b0",
     "ECOMM\\TABLE\\SUPPLIER_PRODUCTS.sql": "e517d95e6a3235b61775ca19cca46141cc05b95f5f86a9efc7c47f8b8c837b01",
     "ECOMM\\TABLE\\WAREHOUSES.sql": "ae5e1ac1f2df39149800bc328a60a98a0f8c424b92239ea2e7bd38e8eb2e531b",
-    "ECOMM\\VIEW\\CUSTOMER_LIFETIME_VALUE_V.sql": "1909e3955d12fd318f36995f3134fe65cf733f167a98a0eff5d38b5c0a873deb",
+    "ECOMM\\VIEW\\CUSTOMER_LIFETIME_VALUE_V.sql": "1728420038e7e6fb0f5b377a5ef28e70a68695001518b50064fef78813a3f939",
     "ECOMM\\VIEW\\EMPLOYEE_DIRECTORY_V.sql": "33f2c5fed636ef28a83608ac0de531faf4f52eaa7f59b55fc5587be377bfee2a",
-    "ECOMM\\VIEW\\PRODUCT_SALES_MV.sql": "1be778db8270bff52beb52f3f3441e694445e78304880a5601cfbb55e096dbdc",
+    "ECOMM\\VIEW\\PRODUCT_SALES_MV.sql": "e96662119ab92367ffc20c69c8159027c60a00d29e11b41d29784e814f26f62a",
     "install.sql": "51c4abd397d6d2ccdfa293abab79562f4153280b60f30fbbc9d3fe3f685a36e7",
     "refresh_materialized_views.sql": "864a2e5481e1031b3d79f944680f38dbafbfb6e03a5e37d6b3423bbfb29f2691",
-    "validate.sql": "e7041730beb51f08c2183a897adb2c9a7f2dc260ec09f4cf0d964f2375142969"
+    "validate.sql": "4d1f70da4db3a8bdad69878a38cb2e24c2c1feaf1ae0c443400f711ebcbca4d9"
   },
-  "completed_at_utc": "2026-10-29T22:28:11.692731+00:00",
-  "manifest_sha256": "2e90efda9f548664a346c424fcc31aaeeb58ea60e1859482478b83ef315f42af",
+  "completed_at_utc": "2026-12-16T18:11:46.379000+00:00",
+  "manifest_sha256": "7d635f6a1ca44d65e4586aace6f5b2ade29de0e5c649693513f8e2e52e4d2de8",
   "definition_fidelity": {
     "status": "passed",
     "objects_checked": 492,
@@ -435,7 +457,7 @@
       "sequence": 47,
       "constraint": 205
     },
-    "method": "Independent parsed-AST comparisons against source definitions and column contracts; installer include resolution and duplicate/backing-index checks."
+    "method": "Every routine and view file reproduced byte for byte from a read-only live catalog export; all 905 catalog contracts read back from the live source; a clean PostgreSQL 16.15 install of the files matched the same contracts."
   },
   "independent_namespace_audit": {
     "status": "passed",

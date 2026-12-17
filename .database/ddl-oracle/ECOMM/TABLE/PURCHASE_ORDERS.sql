@@ -1,42 +1,44 @@
-CREATE TABLE ECOMM.PURCHASE_ORDERS (
-    PURCHASE_ORDER_ID NUMBER(19,0) NOT NULL,
-    PO_NUMBER VARCHAR2(50 CHAR) NOT NULL,
-    SUPPLIER_ID NUMBER(19,0) NOT NULL,
-    WAREHOUSE_ID NUMBER(19,0) NOT NULL,
-    PURCHASE_ORDER_STATUS VARCHAR2(30 CHAR) NOT NULL,
-    ORDER_DATE DATE NOT NULL,
-    EXPECTED_DATE DATE NOT NULL,
-    SUBTOTAL NUMBER(19,2) NOT NULL,
-    TAX_AMOUNT NUMBER(19,2) NOT NULL,
-    SHIPPING_AMOUNT NUMBER(19,2) NOT NULL,
-    TOTAL_AMOUNT NUMBER(19,2) NOT NULL,
-    CREATED_BY VARCHAR2(200 CHAR) NOT NULL,
-    APPROVED_BY VARCHAR2(200 CHAR),
-    APPROVED_AT TIMESTAMP(6) WITH TIME ZONE,
-    CREATED_AT TIMESTAMP(6) WITH TIME ZONE NOT NULL,
-    UPDATED_AT TIMESTAMP(6) WITH TIME ZONE NOT NULL,
-    CONSTRAINT PURCHASE_ORDERS_AMOUNT_CHECK
-        CHECK (((SUBTOTAL >= (0)) AND (TAX_AMOUNT >= (0)) AND (SHIPPING_AMOUNT >= (0)) AND (TOTAL_AMOUNT = ((SUBTOTAL + TAX_AMOUNT) + SHIPPING_AMOUNT)))) ENABLE VALIDATE,
-    CONSTRAINT PURCHASE_ORDERS_DATE_CHECK
-        CHECK ((EXPECTED_DATE >= ORDER_DATE)) ENABLE VALIDATE,
-    CONSTRAINT PURCHASE_ORDERS_STATUS_CHECK
-        CHECK (((PURCHASE_ORDER_STATUS) IN ('DRAFT', 'SUBMITTED', 'APPROVED', 'PARTIALLY_RECEIVED', 'RECEIVED', 'CLOSED', 'CANCELLED'))) ENABLE VALIDATE
-);
-
-ALTER TABLE ECOMM.PURCHASE_ORDERS
-    ADD CONSTRAINT PURCHASE_ORDERS_PKEY PRIMARY KEY (PURCHASE_ORDER_ID)
-    USING INDEX (
-        CREATE UNIQUE INDEX ECOMM.PURCHASE_ORDERS_PKEY
-            ON ECOMM.PURCHASE_ORDERS (
-                PURCHASE_ORDER_ID
-            )
-    ) ENABLE VALIDATE;
-
-ALTER TABLE ECOMM.PURCHASE_ORDERS
-    ADD CONSTRAINT PURCHASE_ORDERS_NUMBER_KEY UNIQUE (PO_NUMBER)
-    USING INDEX (
-        CREATE UNIQUE INDEX ECOMM.PURCHASE_ORDERS_NUMBER_KEY
-            ON ECOMM.PURCHASE_ORDERS (
-                PO_NUMBER
-            )
-    ) ENABLE VALIDATE;
+CREATE TABLE ECOMM.purchase_orders (
+    purchase_order_id NUMBER(19) NOT NULL,
+    po_number VARCHAR2(50 CHAR) NOT NULL,
+    supplier_id NUMBER(19) NOT NULL,
+    warehouse_id NUMBER(19) NOT NULL,
+    purchase_order_status VARCHAR2(30 CHAR) NOT NULL,
+    order_date date NOT NULL,
+    expected_date date NOT NULL,
+    subtotal NUMBER(19,2) NOT NULL,
+    tax_amount NUMBER(19,2) NOT NULL,
+    shipping_amount NUMBER(19,2) NOT NULL,
+    total_amount NUMBER(19,2) NOT NULL,
+    created_by VARCHAR2(200 CHAR) NOT NULL,
+    approved_by VARCHAR2(200 CHAR),
+    approved_at TIMESTAMP(6) WITH TIME ZONE,
+    created_at TIMESTAMP(6) WITH TIME ZONE NOT NULL,
+    updated_at TIMESTAMP(6) WITH TIME ZONE NOT NULL,
+    CONSTRAINT purchase_orders_pkey PRIMARY KEY (purchase_order_id),
+    CONSTRAINT purchase_orders_number_key UNIQUE (po_number),
+    CONSTRAINT purchase_orders_supplier_fk
+        FOREIGN KEY (supplier_id)
+        REFERENCES ECOMM.suppliers(supplier_id),
+    CONSTRAINT purchase_orders_warehouse_fk
+        FOREIGN KEY (warehouse_id)
+        REFERENCES ECOMM.warehouses(warehouse_id),
+    CONSTRAINT purchase_orders_status_check CHECK (
+        purchase_order_status IN (
+            'DRAFT',
+            'SUBMITTED',
+            'APPROVED',
+            'PARTIALLY_RECEIVED',
+            'RECEIVED',
+            'CLOSED',
+            'CANCELLED'
+        )
+    ),
+    CONSTRAINT purchase_orders_date_check CHECK (expected_date >= order_date),
+    CONSTRAINT purchase_orders_amount_check CHECK (
+        subtotal >= 0
+        AND tax_amount >= 0
+        AND shipping_amount >= 0
+        AND total_amount = subtotal + tax_amount + shipping_amount
+    )
+) TABLESPACE USERS;

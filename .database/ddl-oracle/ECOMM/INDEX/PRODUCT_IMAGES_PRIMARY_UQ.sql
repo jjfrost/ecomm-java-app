@@ -1,4 +1,4 @@
-CREATE UNIQUE INDEX ECOMM.PRODUCT_IMAGES_PRIMARY_UQ
-    ON ECOMM.PRODUCT_IMAGES (
-        CASE WHEN (IS_PRIMARY = 'Y') THEN PRODUCT_ID END
-    );
+CREATE UNIQUE INDEX product_images_primary_uq
+    ON ECOMM.product_images (
+        CASE WHEN is_primary = 'Y' THEN product_id END
+    ) TABLESPACE USERS;

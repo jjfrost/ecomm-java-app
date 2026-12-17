@@ -1,4 +1,2 @@
-CREATE UNIQUE INDEX ECOMM.PRICE_LISTS_NAME_CI_UQ
-    ON ECOMM.PRICE_LISTS (
-        UPPER((NAME))
-    );
+CREATE UNIQUE INDEX price_lists_name_ci_uq
+    ON ECOMM.price_lists (upper(name)) TABLESPACE USERS;

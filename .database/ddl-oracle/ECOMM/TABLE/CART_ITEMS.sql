@@ -1,35 +1,23 @@
-CREATE TABLE ECOMM.CART_ITEMS (
-    CART_ITEM_ID NUMBER(19,0) NOT NULL,
-    CART_ID NUMBER(19,0) NOT NULL,
-    PRODUCT_ID NUMBER(19,0) NOT NULL,
-    QUANTITY NUMBER(10,2) NOT NULL,
-    UNIT_PRICE NUMBER(12,2) NOT NULL,
-    UNIT_DISCOUNT NUMBER(12,2) NOT NULL,
-    CREATED_AT TIMESTAMP(6) WITH TIME ZONE NOT NULL,
-    UPDATED_AT TIMESTAMP(6) WITH TIME ZONE NOT NULL,
-    CONSTRAINT CART_ITEMS_DISCOUNT_CHECK
-        CHECK (((UNIT_DISCOUNT >= (0)) AND (UNIT_DISCOUNT <= UNIT_PRICE))) ENABLE VALIDATE,
-    CONSTRAINT CART_ITEMS_PRICE_CHECK
-        CHECK ((UNIT_PRICE >= (0))) ENABLE VALIDATE,
-    CONSTRAINT CART_ITEMS_QUANTITY_CHECK
-        CHECK ((QUANTITY > (0))) ENABLE VALIDATE
-);
-
-ALTER TABLE ECOMM.CART_ITEMS
-    ADD CONSTRAINT CART_ITEMS_PKEY PRIMARY KEY (CART_ITEM_ID)
-    USING INDEX (
-        CREATE UNIQUE INDEX ECOMM.CART_ITEMS_PKEY
-            ON ECOMM.CART_ITEMS (
-                CART_ITEM_ID
-            )
-    ) ENABLE VALIDATE;
-
-ALTER TABLE ECOMM.CART_ITEMS
-    ADD CONSTRAINT CART_ITEMS_CART_PRODUCT_KEY UNIQUE (CART_ID, PRODUCT_ID)
-    USING INDEX (
-        CREATE UNIQUE INDEX ECOMM.CART_ITEMS_CART_PRODUCT_KEY
-            ON ECOMM.CART_ITEMS (
-                CART_ID,
-                PRODUCT_ID
-            )
-    ) ENABLE VALIDATE;
+CREATE TABLE ECOMM.cart_items (
+    cart_item_id NUMBER(19) NOT NULL,
+    cart_id NUMBER(19) NOT NULL,
+    product_id NUMBER(19) NOT NULL,
+    quantity NUMBER(10,2) NOT NULL,
+    unit_price NUMBER(12,2) NOT NULL,
+    unit_discount NUMBER(12,2) NOT NULL,
+    created_at TIMESTAMP(6) WITH TIME ZONE NOT NULL,
+    updated_at TIMESTAMP(6) WITH TIME ZONE NOT NULL,
+    CONSTRAINT cart_items_pkey PRIMARY KEY (cart_item_id),
+    CONSTRAINT cart_items_cart_product_key UNIQUE (cart_id, product_id),
+    CONSTRAINT cart_items_cart_fk
+        FOREIGN KEY (cart_id)
+        REFERENCES ECOMM.shopping_carts(cart_id),
+    CONSTRAINT cart_items_product_fk
+        FOREIGN KEY (product_id)
+        REFERENCES ECOMM.products(product_id),
+    CONSTRAINT cart_items_quantity_check CHECK (quantity > 0),
+    CONSTRAINT cart_items_price_check CHECK (unit_price >= 0),
+    CONSTRAINT cart_items_discount_check CHECK (
+        unit_discount >= 0 AND unit_discount <= unit_price
+    )
+) TABLESPACE USERS;

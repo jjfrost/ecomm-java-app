@@ -1,4 +1,2 @@
-CREATE UNIQUE INDEX ECOMM.COUPONS_CODE_CI_UQ
-    ON ECOMM.COUPONS (
-        UPPER((CODE))
-    );
+CREATE UNIQUE INDEX coupons_code_ci_uq
+    ON ECOMM.coupons (upper(code)) TABLESPACE USERS;

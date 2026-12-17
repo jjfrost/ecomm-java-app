@@ -1,7 +1,2 @@
-CREATE INDEX ECOMM.PRODUCT_IMAGES_PRODUCT_SORT_IDX
-    ON ECOMM.PRODUCT_IMAGES (
-        PRODUCT_ID,
-        IS_PRIMARY DESC,
-        SORT_ORDER,
-        IMAGE_ID
-    );
+CREATE INDEX product_images_product_sort_idx
+    ON ECOMM.product_images (product_id, is_primary DESC, sort_order, image_id) TABLESPACE USERS;

@@ -1,8 +1,8 @@
-CREATE INDEX ECOMM.PRICE_LIST_ITEMS_PRODUCT_EFFECTIVE_IDX
-    ON ECOMM.PRICE_LIST_ITEMS (
-        PRODUCT_ID,
-        MINIMUM_QUANTITY DESC,
-        VALID_FROM,
-        VALID_TO,
-        PRICE_LIST_ID
-    );
+CREATE INDEX price_list_items_product_effective_idx
+    ON ECOMM.price_list_items (
+        product_id,
+        minimum_quantity DESC,
+        valid_from,
+        valid_to,
+        price_list_id
+    ) TABLESPACE USERS;

@@ -1,5 +1,5 @@
-CREATE UNIQUE INDEX ECOMM.INVENTORY_RESERVATIONS_ACTIVE_UQ
-    ON ECOMM.INVENTORY_RESERVATIONS (
-        CASE WHEN ((STATUS) = 'ACTIVE') THEN INVENTORY_ID END,
-        CASE WHEN ((STATUS) = 'ACTIVE') THEN ORDER_ID END
-    );
+CREATE UNIQUE INDEX inventory_reservations_active_uq
+    ON ECOMM.inventory_reservations (
+        CASE WHEN status = 'ACTIVE' THEN inventory_id END,
+        CASE WHEN status = 'ACTIVE' THEN order_id END
+    ) TABLESPACE USERS;

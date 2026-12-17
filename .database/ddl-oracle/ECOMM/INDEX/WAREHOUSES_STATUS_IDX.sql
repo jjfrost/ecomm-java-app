@@ -1,4 +1,2 @@
-CREATE INDEX ECOMM.WAREHOUSES_STATUS_IDX
-    ON ECOMM.WAREHOUSES (
-        STATUS
-    );
+CREATE INDEX warehouses_status_idx
+    ON ECOMM.warehouses (status) TABLESPACE USERS;

@@ -1,6 +1,6 @@
-CREATE INDEX ECOMM.RETURN_ITEMS_REQUEST_DISPOSITION_IDX
-    ON ECOMM.RETURN_ITEMS (
-        RETURN_REQUEST_ID,
-        DISPOSITION,
-        RETURN_ITEM_ID
-    );
+CREATE INDEX return_items_request_disposition_idx
+    ON ECOMM.return_items (
+        return_request_id,
+        disposition,
+        return_item_id
+    ) TABLESPACE USERS;

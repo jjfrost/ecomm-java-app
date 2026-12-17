@@ -1,4 +1,2 @@
-CREATE UNIQUE INDEX ECOMM.WAREHOUSES_CODE_CI_UQ
-    ON ECOMM.WAREHOUSES (
-        UPPER((WAREHOUSE_CODE))
-    );
+CREATE UNIQUE INDEX warehouses_code_ci_uq
+    ON ECOMM.warehouses (upper(warehouse_code)) TABLESPACE USERS;

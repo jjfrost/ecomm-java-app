@@ -1,4 +1,2 @@
-CREATE UNIQUE INDEX ECOMM.SUPPLIERS_EMAIL_CI_UQ
-    ON ECOMM.SUPPLIERS (
-        UPPER((CONTACT_EMAIL))
-    );
+CREATE UNIQUE INDEX suppliers_email_ci_uq
+    ON ECOMM.suppliers (upper(contact_email)) TABLESPACE USERS;
