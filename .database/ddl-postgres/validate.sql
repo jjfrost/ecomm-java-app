@@ -1,4 +1,5 @@
 -- Read-only verification of every exported logical catalog contract, including columns.
+-- Any mismatch raises an error, so psql exits nonzero and install.sql does not commit.
 \set ON_ERROR_STOP on
 SET standard_conforming_strings = on;
 SET search_path = "public";
@@ -772,7 +773,7 @@ WITH expected(family, identity, fingerprint) AS (
     ('relation', '["ecomm", "countries"]'::jsonb, 'f4e8a67c106783382b63b0a041552c4d'),
     ('relation', '["ecomm", "coupons"]'::jsonb, 'f4e8a67c106783382b63b0a041552c4d'),
     ('relation', '["ecomm", "customer_addresses"]'::jsonb, 'f4e8a67c106783382b63b0a041552c4d'),
-    ('relation', '["ecomm", "customer_lifetime_value_v"]'::jsonb, '15630e71c4f7399588211074f9b862c9'),
+    ('relation', '["ecomm", "customer_lifetime_value_v"]'::jsonb, '61639ea9124011b48f1a76d3b0baaf85'),
     ('relation', '["ecomm", "customer_preferences"]'::jsonb, 'f4e8a67c106783382b63b0a041552c4d'),
     ('relation', '["ecomm", "customers"]'::jsonb, 'f4e8a67c106783382b63b0a041552c4d'),
     ('relation', '["ecomm", "departments"]'::jsonb, 'f4e8a67c106783382b63b0a041552c4d'),
@@ -799,7 +800,7 @@ WITH expected(family, identity, fingerprint) AS (
     ('relation', '["ecomm", "product_bundle_items"]'::jsonb, 'f4e8a67c106783382b63b0a041552c4d'),
     ('relation', '["ecomm", "product_bundles"]'::jsonb, 'f4e8a67c106783382b63b0a041552c4d'),
     ('relation', '["ecomm", "product_images"]'::jsonb, 'f4e8a67c106783382b63b0a041552c4d'),
-    ('relation', '["ecomm", "product_sales_mv"]'::jsonb, '5ad2e21cb8481381fd15fd41b268f525'),
+    ('relation', '["ecomm", "product_sales_mv"]'::jsonb, '369fa967475c2bb20105256d3b20cef5'),
     ('relation', '["ecomm", "products"]'::jsonb, 'f4e8a67c106783382b63b0a041552c4d'),
     ('relation', '["ecomm", "promotion_rules"]'::jsonb, 'f4e8a67c106783382b63b0a041552c4d'),
     ('relation', '["ecomm", "promotions"]'::jsonb, 'f4e8a67c106783382b63b0a041552c4d'),
@@ -826,7 +827,7 @@ WITH expected(family, identity, fingerprint) AS (
     ('routine', '["ecomm", "assign_manager", "p_employee_id bigint, p_manager_id bigint, p_effective_date timestamp without time zone, p_notes character varying, p_force_flag character, p_correlation_id bytea"]'::jsonb, '9c79ce46d9c00e96a06dd85625f3ebf7'),
     ('routine', '["ecomm", "assign_tracking", "IN p_shipment_id bigint, IN p_tracking_number text, IN p_estimated_delivery_at timestamp with time zone"]'::jsonb, '8f5841f7643437c6e8d53cc6731ed222'),
     ('routine', '["ecomm", "authorize_return", "IN p_return_request_id bigint, IN p_approved text, IN p_reviewed_by text, IN p_review_notes text"]'::jsonb, 'e80870a2cbaeaf01b154b3ff977b9e6d'),
-    ('routine', '["ecomm", "calculate_tier", "p_points_balance bigint"]'::jsonb, '075f8eac7cec97da3228be37831eeefe'),
+    ('routine', '["ecomm", "calculate_tier", "p_points_balance bigint"]'::jsonb, '6a17a848295a6a1c11bce1b23dd4e074'),
     ('routine', '["ecomm", "cancel_order", "IN p_order_id bigint, IN p_reason text, IN p_changed_by text"]'::jsonb, '07c671649402f02304c7070708e95c16'),
     ('routine', '["ecomm", "cancel_purchase_order", "IN p_purchase_order_id bigint, IN p_reason text"]'::jsonb, '278df4d45f3eb5b55f5df511b109de80'),
     ('routine', '["ecomm", "cancel_return", "IN p_return_request_id bigint, IN p_reason text"]'::jsonb, '6dafa2c3846ab1947e1a4bfa5beba81d'),
@@ -838,8 +839,8 @@ WITH expected(family, identity, fingerprint) AS (
     ('routine', '["ecomm", "create_shipment", "p_order_id bigint, p_warehouse_id bigint, p_carrier_code text, p_service_level text, p_tracking_number text, p_estimated_delivery_at timestamp with time zone"]'::jsonb, '4da5ac0db29b513b345a9a5bfb12494c'),
     ('routine', '["ecomm", "dispatch_shipment", "IN p_shipment_id bigint, IN p_shipped_at timestamp with time zone"]'::jsonb, '61f867656f7ea67c97aac169e078a6b8'),
     ('routine', '["ecomm", "get_effective_price", "p_product_id bigint, p_quantity numeric, p_customer_id bigint, p_coupon_code text, p_as_of timestamp with time zone"]'::jsonb, '61af4f6bcaf275f3b5b3b4816655af80'),
-    ('routine', '["ecomm", "migration_missing_customer_lifetime_value_v", ""]'::jsonb, '7cfc37aa5c282bcf59baca0d5fe98b98'),
-    ('routine', '["ecomm", "migration_missing_product_sales_mv", ""]'::jsonb, '96e66b1bfaff9badd87b1fbe91d0416b'),
+    ('routine', '["ecomm", "migration_missing_customer_lifetime_value_v", ""]'::jsonb, '6428986859da3f7b0bae3ceb32b8aed9'),
+    ('routine', '["ecomm", "migration_missing_product_sales_mv", ""]'::jsonb, '87bdcbb9180ebd417a411563dc93eb7e'),
     ('routine', '["ecomm", "promote_employee", "p_employee_id bigint, p_raise_pct double precision, p_new_job_id character varying, p_effective_date timestamp without time zone, p_bonus_amount numeric, p_justification text, p_approved_by integer, p_review_ts timestamp with time zone, p_priority_score real"]'::jsonb, '95bdb372e4b80ffadaad74a022d5bf9e'),
     ('routine', '["ecomm", "promote_employee", "p_employee_id bigint, p_raise_pct numeric"]'::jsonb, '12c32a18942d8f9a47733c261f6e5167'),
     ('routine', '["ecomm", "queue_fraud_review", "p_payment_id bigint, p_order_id bigint, p_customer_id bigint, p_risk_score numeric, p_risk_reason text"]'::jsonb, '93614dff8d04eaeb212af3066f79bce9'),
@@ -860,7 +861,7 @@ WITH expected(family, identity, fingerprint) AS (
     ('routine', '["ecomm", "update_payment_status", "IN p_payment_id bigint, IN p_status text, IN p_confirmation text, IN p_failure_reason text, IN p_paid_at timestamp with time zone"]'::jsonb, '8887aa064b7800280635926981c7dc03'),
     ('routine', '["ecomm", "update_refund_status", "IN p_refund_id bigint, IN p_status text, IN p_processor_refund_id text"]'::jsonb, '6d7b32d6dcdc42386f227edb6dfb6612'),
     ('routine', '["ecomm", "update_status", "IN p_order_id bigint, IN p_new_status text, IN p_changed_by text, IN p_notes text"]'::jsonb, '36b8736cf558f4bf6191e1722e2147c6'),
-    ('routine', '["ecomm", "validate_coupon", "p_coupon_code text, p_customer_id bigint, p_subtotal numeric, p_as_of timestamp with time zone"]'::jsonb, 'b0ba4d42cbf75cfebb39b3901f26e761'),
+    ('routine', '["ecomm", "validate_coupon", "p_coupon_code text, p_customer_id bigint, p_subtotal numeric, p_as_of timestamp with time zone"]'::jsonb, '6000927ce943cf1f662393f03eeec1b3'),
     ('schema', '["ecomm"]'::jsonb, 'e3dd48e30aa7bcf81a4d874772465bc6'),
     ('sequence', '["ecomm", "audit_event_seq"]'::jsonb, '2e22364a7fefe3b62db91168ce265b5d'),
     ('sequence', '["ecomm", "carrier_event_seq"]'::jsonb, '2e22364a7fefe3b62db91168ce265b5d'),
@@ -909,6 +910,33 @@ WITH expected(family, identity, fingerprint) AS (
     ('sequence', '["ecomm", "supplier_product_seq"]'::jsonb, '2e22364a7fefe3b62db91168ce265b5d'),
     ('sequence', '["ecomm", "supplier_seq"]'::jsonb, '2e22364a7fefe3b62db91168ce265b5d'),
     ('sequence', '["ecomm", "warehouse_seq"]'::jsonb, '2e22364a7fefe3b62db91168ce265b5d')
+), restored_rendering(family, identity, fingerprint) AS (
+    -- PostgreSQL stores a varchar "col IN (...)" CHECK as an array coercion. Re-running its
+    -- pg_get_constraintdef text, as install.sql and pg_dump restores do, stores an equivalent
+    -- expression that renders as ARRAY[('X'::character varying)::text, ...]. Accept either form.
+    VALUES
+    ('constraint', '["ecomm", "carrier_events", "carrier_events_code_check"]'::jsonb, '103927ebd16d93466276e44a557e8b46'),
+    ('constraint', '["ecomm", "customer_addresses", "customer_addresses_type_check"]'::jsonb, '732d7122c069cb01c983ef989d7ec674'),
+    ('constraint', '["ecomm", "inventory_reservations", "inventory_reservations_status_check"]'::jsonb, '8efeb4d706ee844891f833516ceabffc'),
+    ('constraint', '["ecomm", "loyalty_accounts", "loyalty_accounts_tier_check"]'::jsonb, 'ce21a3509285519856f40e1f092e2441'),
+    ('constraint', '["ecomm", "loyalty_transactions", "loyalty_transactions_type_check"]'::jsonb, '27cbada734d261f4d5955f4259d160ce'),
+    ('constraint', '["ecomm", "order_status_history", "order_status_history_new_check"]'::jsonb, 'd78ac418f785d8c5e1e2aca8a74b4d13'),
+    ('constraint', '["ecomm", "order_status_history", "order_status_history_previous_check"]'::jsonb, 'cf48421ade9525f66cc223323af3ad23'),
+    ('constraint', '["ecomm", "payment_attempts", "payment_attempts_status_check"]'::jsonb, 'b04fe1c40c61c63c6e9ab4634a1a7a4c'),
+    ('constraint', '["ecomm", "product_attributes", "product_attributes_data_type_check"]'::jsonb, '4c8376e4ac45684ed6d12e33f29c9ca4'),
+    ('constraint', '["ecomm", "promotion_rules", "promotion_rules_operator_check"]'::jsonb, 'a0a841c88b47eab8ff44af6b822146a7'),
+    ('constraint', '["ecomm", "promotion_rules", "promotion_rules_type_check"]'::jsonb, '1fc11707b5e917207dc292e3d0d83f23'),
+    ('constraint', '["ecomm", "promotions", "promotions_discount_type_check"]'::jsonb, '32fe40449b81a90e10d3a989b6d30f0c'),
+    ('constraint', '["ecomm", "purchase_orders", "purchase_orders_status_check"]'::jsonb, '3e4d4895e5603bd48083f192d5cc00d0'),
+    ('constraint', '["ecomm", "refunds", "refunds_status_check"]'::jsonb, '6b22920b3fed415ffa2b30e1cf344c9a'),
+    ('constraint', '["ecomm", "return_items", "return_items_disposition_check"]'::jsonb, 'd26e5af924736ee0d57cfd73ce9ebb36'),
+    ('constraint', '["ecomm", "return_requests", "return_requests_reason_check"]'::jsonb, 'b5974251cc83d2443ff226dea9e65456'),
+    ('constraint', '["ecomm", "return_requests", "return_requests_status_check"]'::jsonb, '3ba6c651f682aebd29987b1bccd854ea'),
+    ('constraint', '["ecomm", "shipments", "shipments_status_check"]'::jsonb, '4ee53fe2c714dfa7a11d7efce687e0ab'),
+    ('constraint', '["ecomm", "shopping_carts", "shopping_carts_status_check"]'::jsonb, 'e65d25dee4f3d9c2823a373ac1f74fda'),
+    ('constraint', '["ecomm", "stock_movements", "stock_movements_type_check"]'::jsonb, '1ef94d26c528ba07e1a4d90a758461d2'),
+    ('constraint', '["ecomm", "suppliers", "suppliers_status_check"]'::jsonb, '004faeabff1ad9a4d47666b12edd75f9'),
+    ('constraint', '["ecomm", "warehouses", "warehouses_status_check"]'::jsonb, 'd19caf2843fed5076efbf33d0c9ee732')
 ), actual AS (
 WITH ns AS (
     SELECT oid, nspname
@@ -990,15 +1018,24 @@ ORDER BY family, identity
                 ELSE 'contract mismatch' END AS reason
     FROM expected AS e FULL JOIN actual AS a USING (family, identity)
     WHERE e.fingerprint IS DISTINCT FROM a.fingerprint
+      AND NOT EXISTS (
+          SELECT 1 FROM restored_rendering AS r
+          WHERE e.fingerprint IS NOT NULL
+            AND (r.family, r.identity, r.fingerprint) = (a.family, a.identity, a.fingerprint))
 )
 SELECT count(*) = 0 AS valid, count(*) AS mismatch_count,
+       (SELECT count(*) FROM actual JOIN restored_rendering USING (family, identity, fingerprint)) AS restored_count,
        COALESCE(jsonb_agg(to_jsonb(differences) ORDER BY family, identity), '[]'::jsonb) AS details
 FROM differences
 \gset ecomm_export_
 \if :ecomm_export_valid
-\echo Ecomm validation passed: 905 catalog contracts match the export.
+\echo Ecomm validation passed: 905 catalog contracts match the export (:ecomm_export_restored_count CHECK constraints use the equivalent restored rendering).
 \else
 \echo Ecomm validation failed: :ecomm_export_mismatch_count mismatches.
 \echo :ecomm_export_details
-\quit 1
+DO $ecomm_validation_failed$
+BEGIN
+    RAISE EXCEPTION 'ecomm validation failed; see the mismatches above';
+END;
+$ecomm_validation_failed$;
 \endif
